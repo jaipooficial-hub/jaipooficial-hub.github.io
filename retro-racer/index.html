@@ -4,47 +4,88 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Retro Racer — AxByZ OS</title>
+<link rel="icon" href="/favicon.png">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#000;color:#f8f8e8;font-family:'Courier New',monospace}
-#game-container{width:100%;max-width:640px;margin:auto;padding:6px;display:flex;flex-direction:column;align-items:center;gap:6px}
-.toolbar{width:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:5px;background:#c0c0c0;padding:4px;border:2px solid;border-color:#fff #404040 #404040 #fff}
-button{font: bold 11px 'Courier New',monospace;min-height:30px;background:#c0c0c0;color:#000;border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:1px 1px #000;cursor:pointer;padding:4px 8px;touch-action:none;border-radius:0}
+*{box-sizing:border-box}
+body{margin:0;background:#090f20;color:#fff;font:13px Tahoma,Arial,sans-serif}
+#game-container{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+.toolbar{display:flex;align-items:center;justify-content:center;gap:4px;background:#c0c0c0;padding:3px;border:2px solid;border-color:#fff #404040 #404040 #fff}
+.brand{margin:0 auto 0 5px;letter-spacing:1px;color:#101142;font:bold italic 16px 'Courier New',monospace}
+.brand::before{content:'';display:inline-block;vertical-align:middle;width:24px;height:16px;margin-right:8px;background:repeating-conic-gradient(#151735 0 25%,white 0 50%) 0/8px 8px}
+button{font:bold 12px Tahoma,Arial,sans-serif;min-height:29px;background:#c0c0c0;color:#000;border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:1px 1px #000;cursor:pointer;padding:2px 10px;touch-action:none;border-radius:0}
 button,button *,#canvas{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 button:active,button.pressed{border-color:#404040 #fff #fff #404040;background:#a0a0a0;box-shadow:inset 1px 1px #000}
-button:focus-visible{outline:2px dotted #000080;outline-offset:-5px}button:disabled{color:#707070;cursor:default}
-#canvas{display:block;box-sizing:content-box;width:calc(100% - 6px);max-width:min(calc(100% - 6px),calc(133.333vh - 358px));height:auto;aspect-ratio:4/3;image-rendering:crisp-edges;image-rendering:pixelated;border:3px solid #c0c0c0;background:#302858;touch-action:manipulation;cursor:pointer}
-.retro-touch-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:5px}
-.retro-touch-controls button{min-height:46px;padding:4px 2px}
-#btn-touch-nitro{background:#e8b838}#btn-touch-nitro.boosting{background:#f89828}
-#btn-touch-fire{background:#e89070}.credits{font-size:10px;text-align:center;color:#999}.credits a{color:#9acfff}
-#race-status{font-size:12px;line-height:1.4;text-align:center;min-height:34px;margin:0;color:#d8d8d8}
-.hint{font-size:11px;color:#b8b8b8;text-align:center;line-height:1.4;margin:0}
-@media(max-width:480px){#canvas{max-width:min(100%,calc(133.333vh - 400px))}}
-@media(max-width:360px){button{font-size:10px;padding:4px}#game-container{padding:4px}}
+button:focus-visible{outline:2px dotted navy;outline-offset:-5px}
+button:disabled{color:#707070;cursor:default}
+#btn-start,#btn-pause{min-width:76px}
+#stage{min-width:0;min-height:0;overflow:hidden;position:relative}
+#canvas{display:block;position:absolute;image-rendering:crisp-edges;image-rendering:pixelated;touch-action:manipulation;cursor:pointer;outline:none}
+.retro-touch-controls{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;padding:5px;background:#15192d;border-top:2px solid #777fa1}
+.retro-touch-controls button{min-height:44px;font:bold 14px 'Courier New',monospace;letter-spacing:1px;background:#292f49;color:#fff;border-color:#636d8a #0b1024 #0b1024 #636d8a;padding:3px}
+.retro-touch-controls button:focus-visible{outline-color:#fff}
+.retro-touch-controls button.pressed{background:#101427;border-color:#080d21 #606a8a #606a8a #080d21;box-shadow:inset 0 -3px currentColor}
+kbd{font:12px 'Courier New',monospace;margin-left:9px;color:#c2cbe2;letter-spacing:0}
+#btn-touch-nitro,.nitro{color:#59e7ff}
+#btn-touch-fire,.ammo{color:#ffcf56}
+#btn-touch-up,.fuel{color:#58f6b0}
+#btn-touch-down{color:#ff8881}
+#btn-touch-left,#btn-touch-right{font-size:18px}
+#race-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+dialog{max-width:min(400px,94vw);color:white;background:#151932;border:3px ridge #e1e4ec;line-height:1.5;padding:16px}
+dialog::backdrop{background:#070a20b0}
+dialog h2{margin:0;font:italic bold 21px monospace;color:#ffcf56}
+dialog a{color:#98deff}
+dialog small{display:block;color:#bec5dc;margin:10px 0}
+@media(max-width:720px),(pointer:coarse){.brand,kbd{display:none}.toolbar{gap:3px}.toolbar button{padding:2px 6px;min-width:0!important;font-size:11px;min-height:34px}.retro-touch-controls button{font-size:12px}}
+@media(max-width:720px) and (orientation:portrait){.retro-touch-controls{grid-template-columns:repeat(3,minmax(0,1fr))}.retro-touch-controls button{height:clamp(46px,8dvh,76px)}}
+@media(max-height:480px) and (orientation:landscape){
+ #game-container{grid-template-columns:clamp(68px,12vw,110px) minmax(0,1fr) clamp(68px,12vw,110px);grid-template-rows:auto repeat(3,minmax(0,1fr));gap:0;background:#14182c}
+ .toolbar{grid-column:1/-1}.toolbar button{min-height:25px}
+ #stage{grid-area:2/2/5/3}.retro-touch-controls{display:contents}
+ .retro-touch-controls button{margin:3px;font-size:11px;min-height:0;letter-spacing:0}
+ #btn-touch-fire{grid-area:2/1}#btn-touch-left{grid-area:3/1}#btn-touch-right{grid-area:4/1}
+ #btn-touch-nitro{grid-area:2/3}#btn-touch-down{grid-area:3/3}#btn-touch-up{grid-area:4/3}
+ kbd{display:none}
+}
+@media(max-width:374px){.toolbar button{padding:2px 4px;font-size:10px}.retro-touch-controls button{letter-spacing:0}}
 </style>
 </head>
 <body>
 <main id="game-container">
 <div class="toolbar">
-<button id="btn-start" type="button">Jugar</button>
-<button id="btn-pause" type="button">Pausa</button>
+<button id="btn-back" type="button" hidden>◀ Juegos</button>
+<strong class="brand">RETRO RACER</strong>
+<button id="btn-start" type="button" disabled>Jugar</button>
+<button id="btn-pause" type="button" hidden>Pausa</button>
 <button id="btn-reload-mini" type="button">Reiniciar</button>
 <button id="btn-audio-toggle" type="button">Sonido: ON</button>
+<button id="btn-help" type="button" aria-label="Controles y créditos" title="Controles y créditos">?</button>
+<button id="btn-fullscreen" type="button" aria-label="Pantalla completa" title="Pantalla completa">⛶</button>
 </div>
-<canvas id="canvas" width="320" height="240" tabindex="0" aria-label="Retro Racer: flechas o WASD para conducir; C o espacio para disparar; R para nitro; P para pausa"></canvas>
+<div id="stage">
+<canvas id="canvas" width="320" height="240" tabindex="0" aria-label="Retro Racer. Flechas o WASD para conducir. C o espacio para disparar. Mantén R para nitro. P para pausa."></canvas>
+</div>
 <div class="retro-touch-controls" aria-label="Controles de conducción">
-<button id="btn-touch-fire" data-drive="fire" type="button">DISPARAR [C]</button>
-<button id="btn-touch-down" data-drive="down" type="button">FRENO</button>
-<button id="btn-touch-up" data-drive="up" type="button">ACELERAR</button>
-<button id="btn-touch-left" data-drive="left" type="button" aria-label="Girar a la izquierda">◀</button>
-<button id="btn-touch-right" data-drive="right" type="button" aria-label="Girar a la derecha">▶</button>
-<button id="btn-touch-nitro" type="button">NITRO [R]</button>
+<button id="btn-touch-fire" data-drive="fire" type="button">DISPARAR<kbd>C</kbd></button>
+<button id="btn-touch-down" data-drive="down" type="button">FRENO<kbd>↓ S</kbd></button>
+<button id="btn-touch-up" data-drive="up" type="button">ACELERAR<kbd>↑ W</kbd></button>
+<button id="btn-touch-left" data-drive="left" type="button" aria-label="Girar a la izquierda">◀<kbd>A</kbd></button>
+<button id="btn-touch-right" data-drive="right" type="button" aria-label="Girar a la derecha">▶<kbd>D</kbd></button>
+<button id="btn-touch-nitro" data-drive="nitro" type="button">NITRO<kbd>R</kbd></button>
 </div>
 <p id="race-status" role="status"></p>
-<p class="hint">W / ↑: acelerar · A-D / ←-→: carril · S / ↓: frenar.<br>C / Espacio: disparar · cajas: +5 balas (máx. 40) · R: nitro según carga · P: pausa.</p>
-<div class="credits">Base: <a href="https://github.com/simondiep/retro-racer" target="_blank" rel="noopener noreferrer">simondiep</a> · Sprites: OutRun / SEGA, rip Yawackhary<br>Música: Josh Penn-Pierson</div>
+<dialog id="help">
+<h2>Retro Racer</h2>
+<p>Recorre tantos kilómetros como puedas. La carrera termina al tercer choque o cuando te quedas sin gasolina.</p>
+<p><b class="fuel">Bidón verde</b> · +25 % de gasolina, hasta 500 m extra.<br>
+<b class="ammo">Cartuchos dorados</b> · +5 balas, máximo 40.<br>
+<b class="nitro">Nitro azul</b> · Cada auto destruido suma 15 puntos, hasta el 100 %. Mantén R o NITRO y suelta para ahorrar carga.</p>
+<p>Usa las flechas o WASD para conducir, C o espacio para disparar y P para pausar. También puedes mantener varios botones a la vez.</p>
+<small>Base de <a href="https://github.com/simondiep/retro-racer" target="_blank" rel="noopener noreferrer">simondiep</a> · Sprites de Turbo OutRun / SEGA, rip de Yawackhary · Música de Josh Penn-Pierson</small>
+<form method="dialog"><button>Volver</button></form>
+</dialog>
 <audio id="music-background" src="/retro-racer/assets/sounds/The_Chip_Life_v1.0.mp3" loop preload="none"></audio>
 </main>
-<script src="/retro-racer/src/main.js?v=ammo1" type="module"></script>
+<script src="/retro-racer/src/main.js?v=fuel1" type="module"></script>
 </body>
 </html>

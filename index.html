@@ -723,6 +723,7 @@
     #desktop-icons-container {
       position: absolute;
       top: 32vh;
+      margin-top: 10px;
       left: 17vw;
       display: flex;
       flex-direction: column;
@@ -3840,34 +3841,40 @@
       font-weight: bold;
     }
 
-    /* Retro Racer Frame */
-    .retroracer-frame-container {
-      width: 100%;
-      max-width: 640px;
-      height: 480px;
-      max-height: calc(100vh - 160px);
-      background: #000000;
-      border: 2px solid #333333;
-      border-radius: 3px;
-      box-shadow: 0 0 15px rgba(0, 0, 0, 0.9);
-      overflow: hidden;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+    /* Retro Racer usa el área de juego completa mientras está abierto. */
+    body.mode-mobile #window-network.racer-active {
+      z-index: 46 !important;
     }
-
-    .retroracer-frame-container iframe {
+    body.mode-pc #window-network.racer-active[data-maximized="true"] {
+      max-width: 100vw !important;
+    }
+    #window-network.racer-active > :is(.window-menubar,.net-browser-toolbar,.window-statusbar) {
+      display: none;
+    }
+    #window-network.racer-active .window-body {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      padding: 0 !important;
+      overflow: hidden;
+    }
+    #window-network.racer-active #net-browser-viewport {
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+    #net-game-retroracer-view {
+      padding: 0;
+      flex: 1;
+      min-height: 0;
+    }
+    .retroracer-frame-container, #retroracer-game-iframe {
+      display: block;
       width: 100%;
       height: 100%;
-      border: none;
-      display: block;
-      background: #000000;
-    }
-
-    #net-game-retroracer-view .retroracer-frame-container {
-      height: 540px;
-      border: 3px solid #c0c0c0; border-radius: 0;
-      box-shadow: inset 1px 1px #fff, 1px 1px #000;
+      min-height: 0;
+      border: 0;
+      background: #090f20;
     }
 
     /* Bomberman Canvas */
@@ -6370,13 +6377,13 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
 <header class="catalog-masthead">
  <button class="catalog-brand" id="catalog-brand" type="button" aria-label="JuegosFuckYeah, mostrar todos los juegos"><span class="catalog-brand-main">JUEGOS</span><span class="catalog-brand-sub"><span class="catalog-brand-play" aria-hidden="true">▶</span>FUCKYEAH</span></button>
  <div class="catalog-search" role="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="catalog-search" type="search" placeholder="Busca tu próximo juego…" aria-label="Buscar juegos" autocomplete="off" spellcheck="false"><button id="catalog-clear" class="catalog-clear" type="button" aria-label="Borrar búsqueda" hidden>×</button></div>
- <button class="catalog-latest" type="button" onclick="launchRetroRacerGame()" aria-label="Jugar Retro Racer, actualizado con saltos"><span class="catalog-cover catalog-cover-racer catalog-latest-cover" aria-hidden="true"></span><span class="catalog-latest-copy"><span class="catalog-latest-tag">ACTUALIZADO</span><strong>Retro Racer</strong><small>Nuevos sprites y saltos</small></span></button>
+ <button class="catalog-latest" type="button" onclick="launchRetroRacerGame()" aria-label="Jugar Retro Racer, con gasolina y tres vidas"><span class="catalog-cover catalog-cover-racer catalog-latest-cover" aria-hidden="true"></span><span class="catalog-latest-copy"><span class="catalog-latest-tag">ACTUALIZADO</span><strong>Retro Racer</strong><small>Gasolina y tres vidas</small></span></button>
 </header>
 <nav class="catalog-categories" aria-label="Categorías de juegos"><button class="catalog-tab" type="button" data-category="all" aria-pressed="true"><span aria-hidden="true">✦</span><span>Todos</span></button><button class="catalog-tab" type="button" data-category="action" aria-pressed="false"><span aria-hidden="true">💥</span><span>Acción</span></button><button class="catalog-tab" type="button" data-category="arcade" aria-pressed="false"><span aria-hidden="true">🕹</span><span>Arcade</span></button><button class="catalog-tab" type="button" data-category="racing" aria-pressed="false"><span aria-hidden="true">🏁</span><span>Carreras</span></button><button class="catalog-tab" type="button" data-category="strategy" aria-pressed="false"><span aria-hidden="true">♟</span><span>Estrategia</span></button><button class="catalog-tab" type="button" data-category="two" aria-pressed="false"><span aria-hidden="true">👥</span><span>2 jugadores</span></button></nav>
 <section aria-labelledby="catalog-heading"><div class="catalog-heading"><h2 id="catalog-heading">Todos los juegos</h2><span id="catalog-count" aria-live="polite" aria-atomic="true">8 juegos</span></div>
-<div class="catalog-grid"><button type="button" class="catalog-game" data-categories="racing arcade" data-search="retro racer carreras outrun autos nitro saltos" onclick="launchRetroRacerGame()" aria-label="Jugar Retro Racer">
+<div class="catalog-grid"><button type="button" class="catalog-game" data-categories="racing arcade" data-search="retro racer carreras outrun autos nitro saltos gasolina balas" onclick="launchRetroRacerGame()" aria-label="Jugar Retro Racer">
  <span class="catalog-cover catalog-cover-racer" aria-hidden="true"><span class="catalog-badge">MEJORADO</span></span>
- <span class="catalog-game-name">Retro Racer</span><span class="catalog-game-kind">Carreras · Nitro y saltos</span>
+ <span class="catalog-game-name">Retro Racer</span><span class="catalog-game-kind">Carreras · Supervivencia</span>
 </button>
 <button type="button" class="catalog-game" data-categories="action arcade" data-search="bomberman bombas enemigos laberinto" onclick="launchBombermanGame()" aria-label="Jugar Bomberman">
  <span class="catalog-cover catalog-cover-bomberman" aria-hidden="true"></span>
@@ -6589,21 +6596,6 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
 
           <!-- VISTA 5: Juego Retro Racer (Iframe a /retro-racer/) -->
           <div id="net-game-retroracer-view">
-            <div class="pinball-top-toolbar">
-              <div class="pinball-nav-row">
-                <button class="pong-action-btn" onclick="showGamesCatalog()" title="Volver al catálogo JuegosFuckYeah">
-                  ⬅ Volver a JuegosFuckYeah
-                </button>
-                <div class="pinball-title-badge">
-                  <span style="color: #f8d878;">RETRO RACER / ARCADE</span>
-                </div>
-                <div class="pinball-engine-switch">
-                  <button class="pong-action-btn" onclick="reloadRetroRacerGame()" title="Reiniciar Carrera">
-                    🔄 Reiniciar
-                  </button>
-                </div>
-              </div>
-            </div>
             <div class="retroracer-frame-container" id="retroracer-frame-container">
               <iframe 
                 id="retroracer-game-iframe"
@@ -8048,7 +8040,7 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
           win.style.height = 'calc(100vh - var(--taskbar-height))';
           win.dataset.maximized = 'true';
         }
-        bringToFront(win);
+        if (win.classList.contains('open')) bringToFront(win);
       };
 
       document.querySelectorAll('.retro-window').forEach(function (win) {
@@ -10206,7 +10198,7 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
         });
       }
       const PINBALL_ALULA_URL = '/pinball/index.html';
-      const RETRO_RACER_URL = '/retro-racer/index.html?v=ammo1';
+      const RETRO_RACER_URL = '/retro-racer/index.html?v=fuel1';
 
       const netGameRetroRacerView = document.getElementById('net-game-retroracer-view');
       const retroracerGameIframe = document.getElementById('retroracer-game-iframe');
@@ -10488,6 +10480,12 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
       }
 
       window.resetNetworkBrowserToHome = function () {
+        const net = document.getElementById('window-network');
+        net.classList.remove('racer-active');
+        if (net.dataset.racerExpanded) {
+          if (net.dataset.maximized === 'true') toggleMaximizeWindow('window-network');
+          delete net.dataset.racerExpanded;
+        }
         stopPongGame();
         scoreP1 = 0;
         scoreP2 = 0;
@@ -10851,6 +10849,8 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
       window.reloadBrowserPage = function () {
         if (netGamePongView && netGamePongView.style.display === 'flex') {
           resetPongBallAndScore();
+        } else if (netGameRetroRacerView && netGameRetroRacerView.style.display === 'flex') {
+          reloadRetroRacerGame();
         } else if (netGamePinballView && netGamePinballView.style.display === 'flex') {
           reloadPinballGame();
         } else if (netGameCnCView && netGameCnCView.style.display === 'flex') {
@@ -12213,6 +12213,12 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
         if (netGameSnakeView) netGameSnakeView.style.display = 'none';
         if (netGameSpaceInvadersView) netGameSpaceInvadersView.style.display = 'none';
 
+        const net = document.getElementById('window-network');
+        net.classList.add('racer-active');
+        if (document.body.classList.contains('mode-pc') && net.dataset.maximized !== 'true') {
+          toggleMaximizeWindow('window-network');
+          net.dataset.racerExpanded = 'true';
+        }
         if (netGameRetroRacerView) netGameRetroRacerView.style.display = 'flex';
         if (netBrowserUrl) netBrowserUrl.value = 'http://www.juegosfuckyeah.com/juegos/retroracer.html';
         if (netStatusLeft) netStatusLeft.textContent = 'Ejecutando RETRO RACER (Arcade OutRun) - 60 FPS';
@@ -12230,11 +12236,7 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
       };
 
       window.reloadRetroRacerGame = function () {
-        if (!retroracerGameIframe) return;
-        retroracerGameIframe.src = 'about:blank';
-        setTimeout(function () {
-          if (retroracerGameIframe) retroracerGameIframe.src = RETRO_RACER_URL;
-        }, 120);
+        if (retroracerGameIframe) retroracerGameIframe.src = RETRO_RACER_URL;
       };
 
       // ==========================================================

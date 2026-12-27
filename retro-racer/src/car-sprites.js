@@ -1,6 +1,6 @@
 // User-provided Ferrari F40 / Turbo OutRun sheet, with transparent backdrop.
 // Coordinates use the 2048-wide preview. Only top-row sprites 1, 2, 3 and 7.
-import { TRAFFIC_COLORS } from './config.js';
+import { TRAFFIC_COLORS } from './config.js?v=fuel1';
 
 const FRAMES = {
   left: [14, 76, 249, 158],
@@ -40,7 +40,8 @@ function withBodyColor(frame, rgb, black = false) {
   const image = ctx.getImageData(0, 0, tile.width, tile.height);
   for (let i = 0; i < image.data.length; i += 4) {
     const [r, g, b, a] = image.data.subarray(i, i + 4);
-    if (!a || r < 75 || r - g < 38 || r - b < 32) continue;
+    image.data[i + 3] = a >= 128 ? 255 : 0;
+    if (a < 128 || r < 75 || r - g < 38 || r - b < 32) continue;
     if (r > 180 && g > 85 && b < 80) continue; // Keep amber rear lights.
     // Swap the red body palette; retain tyres, windows, chrome and passengers.
     const light = Math.min(1, Math.max(.3, r / 255));

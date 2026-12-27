@@ -1,37 +1,71 @@
-import { LANES as LANE_COUNT, MAX_SPEED, NITRO_MAX_SPEED, TRAFFIC_COLORS } from './config.js?v=ammo1';
-import { elevationAt, carTurn } from './road.js';
-export { MAX_SPEED } from './config.js';
-export const RACE_LENGTH = 4800;
-export const CHECKPOINTS = [1600, 3200];
+import { LANE_CENTERS, LAP_LENGTH, MAX_SPEED, NITRO_MAX_SPEED, TRAFFIC_COLORS } from './config.js?v=fuel1';
+import { elevationAt, carTurn } from './road.js?v=fuel1';
+export { MAX_SPEED };
 export const MAX_AMMO = 40;
 export const AMMO_PER_CRATE = 5;
-const TRAFFIC_LANES = [-0.8, -0.4, 0, 0.4, 0.8];
+export const TANK_RANGE = 2000;
+export const FUEL_PER_CAN = 25;
+export const MAX_LIVES = 3;
+export const NITRO_PER_HIT = 15;
+const BOOST_SECONDS = 3;
+
+// Alternate cartridges and petrol. Only the next few pickups need to exist.
+function populatePickups(s) {
+  while (90 + s.nextPickup * 160 <= s.distance + 480) {
+    const i = s.nextPickup++;
+    s.pickups.push({z: 90 + i * 160, x: LANE_CENTERS[(i * 2 + 1) % LANE_CENTERS.length],
+      kind: i % 2 ? 'fuel' : 'ammo'});
+  }
+}
+
 export function createRace(random = Math.random) {
-  return { phase: 'ready', resumePhase: 'racing', countdown: 1, speed: 0, x: 0,
-    distance: 0, timeLeft: 65, elapsed: 0, sector: 0, overtakes: 0, hits: 0,
-    nitro: 0, nitroCharge: 100, ammo: 20, hitCooldown: 0, flash: 0, message: '', messageTime: 0,
-    shotCooldown: 0, bullets: [], effects: [], ammoCrates: Array.from({ length: 27 }, (_, i) => ({
-      z: 160 + i * 175, x: TRAFFIC_LANES[(i * 2 + 1) % LANE_COUNT], collected: false
-    })), visualTurn: 0,
+  const s = { phase: 'ready', resumePhase: 'racing', countdown: 1, speed: 0, x: 0,
+    distance: 0, elapsed: 0, sector: 0, overtakes: 0, hits: 0, endReason: '',
+    fuel: 100, lives: MAX_LIVES, boosting: false, nitroCharge: 100, ammo: 20,
+    hitCooldown: 0, flash: 0, message: '', messageTime: 0, messageKind: '',
+    shotCooldown: 0, bullets: [], effects: [], pickups: [], nextPickup: 0, visualTurn: 0,
     y: 0, verticalSpeed: 0, airHeight: 0, airborne: false, landingTime: 0, jumps: 0,
-    traffic: Array.from({ length: 30 }, (_, i) => ({ z: 80 + i * 52,
-      x: TRAFFIC_LANES[i % LANE_COUNT], speed: 24 + random() * 12, color: i % TRAFFIC_COLORS.length, passed: false, destroyed: false })) };
+    traffic: Array.from({ length: 30 }, (_, i) => ({ z: 60 + i * 52,
+      x: LANE_CENTERS[i % LANE_CENTERS.length], speed: 24 + random() * 12, color: i % TRAFFIC_COLORS.length, passed: false, destroyed: false })) };
+  populatePickups(s);
+  return s;
 }
 export function startRace(s) { if (s.phase === 'ready') s.phase = 'countdown'; }
 export function pauseRace(s) {
   if (s.phase === 'paused') s.phase = s.resumePhase;
-  else if (['racing', 'countdown'].includes(s.phase)) { s.resumePhase = s.phase; s.phase = 'paused'; }
+  else if (['racing', 'countdown'].includes(s.phase)) { s.resumePhase = s.phase; s.phase = 'paused'; s.boosting = false; }
 }
-export function activateNitro(s) {
-  if (s.phase !== 'racing' || s.nitro > 0 || s.nitroCharge <= 0) return false;
-  s.nitro = 3 * s.nitroCharge / 100;
-  s.nitroCharge = 0;
-  return true;
+function endRun(s, reason) {
+  s.phase = 'over';
+  s.boosting = false;
+  s.endReason = reason;
+}
+function notify(s, text, kind = '') {
+  s.message = text;
+  s.messageKind = kind;
+  s.messageTime = 1;
+}
+function collectPickups(s, previousDistance) {
+  s.pickups = s.pickups.filter(item => {
+    if (item.z < previousDistance - 2) return false;
+    if (item.z > s.distance + 2 || Math.abs(item.x - s.x) >= .22) return true;
+    if (item.kind === 'ammo') {
+      const gain = Math.min(AMMO_PER_CRATE, MAX_AMMO - s.ammo);
+      s.ammo += gain;
+      notify(s, gain ? 'BALAS +' + gain : 'BALAS AL MAXIMO', 'ammo');
+    } else {
+      const gain = Math.min(FUEL_PER_CAN, 100 - s.fuel);
+      s.fuel += gain;
+      notify(s, gain < FUEL_PER_CAN ? 'TANQUE LLENO' : 'GASOLINA +' + gain + '%', 'fuel');
+    }
+    return false;
+  });
+  populatePickups(s);
 }
 export function fireShot(s) {
   if (s.phase !== 'racing' || s.shotCooldown > 0) return false;
   if (s.ammo <= 0) {
-    if (s.messageTime <= 0) { s.message = 'SIN BALAS'; s.messageTime = .7; }
+    if (s.messageTime <= 0) notify(s, 'SIN BALAS', 'warning');
     return false;
   }
   s.shotCooldown = 0.24;
@@ -49,7 +83,7 @@ export function stepJump(s, previousDistance, dt) {
     if (s.speed >= 45 && before.grade > .005 && requiredForce < 0 && !s.landingTime) {
       s.airborne = true; s.y = before.height;
       s.verticalSpeed = before.grade * s.speed; s.jumps++;
-      s.message = 'SALTO'; s.messageTime = .7;
+      if (!s.messageTime) notify(s, 'SALTO');
     } else { s.y = ground.height; s.verticalSpeed = ground.grade * s.speed; }
   }
   if (s.airborne) {
@@ -71,15 +105,17 @@ export function stepRace(s, input, dt, random = Math.random) {
     return;
   }
   if (s.phase !== 'racing') return;
-  s.elapsed += dt; s.timeLeft = Math.max(0, s.timeLeft - dt);
+  if (s.lives <= 0) return endRun(s, 'crashes');
+  if (s.fuel <= 0) return endRun(s, 'fuel');
+  s.elapsed += dt;
   s.hitCooldown = Math.max(0, s.hitCooldown - dt); s.flash = Math.max(0, s.flash - dt);
   s.messageTime = Math.max(0, s.messageTime - dt);
   s.shotCooldown = Math.max(0, s.shotCooldown - dt);
-  if (s.nitro > 0) {
-    s.nitro = Math.max(0, s.nitro - dt);
-    if (s.nitro < 1e-8) s.nitro = 0;
-  }
-  const boost = s.nitro > 0;
+  const boost = !!input.nitro && !input.down && s.nitroCharge > 0;
+  const boostTime = boost ? Math.min(dt, s.nitroCharge * BOOST_SECONDS / 100) : 0;
+  s.nitroCharge = Math.max(0, s.nitroCharge - boostTime * 100 / BOOST_SECONDS);
+  if (s.nitroCharge < 1e-8) s.nitroCharge = 0;
+  s.boosting = boost && s.nitroCharge > 0;
   const boostMomentum = !boost && s.speed > MAX_SPEED;
   // Preserve turbo momentum after the charge expires. Throttle cannot add speed
   // above the normal limit. After three seconds it still carries ~330 km/h;
@@ -88,7 +124,7 @@ export function stepRace(s, input, dt, random = Math.random) {
     : boostMomentum ? (input.up ? -4.5 : -7.5) : input.up ? 65 : -12;
   const limit = boost || boostMomentum ? NITRO_MAX_SPEED : MAX_SPEED;
   const floor = boostMomentum && input.up && !input.down ? MAX_SPEED : 0;
-  s.speed = Math.max(floor, Math.min(limit, s.speed + accel * dt));
+  s.speed = Math.max(floor, Math.min(limit, s.speed + accel * (boost ? boostTime : dt)));
   const steering = Number(!!input.right) - Number(!!input.left);
   // Smooth yaw in simulation time, independent of the display refresh rate.
   const targetTurn = carTurn(s, steering);
@@ -99,7 +135,10 @@ export function stepRace(s, input, dt, random = Math.random) {
   s.x = Math.max(-1.65, Math.min(1.65, s.x));
   if (Math.abs(s.x) > 0.94 && s.speed > 22) s.speed = Math.max(22, s.speed - 55 * dt);
   const previousDistance = s.distance;
-  s.distance = Math.min(RACE_LENGTH, s.distance + s.speed * dt);
+  const travel = Math.min(s.speed * dt, s.fuel * TANK_RANGE / 100);
+  s.distance += travel;
+  s.fuel = Math.max(0, s.fuel - travel * 100 / TANK_RANGE);
+  if (s.fuel < 1e-8) s.fuel = 0;
   stepJump(s, previousDistance, dt);
   for (const car of s.traffic) { car.previousZ = car.z; car.z += car.speed * dt; }
   s.effects = s.effects.filter(effect => (effect.life -= dt) > 0);
@@ -121,39 +160,34 @@ export function stepRace(s, input, dt, random = Math.random) {
     }
     if (target) {
       target.destroyed = true; bullet.life = 0; s.hits++;
-      s.nitroCharge = Math.min(100, s.nitroCharge + 10);
-      s.message = 'NITRO +10%'; s.messageTime = 1;
+      const gain = Math.min(NITRO_PER_HIT, 100 - s.nitroCharge);
+      s.nitroCharge += gain;
+      notify(s, gain < NITRO_PER_HIT ? 'NITRO AL MAXIMO' : 'NITRO +' + gain + '%', 'nitro');
       s.effects.push({ x: target.x, z: target.z, life: 0.45 });
     }
   }
   s.bullets = s.bullets.filter(b => b.life > 0 && b.z > s.distance - 5);
-  for (const crate of s.ammoCrates) {
-    const crossed = crate.z >= previousDistance - 2 && crate.z <= s.distance + 2;
-    if (!crate.collected && s.ammo < MAX_AMMO && crossed && Math.abs(crate.x - s.x) < 0.24) {
-      crate.collected = true;
-      s.ammo = Math.min(MAX_AMMO, s.ammo + AMMO_PER_CRATE);
-      s.message = 'BALAS +5'; s.messageTime = 1;
-    }
-  }
-  s.ammoCrates = s.ammoCrates.filter(crate => !crate.collected && crate.z >= s.distance - 8);
+  collectPickups(s, previousDistance);
   for (const car of s.traffic) {
     const gap = car.z - s.distance;
     const crossed = car.previousZ >= previousDistance && car.z <= s.distance;
-    if (!car.destroyed && s.airHeight < 1.2 && !s.hitCooldown && (Math.abs(gap) < 4 || crossed) && Math.abs(car.x - s.x) < 0.32) {
+    if (!car.destroyed && !car.collided && s.airHeight < 1.2 && !s.hitCooldown && (Math.abs(gap) < 4 || crossed) && Math.abs(car.x - s.x) < 0.32) {
+      car.collided = true;
+      s.lives--;
       s.speed *= 0.42; s.hitCooldown = 1.4; s.flash = 0.4;
-      s.message = 'CHOQUE'; s.messageTime = 1;
+      notify(s, 'CHOQUE  -1 VIDA', 'warning');
+      if (!s.lives) return endRun(s, 'crashes');
     }
     if (gap < -8 && !car.passed) { car.passed = true; if (!car.destroyed) s.overtakes++; }
     if (gap < -80) {
       // Append behind the final car instead of stacking a new three-car wall.
       car.z = Math.max(s.distance + 600, ...s.traffic.map(other => other.z)) + 36 + random() * 24;
-      car.x = TRAFFIC_LANES[Math.floor(random() * LANE_COUNT)]; car.speed = 24 + random() * 12;
-      car.passed = false; car.destroyed = false;
+      car.x = LANE_CENTERS[Math.floor(random() * LANE_CENTERS.length)]; car.speed = 24 + random() * 12;
+      car.passed = false; car.destroyed = false; car.collided = false;
     }
   }
-  while (s.sector < CHECKPOINTS.length && s.distance >= CHECKPOINTS[s.sector]) {
-    s.sector++; s.timeLeft += 18; s.message = 'CHECKPOINT +18s'; s.messageTime = 2;
-  }
-  if (s.distance >= RACE_LENGTH) s.phase = 'won';
-  else if (!s.timeLeft) s.phase = 'over';
+  const sector = Math.floor(s.distance / (LAP_LENGTH / 3));
+  if (sector > s.sector && !s.messageTime) notify(s, 'TRAMO ' + (sector + 1));
+  s.sector = sector;
+  if (!s.fuel) endRun(s, 'fuel');
 }

@@ -2,17 +2,24 @@
 
 Adaptación de https://github.com/simondiep/retro-racer, revisión
 07d6a46b27b9f5aa448ab807a45b60a55380fb0b. Conserva
-la música, la carretera segmentada, la proyección pseudo-3D y los colores de
-césped/asfalto. `road.js` y `canvas-view.js` adaptan el código del repositorio.
+la música, la carretera segmentada y la proyección pseudo-3D.
+`road.js` y `canvas-view.js` adaptan el código del repositorio.
 El bucle original se sustituye por una simulación fija de 60 pasos por segundo.
 
 ## Controles y reglas
 
 - Flechas / WASD: acelerar, frenar y cambiar de carril.
-- C / Espacio o FUEGO: disparar (20 balas iniciales); recoge cajas en la pista para
-  obtener 5 balas, hasta un máximo de 40.
-- R / NITRO: consume la carga disponible (100 % dura hasta 3 s); empieza al 100 %,
-  no se recarga con el tiempo y cada auto destruido devuelve 10 %.
+- Usa C, espacio o DISPARAR para disparar. Empiezas con 20 balas. Los cartuchos
+  dorados dan 5 más, hasta 40.
+- Mantén R o NITRO para acelerar y suelta para conservar la carga. Empiezas al
+  100 % y puedes utilizar cualquier fracción. Una barra completa dura 3 s.
+  Destruir un auto con un disparo añade 15 puntos hasta 100, incluso durante
+  el impulso. No hay reserva adicional, recogidas de nitro ni recarga por tiempo.
+- Un tanque lleno permite recorrer 2 km. Cada bidón verde añade 25 puntos de
+  gasolina (hasta 500 m), con tope de 100 %. Detenerse conserva el combustible.
+  Hay cartuchos y bidones alternados cada 160 m desde el metro 90.
+- Los tres corazones indican las vidas restantes. Tras chocar tienes 1,4 s de
+  protección. Un mismo auto solo puede quitar una vida por encuentro.
 - P / Escape: pausa. Enter: iniciar / continuar. Reiniciar: nueva carrera.
 - Botones con pulsación sostenida, multitáctil y captura de puntero.
 - Máximo normal de 250 km/h y de 380 km/h con nitro. Aceleración de 0–250 km/h
@@ -21,7 +28,9 @@ El bucle original se sustituye por una simulación fija de 60 pasos por segundo.
   gradualmente hasta 250 km/h (unos 8 s en total, sin frenar ni chocar);
   al soltarlo decae más rápido y el freno permite reducirla inmediatamente.
   Salida de 1 s, 30 autos y colisiones.
-- Tres sectores, 4.8 km; cada checkpoint añade 18 s. Récord local de esta variante.
+- El recorrido de 4,8 km se repite con tramos de 1,6 km y sin límite de tiempo.
+  La partida termina al tercer choque o al quedarse sin gasolina. El récord de
+  distancia se guarda en `axbyz-racer-distance-best`, separado del tiempo anterior.
 - Pausa automática al perder foco u ocultar la página.
 - Seis elevaciones suaves. A partir de 162 km/h puede despegar en las crestas;
   el salto depende de la curvatura y de la velocidad, con gravedad y aterrizaje.
@@ -42,13 +51,12 @@ Se conservan transparencias, pasajeros, neumáticos, parabrisas y cromados.
 
 ## Geometría
 
-El escenario se dibuja a 320×240 píxeles nativos. `scenery.js` contiene pixel art
-escrito a mano: nubes, sol escalonado, dos planos de montañas, árboles con tres
-niveles de detalle, hierba y grano de asfalto anclados al terreno. Los sprites del
-escenario se dibujan con píxeles cuadrados y escala entera, sin estirar sus ejes.
-La carretera se rasteriza por filas enteras sin antialiasing; los árboles usan
-la misma perspectiva y ocultación tras crestas que los autos. El canvas conserva
-su proporción 4:3 con el borde fuera del área de dibujo.
+El canvas ajusta su resolución al espacio disponible y amplía cada píxel con
+un factor entero de píxeles físicos. La carretera se rasteriza por filas y las
+imágenes usan muestreo sin suavizado. `scenery.js` dibuja el atardecer, montañas,
+árboles y terreno. `arcade-view.js` incluye dos siluetas dibujadas a mano para
+conservar las luces del tráfico lejano. `instruments.js` contiene los iconos,
+la fuente de píxeles, los indicadores, las recogidas y los avisos.
 
 `roadAt(z)` devuelve el centro, la tangente y la curvatura de una carretera con
 rectas y siete giros con entrada/salida cosenoidal. La proyección resta el centro
@@ -68,13 +76,13 @@ que exige la cresta supera la gravedad y aterriza al volver a tocar el terreno.
 ## Módulos activos y verificación
 
 `config.js`, `road.js`, `canvas-view.js`, `race-model.js`, `arcade-view.js`,
-`arcade-controls.js`, `car-sprites.js` y `main.js`. `controls.js` permanece como referencia histórica
+`scenery.js`, `instruments.js`, `arcade-controls.js`, `car-sprites.js` y `main.js`. `controls.js` permanece como referencia histórica
 sin importarse. Los recursos se cargan desde `/retro-racer/`.
 
 Desde la raíz de AxByZ OS: `node tools/test-retro-racer.mjs` y `npm run build`.
 Las pruebas cubren continuidad y dirección de curvas, alineación de carriles,
 aceleración, tráfico, impactos, recarga, pausa, reinicio, seis elevaciones a tres
-velocidades y una carrera completa. `tools/check-retro-racer-render.mjs` comprueba
+velocidades, ambos finales y una carrera de 10 km. `tools/check-retro-racer-render.mjs` comprueba
 alfa, paletas y renderiza el juego con Canvas (requiere `@napi-rs/canvas` y `pngjs`;
 admite como argumento la ruta de sus node_modules).
 
