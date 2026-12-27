@@ -1,164 +1,282 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Prefiero Olvidar · AxByZ OS</title>
-  <link rel="icon" href="./portada.svg">
-  <style>
-    * { box-sizing:border-box }
-    [hidden] { display:none !important }
-    body { margin:0; background:#09081b; color:#faf6ff; font:15px/1.5 Tahoma,Arial,sans-serif }
-    main { margin:auto; max-width:1000px; min-height:100dvh; background:#100d2b }
-    header { min-height:300px; padding:32px; display:flex; flex-direction:column; justify-content:center;
-      background:url('./portada.svg') no-repeat right center / 480px 300px; image-rendering:pixelated }
-    header a, header span { color:#a6ecff; font:bold 13px monospace; letter-spacing:2px; text-decoration:none }
-    header a:hover { text-decoration:underline }
-    h1 { margin:12px 0 0; font:bold clamp(32px,6vw,72px)/1.02 'Courier New',monospace; letter-spacing:-.065em; text-shadow:3px 3px #663b96 }
-    nav { display:flex; background:#18143b; border-block:1px solid #4a426d }
-    button { background:none; border:0; font:inherit; color:#c7bfec; cursor:pointer; padding:13px 18px; touch-action:manipulation }
-    button:hover { background:#31265b; color:white }
-    button[aria-pressed=true] { color:#fff; background:#2d2355; box-shadow:inset 0 -3px #ff97c2 }
-    :focus-visible { outline:2px solid #97edff; outline-offset:-3px }
-    #notice { color:#c5bfe0; min-height:140px; margin:0; text-align:center; padding:45px 12px; font:14px/1.6 monospace }
-    #notice::before { content:'✦'; color:#ff9dce; display:block; font-size:24px; margin-bottom:6px }
-    #collection { padding:18px }
-    #list { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px }
-    #list button { font-size:14px; padding:8px 12px; border:1px solid #544775; overflow-wrap:anywhere }
-    #stage { display:grid; place-items:center; background:#080719; color:#c5bfe0 }
-    #stage > :is(img,video,model-viewer) { display:block; width:100%; height:clamp(220px,60dvh,640px); object-fit:contain }
-    #stage audio { margin:24px auto; max-width:100% }
-    #source { display:inline-block; padding:12px 0; color:#a6ecff }
-    #stage p { padding:12px }
-    @media(max-width:790px), (max-height:520px) {
-      header { min-height:200px; background-size:320px 200px; padding:22px }
-      h1 { font-size:clamp(32px,6vw,44px) }
-      #notice { padding:24px 12px }
-    }
-    @media(max-width:510px) {
-      header { padding:194px 16px 24px; min-height:0; text-align:center;
-        background-position:calc(50% - 12px) top; background-color:#100d2b }
-      header a, header span { font-size:11px; text-shadow:1px 1px #100d2b }
-      h1 { margin-top:5px; font-size:clamp(27px,8vw,38px) }
-      h1 br { display:none }
-      nav button { flex:1; padding:14px 2px; font-size:14px; white-space:nowrap }
-      #collection { padding:12px }
-    }
-    @media(max-height:390px) {
-      header { min-height:0; background:none; padding:12px 18px }
-      header a,header span { display:none }
-      h1 { margin:0; font-size:25px }
-      h1 br { display:none }
-      nav button { padding-block:10px }
-    }
-    @media(min-width:490px) and (min-height:300px) and (max-height:390px) {
-      header { min-height:100px; background:url('./portada.svg') no-repeat right center / 160px 100px }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6Y5F5z+2M9VneWvqHpB0wy8772jA/fYkLBiesX7PmZc=' 'sha256-IdRnJYfYPCvqbo6TRVAAkMnLf9fVCcx7Qqg0xWaBLdI=' 'sha256-LfQ5lH+D5MlSw9YHzZCyv2Y3SqmgcDgsSNHaWQyUy6A='; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; frame-src 'self' blob:; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#100d29">
+<title>Prefiero Olvidar · AxByZ OS</title>
+<link rel="icon" href="./portada.svg">
+<style>
+
+:root{color-scheme:dark;--blue:#9bebff;--pink:#ffa0cc;--muted:#b4abd8;--border:#403563}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:#f9f7ff;background:#0c0a20 radial-gradient(ellipse at top,#281b50,transparent 75%) fixed;font:15px/1.35 Tahoma,Arial,sans-serif}
+main{max-width:940px;margin:auto;min-height:100vh;min-height:100dvh;background:#110e2a;box-shadow:0 0 55px #05031366}
+header{background:url(portada.svg) no-repeat right center/320px 200px,#100d2b;image-rendering:pixelated;display:flex;flex-direction:column;justify-content:center;height:clamp(96px,14vh,144px);padding:0 28px;align-items:start}
+header a,header span,.label{color:var(--blue);font:bold 12px/1.3 'Courier New',monospace;letter-spacing:1.8px;text-transform:uppercase;text-decoration:none}
+header a:hover{text-decoration:underline}
+h1{margin:4px 0 0;font:bold clamp(36px,6vw,58px)/1 'Courier New',monospace;letter-spacing:-.075em;text-shadow:3px 3px #6b419b}
+nav{height:51px;display:flex;background:#1e1841;border-block:1px solid var(--border)}
+button,nav a{border:none;cursor:pointer;font:inherit;color:inherit;background:none;touch-action:manipulation}
+nav>*{display:flex;align-items:center;justify-content:center;gap:10px;padding:0 26px;color:#d3cbf0;font-size:15px;font-weight:bold;text-decoration:none}
+nav a{margin-left:auto;padding:0 16px}
+nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+nav [aria-pressed=true]{color:white;background:#33265b;box-shadow:inset 0 -3px var(--pink)}
+nav [aria-pressed=true] svg{color:var(--pink)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
+#renders{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.93fr);gap:24px;padding:22px 26px 24px;align-items:start}
+.player{display:flex;min-width:0;justify-content:center;background:#070619;border:1px solid var(--border);border-radius:9px;overflow:hidden;position:relative}
+video{width:100%;height:clamp(468px,calc(86dvh - 105px),800px);object-fit:contain;display:block;background:#060512}
+aside{min-width:0}
+h2{margin:6px 0 16px;font-size:clamp(21px,2.6vw,28px);letter-spacing:-.04em;line-height:1.15;text-wrap:balance}
+.label{margin:2px 0 0;color:var(--pink);font-size:12px}
+#clips{display:grid;gap:3px;padding-top:10px;border-top:1px solid var(--border)}
+#clips button{display:flex;align-items:center;text-align:left;gap:12px;min-height:52px;padding:6px 12px 6px 9px;color:#e7e1ff;border-radius:5px;border:1px solid transparent;font-size:14px;font-weight:bold}
+#clips img{width:64px;height:clamp(37px,5.9dvh,64px);border-radius:3px;object-fit:cover;background:#191537}
+#clips span{flex:1}
+#clips small,#clips b{font:13px/1 Consolas,monospace;color:var(--muted)}
+#clips b{width:16px;text-align:center}
+#clips button[aria-pressed=true]{background:#302659;border-color:#715ca2;color:white}
+#clips button[aria-pressed=true] b,#clips button[aria-pressed=true] small{color:var(--pink)}
+@media(hover:hover){nav>*:hover,#clips button:hover{background-color:#3b2f66;color:white}}
+#notice{text-align:center;padding:16px;color:var(--pink)}
+body.car main{max-width:none}
+body.car header{display:none}
+iframe{width:100%;height:calc(100vh - 51px);height:calc(100dvh - 51px);border:0;display:block}
+@media(max-width:780px){
+ header{background-size:160px 100px;height:92px;padding-left:18px}
+ #renders{padding:14px;gap:14px}
+ #clips button{gap:8px;padding-inline:6px;font-size:13px}
+ #clips img{width:56px}
+}
+@media(max-width:619px) and (orientation:portrait), (max-width:499px){
+ header{height:76px;padding-left:16px;background-position:right -18px center}
+ header a,header span,.label{font-size:11px}
+ h1{font-size:clamp(23px,7.7vw,36px);text-shadow:2px 2px #6b419b}
+ nav>*{padding:0 6px;flex:1;gap:7px;font-size:14px;white-space:nowrap}
+ nav a{flex:0 0 42px}
+ #renders{display:block;padding:10px 12px 22px}
+ video{height:clamp(215px,45dvh,500px)}
+ aside{padding-top:12px}
+ h2{margin:3px 0 10px;font-size:21px}
+ #clips{padding-top:6px}
+ #clips button{gap:9px;min-height:54px}
+ #clips img{width:55px;height:40px}
+}
+@media(max-height:670px) and (min-width:500px){
+ header{height:64px;background-size:160px 100px;padding-left:16px}
+ h1{font-size:28px}
+ #renders{padding:10px;grid-template-columns:.83fr 1fr;gap:12px}
+ video{height:calc(100dvh - 140px);min-height:170px}
+ h2{font-size:18px;margin:4px 0 8px}
+ #clips{overflow-y:auto;max-height:calc(100dvh - 201px);min-height:120px;padding-top:5px;scrollbar-color:#705998 transparent}
+ #clips button{min-height:42px;padding:3px 5px;gap:6px}
+ #clips img{height:35px;width:41px}
+}
+@media(max-width:345px){nav>*{font-size:12px;gap:4px}nav svg{width:16px}#clips button{gap:5px}}
+@media(max-height:490px){header{display:none}video{height:calc(100dvh - 75px)}#clips{max-height:calc(100dvh - 137px)}}
+
+#gate{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:20px 14px;background:radial-gradient(ellipse at 50% 32%,#302054 0,#171231 50%,#0d0a21 90%)}
+#gate form{width:min(100%,420px);overflow:hidden;background:#191433;border:1px solid #56447e;border-radius:16px;box-shadow:0 22px 70px #06041e99}
+#banner{height:112px;padding:22px 26px;display:flex;align-items:center;background:url(./portada.svg) no-repeat right center/240px 150px,#100d2b;image-rendering:pixelated;border-bottom:1px solid #493765}
+#banner strong{font:700 12px/1.4 Consolas,monospace;letter-spacing:2px;color:#9bebff;text-transform:uppercase;display:flex;align-items:center;gap:9px}
+#gate svg,#lock svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#fields{padding:22px 26px 24px}
+#gate h1{font:700 clamp(25px,7vw,34px)/1.12 'Courier New',monospace;margin:0 0 24px;letter-spacing:-.065em}
+#gate label{display:block;margin-bottom:7px;color:#e4dbff;font-size:14px;font-weight:bold}
+#entry{display:flex;align-items:center;background:#0d0a21;border:1px solid #76639e;border-radius:8px;overflow:hidden}
+#entry:focus-within{outline:2px solid #9bebff;outline-offset:2px}
+#entry input{min-width:0;flex:1;background:none;border:none;padding:13px 12px;font:16px/1.35 Tahoma,Arial,sans-serif;color:#fff;outline:none}
+#peek{display:grid;place-items:center;width:46px;height:46px;color:#cfbfec}
+#gate button:hover{filter:brightness(1.12)}
+#unlock{display:flex;align-items:center;justify-content:center;gap:9px;border-radius:8px;width:100%;min-height:46px;margin-top:18px;background:#ffabd5;color:#231437;font-size:15px;font-weight:700}
+#unlock:disabled{opacity:.75;cursor:wait}
+#msg{font:14px/1.3 Tahoma,Arial,sans-serif;color:#ffb4cf;margin:0}
+#msg:not(:empty){margin-top:12px}
+#exitlink{display:block;text-align:center;margin:19px auto 0;color:#9bebff;text-decoration:none;font-size:13px}
+#lock{margin-left:auto;flex:0 0 auto;padding:0 14px;color:var(--blue)}
+#lock svg{width:18px;height:18px}
+#open{margin-left:0}
+#notice:not([hidden]){background:#191433}
+#clips button[aria-busy=true] b{color:var(--blue)}
+@media(max-width:670px){#lock{padding:0 11px}#lock span{display:none}#open{padding:0 8px;flex:0 0 38px}}
+@media(max-width:395px){nav>*{font-size:12px;gap:5px;padding:0 4px}nav svg{width:17px}#lock{padding:0 8px}#open{flex-basis:32px}#fields{padding:21px}#banner{height:93px;padding:0 20px;background-size:210px auto}}
+@media(max-width:342px){#model svg,#movies svg{display:none}#fields{padding:16px}#banner{background-size:172px auto}}
+@media(max-height:470px){#banner{height:50px;background-size:145px auto}#fields{padding:14px 20px}#gate h1{font-size:25px;margin:0 0 12px}#unlock,#exitlink{margin-top:11px}#gate{padding:8px}#entry input{padding:8px 12px}}
+</style>
 </head>
 <body>
-<main>
-  <header>
-    <div><a href="/" target="_top">AXBYZ OS</a><span> / VISOR WEB</span></div>
-    <h1>Prefiero <br>Olvidar</h1>
-  </header>
-  <nav aria-label="Contenido de Prefiero Olvidar">
-    <button data-section="modelos" aria-pressed="true">Modelos 3D</button>
-    <button data-section="reels" aria-pressed="false">Reels</button>
-    <button data-section="varios" aria-pressed="false">Varios</button>
-  </nav>
-  <p id="notice" role="status">Cargando…</p>
-  <section id="collection" hidden aria-label="Materiales">
-    <div id="list"></div>
-    <div id="stage"></div>
-    <a id="source" target="_blank" rel="noopener">Abrir archivo ↗</a>
-  </section>
-</main>
-<script type="module">
-  const get = id => document.getElementById(id);
-  const tabs = document.querySelectorAll('[data-section]');
-  const messages = {
-    modelos: 'Aún no hay modelos 3D publicados.',
-    reels: 'Aún no hay reels publicados.',
-    varios: 'Aún no hay otros materiales publicados.'
-  };
-  const stage = get('stage');
-  let catalog, selected = 'modelos';
-  function clearStage() {
-    for (const media of stage.querySelectorAll('video,audio')) {
-      media.pause();
-      media.removeAttribute('src');
-      media.load();
-    }
-    stage.replaceChildren();
+<div id="gate">
+<form id="access" method="post">
+<div id="banner"><strong><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="2.5"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg>Privado</strong></div>
+<div id="fields">
+<h1>Prefiero Olvidar</h1>
+<input type="text" autocomplete="username" value="Prefiero Olvidar" hidden>
+<label for="pass">Contraseña</label>
+<div id="entry"><input type="password" id="pass" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required enterkeyhint="go">
+<button type="button" id="peek" aria-label="Mostrar contraseña" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path hidden id="slash" d="m3 3 18 18"/></svg></button></div>
+<p id="msg" role="status" aria-live="polite"></p>
+<button id="unlock" type="submit">Abrir visor</button>
+<a id="exitlink" href="../../" target="_top">← AxByZ OS</a>
+<noscript>Activa JavaScript para abrir este visor.</noscript>
+</div>
+</form>
+</div>
+<div id="slot" hidden></div>
+<script>
+(()=>{
+'use strict';
+const cfg={"iterations":1200000,"salt":"2QdrEJnFEVJAZT0kcxuTpzOsLSDQu4lg","entry":"63dc095287355093f163614551c0da4a"};
+const $=id=>document.getElementById(id);
+const msg=text=>$('msg').textContent=text;
+const utf=new TextEncoder(),decode=bytes=>new TextDecoder().decode(bytes);
+const password=$('pass'),form=$('access'),enter=$('unlock');
+$('exitlink').hidden=self!==top;
+let session=null,attempt=0;
+function reveal(show){
+ password.type=show?'text':'password';
+ $('peek').setAttribute('aria-label',show?'Ocultar contraseña':'Mostrar contraseña');
+ $('peek').setAttribute('aria-pressed',String(show));
+ $('slash').toggleAttribute('hidden',!show);
+}
+$('peek').onclick=()=>{reveal(password.type==='password');password.focus()};
+function busy(on){
+ enter.disabled=on;password.disabled=on;
+ enter.textContent=on?'Abriendo…':'Abrir visor';
+}
+async function fetchPrivate(key,id,signal){
+ if(!/^[a-f0-9]{32}$/.test(id))throw Error('Recurso desconocido');
+ const r=await fetch('./datos/'+id+'.bin',{signal,credentials:'omit',redirect:'error'});
+ if(!r.ok)throw Error('Descarga incompleta');
+ const box=new Uint8Array(await r.arrayBuffer());
+ return crypto.subtle.decrypt({name:'AES-GCM',iv:box.subarray(0,12),additionalData:utf.encode(id)},key,box.subarray(12));
+}
+function lock(){
+ attempt++;
+ const old=session;
+ session=null;
+ if(old){old.stop.abort();old.urls.forEach(url=>URL.revokeObjectURL(url));old.urls.clear()}
+ const player=document.querySelector('video');
+ if(player){player.pause();player.removeAttribute('src');player.load()}
+ $('slot').hidden=true;$('slot').replaceChildren();
+ document.body.classList.remove('car');$('gate').hidden=false;
+ password.value='';busy(false);reveal(false);msg('');
+}
+addEventListener('pagehide',lock);
+addEventListener('pageshow',e=>{if(e.persisted)lock()});
+function open(s,manifest){
+ const live=()=>session===s;
+ const read=id=>fetchPrivate(s.key,id,s.stop.signal);
+ const make=(bytes,type)=>{
+  if(!live())throw Error('Cerrado');
+  const url=URL.createObjectURL(new Blob([bytes],{type}));s.urls.add(url);return url;
+ };
+ const release=url=>{if(url){s.urls.delete(url);URL.revokeObjectURL(url)}};
+ const {markup,reels,model,base}=manifest;
+ $('slot').innerHTML=markup;
+ const video=document.querySelector('video'),viewer=$('viewer'),query=new URLSearchParams(location.search);
+ const pad=n=>String(n).padStart(2,'0');
+ const notice=text=>{if(live()){$('notice').textContent=text;$('notice').hidden=!text}};
+ const args=new URLSearchParams({modelo:'1'});
+ if(query.get('modelo')!=='1'||query.has('xyzan'))args.set('xyzan','1');
+ const zone=query.get('zona');if(['costado','luneta','maleta'].includes(zone))args.set('zona',zone);
+ $('open').href='./?'+args;
+ if(self!==top){$('home').hidden=true;$('inside').hidden=false}
+ $('lock').onclick=()=>{lock();password.focus()};
+ let current=-1,playURL=null,serial=0,carMode=false,preparing=false,baseURL=null;
+ const items=reels.map((clip,index)=>{
+   const btn=document.createElement('button'),time=Math.round(clip.duracion);
+   btn.innerHTML='<b aria-hidden="true"></b><img alt=""><span></span><small></small>';
+   btn.querySelector('span').textContent=clip.titulo;
+   btn.querySelector('img').src=clip.poster;
+   btn.querySelector('small').textContent=Math.floor(time/60)+':'+pad(time%60);
+   btn.onclick=()=>choose(index,true);
+   $('clips').append(btn);return btn;
+ });
+ async function choose(n,play){
+  const seq=++serial,clip=reels[n];
+  items.forEach((b,i)=>{
+   b.setAttribute('aria-pressed',String(n===i));
+   b.setAttribute('aria-busy',String(n===i&&current!==n));
+   b.querySelector('b').textContent=n===i?'▶':pad(i+1);
+  });
+  $('pos').textContent='Render '+pad(n+1)+' / '+pad(items.length);
+  $('now').textContent=clip.titulo;notice('');
+  if(current!==n){
+   video.pause();video.removeAttribute('src');video.poster=clip.poster;video.load();
+   release(playURL);playURL=null;current=-1;
+   $('now').textContent='Cargando · '+clip.titulo;
+   try{
+    const bytes=await read(clip.id);
+    if(!live()||seq!==serial)return;
+    current=n;playURL=make(bytes,'video/mp4');video.src=playURL;
+    $('now').textContent=clip.titulo;items[n].setAttribute('aria-busy','false');
+   }catch{
+    if(live()&&seq===serial&&!carMode)notice('No se pudo abrir el render. Vuelve a seleccionarlo.');
+    return;
+   }
   }
-  function showItem(item, button) {
-    clearStage();
-    for (const entry of get('list').children) entry.setAttribute('aria-pressed', String(entry === button));
-    const link = get('source');
-    link.href = item.url;
-    const ext = item.url.pathname.split('.').pop().toLowerCase();
-    const type = ['glb','gltf'].includes(ext) ? 'model-viewer'
-      : ['mp4','webm','mov'].includes(ext) ? 'video'
-      : ['mp3','wav','ogg','m4a'].includes(ext) ? 'audio'
-      : ['jpg','jpeg','webp','png','gif','avif'].includes(ext) ? 'img' : '';
-    if (!type) return;
-    const media = document.createElement(type);
-    const fail = () => {
-      if (!media.isConnected) return;
-      const error = document.createElement('p');
-      error.textContent = 'No se pudo mostrar este archivo. Puedes abrirlo por separado.';
-      stage.replaceChildren(error);
-    };
-    media.addEventListener('error', fail, {once:true});
-    media.setAttribute('aria-label',item.titulo);
-    if (type === 'model-viewer') {
-      media.setAttribute('camera-controls','');
-      media.setAttribute('shadow-intensity','1');
-      media.setAttribute('alt',item.titulo);
-      import('https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js').catch(fail);
-    } else if (type === 'img') media.alt = item.titulo;
-    else {
-      media.controls = true;
-      media.playsInline = true;
-      media.preload = 'metadata';
-    }
-    media.setAttribute('src', item.url);
-    stage.append(media);
+  if(play&&!carMode){
+   video.play().catch(()=>{if(live()&&!carMode&&seq===serial)notice('Pulsa reproducir en el video para verlo.')});
+   if(innerWidth<620)document.querySelector('.player').scrollIntoView({block:'nearest'});
   }
-  function showSection(key) {
-    selected = key;
-    for (const tab of tabs) tab.setAttribute('aria-pressed', String(tab.dataset.section === key));
-    if (!catalog) return;
-    clearStage();
-    const list = get('list');
-    list.replaceChildren();
-    for (const entry of catalog[key]) {
-      if (!entry?.titulo || !entry.archivo) continue;
-      let url;
-      try { url = new URL(entry.archivo, location.href); } catch { continue; }
-      if (url.protocol !== 'https:' && url.origin !== location.origin) continue;
-      const button = document.createElement('button');
-      button.textContent = entry.titulo;
-      button.addEventListener('click', () => showItem({titulo:entry.titulo,url}, button));
-      list.append(button);
-    }
-    get('notice').hidden = !!list.childElementCount;
-    get('notice').textContent = messages[key];
-    get('collection').hidden = !list.childElementCount;
-    list.firstElementChild?.click();
-  }
-  for (const tab of tabs) tab.addEventListener('click', () => showSection(tab.dataset.section));
-  try {
-    const response = await fetch('./contenido.json',{cache:'no-cache'});
-    if (!response.ok) throw Error();
-    const data = await response.json();
-    if (!Object.keys(messages).every(key => Array.isArray(data[key]))) throw Error();
-    catalog = data;
-    showSection(selected);
-  } catch {
-    get('notice').textContent = 'No se pudo cargar el contenido. Vuelve a intentarlo en unos instantes.';
-  }
+ }
+ video.onplaying=()=>notice('');
+ video.onerror=()=>{if(live()&&!carMode&&video.hasAttribute('src'))notice('No se pudo reproducir el video.')};
+ async function show(car){
+   carMode=car;notice('');document.body.classList.toggle('car',car);
+   $('movies').setAttribute('aria-pressed',String(!car));$('model').setAttribute('aria-pressed',String(car));
+   $('renders').hidden=car;$('open').hidden=viewer.hidden=!car;window.scrollTo(0,0);
+   if(car){
+    video.pause();
+    if(viewer.hasAttribute('srcdoc'))return;
+    notice('Abriendo el modelo 3D…');if(preparing)return;preparing=true;
+    try{
+     const [html,b]=await Promise.all([read(model),read(base)]);
+     if(!live())return;
+     baseURL=make(b,'application/octet-stream');
+     const dest=decode(html).replace('<body>','<body data-base="'+baseURL+'" data-query="'+args.toString().replaceAll('&','&amp;')+'">');
+     if(carMode)notice('');
+     viewer.srcdoc=dest;
+    }catch{
+     if(live()&&carMode)notice('No se pudo abrir el modelo. Pulsa Modelo 3D para reintentar.');
+     release(baseURL);baseURL=null;
+    }finally{preparing=false}
+   }else{
+    const spin=viewer.contentDocument?.getElementById('spin');
+    if(spin?.getAttribute('aria-pressed')==='true')spin.click();
+    if(current<0)choose(0,false);
+   }
+ }
+ $('movies').onclick=()=>show(false);$('model').onclick=()=>show(true);
+ $('gate').hidden=true;$('slot').hidden=false;show(query.get('modelo')==='1');
+}
+form.addEventListener('submit',async event=>{
+ event.preventDefault();
+ if(enter.disabled||session)return;
+ if(!window.isSecureContext||!crypto.subtle){msg('Abre este visor por HTTPS en un navegador actualizado.');return}
+ const t=++attempt,buf=utf.encode(password.value);password.value='';reveal(false);password.blur();busy(true);msg('');
+ try{
+  const material=await crypto.subtle.importKey('raw',buf,'PBKDF2',false,['deriveKey']);buf.fill(0);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',iterations:cfg.iterations,salt:Uint8Array.from(atob(cfg.salt),c=>c.charCodeAt(0))},material,{name:'AES-GCM',length:256},false,['decrypt']);
+  if(t!==attempt)return;
+  const stop=new AbortController();
+  const bytes=await fetchPrivate(key,cfg.entry,stop.signal);
+  if(t!==attempt)return;
+  const manifest=JSON.parse(decode(bytes));
+  session={key,stop,urls:new Set()};open(session,manifest);
+ }catch(err){
+  if(t!==attempt)return;
+  if(session)lock();
+  busy(false);msg(err.name==='OperationError'?'Contraseña incorrecta. Inténtalo de nuevo.':'No se pudo abrir el visor. Revisa la conexión y vuelve a intentar.');
+  password.focus();
+ }finally{buf.fill(0)}
+});
+})();
 </script>
 </body>
 </html>
