@@ -1,7 +1,7 @@
 // Road segments and perspective adapted from simondiep/retro-racer/src/road.js.
 // All actors use road-relative x and the same tangent-aligned camera.
 import { RUMBLE_LENGTH, SEGMENT_LENGTH, TOTAL_SEGMENTS, ROAD_WIDTH,
-  CAMERA_BACK, CAMERA_HEIGHT, LAP_LENGTH, HORIZON } from './config.js?v=nitro2';
+  CAMERA_BACK, CAMERA_HEIGHT, LAP_LENGTH, HORIZON } from './config.js?v=misiles1';
 
 // [start metre, end metre, new tangent]. Cosine easing gives zero curvature
 // at both ends of every bend, with real straight sections between bends.

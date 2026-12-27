@@ -27,6 +27,7 @@ button:disabled{color:#707070;cursor:default}
 kbd{font:12px 'Courier New',monospace;margin-left:9px;color:#c2cbe2;letter-spacing:0}
 #btn-touch-nitro,.nitro{color:#59e7ff}
 #btn-touch-fire,.ammo{color:#ffcf56}
+#btn-touch-fire canvas{image-rendering:pixelated;vertical-align:middle;margin-right:6px}
 #btn-touch-up,.fuel{color:#58f6b0}
 #btn-touch-down{color:#ff8881}
 #btn-touch-left,#btn-touch-right{font-size:18px}
@@ -36,6 +37,34 @@ dialog::backdrop{background:#070a20b0}
 dialog h2{margin:0;font:italic bold 21px monospace;color:#ffcf56}
 dialog a{color:#98deff}
 dialog small{display:block;color:#bec5dc;margin:10px 0}
+#btn-ranking svg{vertical-align:middle;margin-right:5px}
+#ranking{width:min(490px,96vw);max-width:none;max-height:94dvh;padding:0;overflow:auto;color:#fff;border:2px solid #8995bd;background:#10142c}
+#ranking header{display:flex;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(90deg,#1d2255,#283478);border-bottom:2px solid #56618f;padding:10px 12px}
+#ranking h2{font:bold italic 21px 'Courier New',monospace;letter-spacing:1px;color:#ffda61;text-shadow:2px 2px #121326}
+#ranking .flag{background:repeating-conic-gradient(#151735 0 25%,white 0 50%) 0/8px 8px;width:32px;height:16px;display:inline-block;margin-right:10px;vertical-align:baseline}
+#ranking button{touch-action:manipulation}
+#ranking .board-body{padding:12px}
+#ranking table{width:100%;border-spacing:0;text-align:right;font:bold 14px/1.4 'Courier New',monospace;font-variant-numeric:tabular-nums}
+#ranking th{font:12px Tahoma,Arial,sans-serif;color:#aebee0}
+#ranking th,#ranking td{padding:7px 5px}
+#ranking :is(th,td):nth-child(2){text-align:left;max-width:11ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ranking tbody tr:nth-child(odd){background:#1c2243}
+#ranking tbody tr:first-child{color:#ffdc64}
+#ranking tr.latest{box-shadow:inset 3px 0 #51e9ff;background:#113853!important}
+#ranking #pilot-form{display:flex;align-items:center;gap:8px;margin:12px 0 4px}
+#ranking input{min-width:0;flex:1;padding:6px;color:white;font:bold 16px monospace;background:#070a1c;border:2px inset #a0b3da}
+#ranking p{color:#c3cfee;margin:8px 0;line-height:1.4}
+#ranking #ranking-summary{font-weight:bold;color:#7ceeff;margin-top:0}
+#ranking #ranking-empty{padding:20px 4px;text-align:center}
+#ranking #ranking-save{min-height:34px}
+#ranking #ranking-status{margin:6px 0 0;font-size:12px}
+#ranking .backup{display:flex;gap:16px;border-top:1px solid #373f66;margin-top:10px;padding-top:4px}
+#ranking .backup button{color:#a9daff;box-shadow:none;text-decoration:underline;padding:6px 0;background:transparent;border:0;font-weight:normal}
+#ranking .backup button:focus-visible{outline-color:#ffda61}
+#ranking .backup button:disabled{color:#9a9fb8;text-decoration:none}
+@media(max-width:600px){#btn-ranking span{display:none}#btn-ranking svg{margin:0}}
+@media(max-width:370px){#ranking .board-body{padding:8px}#ranking th,#ranking td{padding:7px 2px}#ranking table{font-size:13px}}
+@media(max-height:480px) and (orientation:landscape){#btn-touch-fire canvas{display:block;margin:0 auto 3px}}
 @media(max-width:720px),(pointer:coarse){.brand,kbd{display:none}.toolbar{gap:3px}.toolbar button{padding:2px 6px;min-width:0!important;font-size:11px;min-height:34px}.retro-touch-controls button{font-size:12px}}
 @media(max-width:720px) and (orientation:portrait){.retro-touch-controls{grid-template-columns:repeat(3,minmax(0,1fr))}.retro-touch-controls button{height:clamp(46px,8dvh,76px)}}
 @media(max-height:480px) and (orientation:landscape){
@@ -58,15 +87,16 @@ dialog small{display:block;color:#bec5dc;margin:10px 0}
 <button id="btn-start" type="button" disabled>Jugar</button>
 <button id="btn-pause" type="button" hidden>Pausa</button>
 <button id="btn-reload-mini" type="button">Reiniciar</button>
+<button id="btn-ranking" type="button" aria-label="Clasificación Top 10" title="Clasificación Top 10 (T)" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path fill="#17182c" d="M3 1h10v1h3v5h-2v2h-3v1H9v2h3v1h1v3H3v-3h1v-1h3v-2H5V9H2V7H0V2h3z"/><path fill="#ffb325" d="M1 3h3v1H2v2h2v2H3V7H1zm11 0h3v4h-2v1h-1V6h2V4h-2zM4 2h8v5h-1v1h-1v1H6V8H5V7H4zM8 9v4H7V9zm-3 4h6v1H5z"/><path fill="#fff587" d="M5 2h6v1H5zm0 2h2v3H5zm1 3h2v1H6zM5 13h3v1H5z"/></svg><span>Top 10</span></button>
 <button id="btn-audio-toggle" type="button">Sonido: ON</button>
 <button id="btn-help" type="button" aria-label="Controles y créditos" title="Controles y créditos">?</button>
 <button id="btn-fullscreen" type="button" aria-label="Pantalla completa" title="Pantalla completa">⛶</button>
 </div>
 <div id="stage">
-<canvas id="canvas" width="320" height="240" tabindex="0" aria-label="Retro Racer. Flechas o WASD para conducir. C o espacio para disparar. Pulsa R para activar o cortar el nitro. P para pausa."></canvas>
+<canvas id="canvas" width="320" height="240" tabindex="0" aria-label="Retro Racer. Flechas o WASD para conducir. C o espacio para lanzar misiles. R para activar o cortar el nitro. P para pausa. T para clasificación."></canvas>
 </div>
 <div class="retro-touch-controls" aria-label="Controles de conducción">
-<button id="btn-touch-fire" data-drive="fire" type="button">DISPARAR<kbd>C</kbd></button>
+<button id="btn-touch-fire" data-drive="fire" type="button" aria-label="Lanzar misiles"><canvas id="missile-icon" width="15" height="15" aria-hidden="true"></canvas>MISIL<kbd>C</kbd></button>
 <button id="btn-touch-down" data-drive="down" type="button">FRENO<kbd>↓ S</kbd></button>
 <button id="btn-touch-up" data-drive="up" type="button">ACELERAR<kbd>↑ W</kbd></button>
 <button id="btn-touch-left" data-drive="left" type="button" aria-label="Girar a la izquierda">◀<kbd>A</kbd></button>
@@ -74,18 +104,37 @@ dialog small{display:block;color:#bec5dc;margin:10px 0}
 <button id="btn-touch-nitro" aria-pressed="false" type="button" title="Pulsa para activar o cortar el nitro">NITRO<kbd>R</kbd></button>
 </div>
 <p id="race-status" role="status"></p>
+<dialog id="ranking" aria-labelledby="ranking-title">
+<header><h2 id="ranking-title"><span class="flag"></span>TOP 10</h2><form method="dialog"><button autofocus>Volver</button></form></header>
+<div class="board-body">
+<p id="ranking-summary"></p>
+<table aria-label="Mejores carreras por distancia">
+<thead><tr><th>#</th><th>Piloto</th><th>Metros</th><th>Blancos</th><th>km/h</th></tr></thead>
+<tbody id="ranking-list"></tbody>
+</table>
+<p id="ranking-empty">Termina una carrera para registrar tu primera marca.</p>
+<form id="pilot-form"><label for="pilot-name">Apodo</label><input id="pilot-name" maxlength="10" autocomplete="off" placeholder="Piloto" spellcheck="false"><button id="ranking-save">Guardar</button></form>
+<p id="ranking-status" role="status"></p>
+<div class="backup">
+<button type="button" id="backup-save">Descargar copia</button>
+<button type="button" id="backup-load" title="Combina las marcas y conserva las diez mejores">Restaurar copia</button>
+<input type="file" id="backup-file" accept=".json,application/json" hidden>
+</div>
+</div>
+</dialog>
 <dialog id="help">
 <h2>Retro Racer</h2>
 <p>Recorre tantos kilómetros como puedas. La carrera termina al tercer choque o cuando te quedas sin gasolina.</p>
 <p><b class="fuel">Bidón verde</b> · +25 % de gasolina, hasta 500 m extra.<br>
-<b class="ammo">Cartuchos dorados</b> · +5 balas, máximo 40.<br>
+<b class="ammo">Misil con punta roja</b> · +5 misiles, máximo 40.<br>
 <b class="nitro">Nitro azul</b> · Pulsa R o NITRO para usar toda la carga. Vuelve a pulsar para cortar el impulso y guardar lo que queda. Cada auto destruido suma 15 puntos, hasta el 100 %.</p>
-<p>Usa las flechas o WASD para conducir, C o espacio para disparar y P para pausar. También puedes mantener varios botones a la vez.</p>
+<p>Usa las flechas o WASD para conducir, C o espacio para lanzar misiles y P para pausar. Velocidad máxima de 320 km/h y 450 km/h con nitro.</p>
+<p>Pulsa T o el trofeo para ver las diez mejores distancias y elegir tu apodo. Se registra cada carrera al terminar.</p>
 <small>Base de <a href="https://github.com/simondiep/retro-racer" target="_blank" rel="noopener noreferrer">simondiep</a> · Sprites de Turbo OutRun / SEGA, rip de Yawackhary · Música de Josh Penn-Pierson</small>
 <form method="dialog"><button>Volver</button></form>
 </dialog>
 <audio id="music-background" src="/retro-racer/assets/sounds/The_Chip_Life_v1.0.mp3" loop preload="none"></audio>
 </main>
-<script src="/retro-racer/src/main.js?v=nitro2" type="module"></script>
+<script src="/retro-racer/src/main.js?v=misiles1" type="module"></script>
 </body>
 </html>

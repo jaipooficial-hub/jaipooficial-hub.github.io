@@ -1,6 +1,6 @@
 // User-provided Ferrari F40 / Turbo OutRun sheet, with transparent backdrop.
 // Coordinates use the 2048-wide preview. Only top-row sprites 1, 2, 3 and 7.
-import { TRAFFIC_COLORS } from './config.js?v=nitro2';
+import { TRAFFIC_COLORS } from './config.js?v=misiles1';
 
 const FRAMES = {
   left: [14, 76, 249, 158],

@@ -1,5 +1,5 @@
-import { LANE_CENTERS, LAP_LENGTH, MAX_SPEED, NITRO_MAX_SPEED, TRAFFIC_COLORS } from './config.js?v=nitro2';
-import { elevationAt, carTurn } from './road.js?v=nitro2';
+import { LANE_CENTERS, LAP_LENGTH, MAX_SPEED, NITRO_MAX_SPEED, TRAFFIC_COLORS } from './config.js?v=misiles1';
+import { elevationAt, carTurn } from './road.js?v=misiles1';
 export { MAX_SPEED };
 export const MAX_AMMO = 40;
 export const AMMO_PER_CRATE = 5;
@@ -9,7 +9,7 @@ export const MAX_LIVES = 3;
 export const NITRO_PER_HIT = 15;
 const BOOST_SECONDS = 3;
 
-// Alternate cartridges and petrol. Only the next few pickups need to exist.
+// Alternate missiles and petrol. Only the next few pickups need to exist.
 function populatePickups(s) {
   while (90 + s.nextPickup * 160 <= s.distance + 480) {
     const i = s.nextPickup++;
@@ -19,11 +19,11 @@ function populatePickups(s) {
 }
 
 export function createRace(random = Math.random) {
-  const s = { phase: 'ready', resumePhase: 'racing', countdown: 1, speed: 0, x: 0,
+  const s = { phase: 'ready', resumePhase: 'racing', countdown: 1, speed: 0, peakSpeed: 0, x: 0,
     distance: 0, elapsed: 0, sector: 0, overtakes: 0, hits: 0, endReason: '',
     fuel: 100, lives: MAX_LIVES, nitroOn: false, boosting: false, nitroCharge: 100, ammo: 20,
     hitCooldown: 0, flash: 0, message: '', messageTime: 0, messageKind: '',
-    shotCooldown: 0, bullets: [], effects: [], pickups: [], nextPickup: 0, visualTurn: 0,
+    shotCooldown: 0, missiles: [], effects: [], pickups: [], nextPickup: 0, visualTurn: 0,
     y: 0, verticalSpeed: 0, airHeight: 0, airborne: false, landingTime: 0, jumps: 0,
     traffic: Array.from({ length: 30 }, (_, i) => ({ z: 60 + i * 52,
       x: LANE_CENTERS[i % LANE_CENTERS.length], speed: 24 + random() * 12, color: i % TRAFFIC_COLORS.length, passed: false, destroyed: false })) };
@@ -58,7 +58,7 @@ function collectPickups(s, previousDistance) {
     if (item.kind === 'ammo') {
       const gain = Math.min(AMMO_PER_CRATE, MAX_AMMO - s.ammo);
       s.ammo += gain;
-      notify(s, gain ? 'BALAS +' + gain : 'BALAS AL MAXIMO', 'ammo');
+      notify(s, gain ? 'MISILES +' + gain : 'MISILES AL MAXIMO', 'ammo');
     } else {
       const gain = Math.min(FUEL_PER_CAN, 100 - s.fuel);
       s.fuel += gain;
@@ -71,12 +71,12 @@ function collectPickups(s, previousDistance) {
 export function fireShot(s) {
   if (s.phase !== 'racing' || s.shotCooldown > 0) return false;
   if (s.ammo <= 0) {
-    if (s.messageTime <= 0) notify(s, 'SIN BALAS', 'warning');
+    if (s.messageTime <= 0) notify(s, 'SIN MISILES', 'warning');
     return false;
   }
   s.shotCooldown = 0.24;
   s.ammo--;
-  s.bullets.push({ z: s.distance + 3, x: s.x, speed: s.speed + 180, life: 1.6, height: s.airHeight + .6 });
+  s.missiles.push({ z: s.distance + 3, x: s.x, speed: s.speed + 180, life: 1.6, height: s.airHeight + .6 });
   return true;
 }
 export function stepJump(s, previousDistance, dt) {
@@ -128,9 +128,9 @@ export function stepRace(s, input, dt, random = Math.random) {
   s.boosting = boost && s.nitroOn;
   const boostMomentum = !boost && s.speed > MAX_SPEED;
   // Preserve turbo momentum after the charge expires. Throttle cannot add speed
-  // above the normal limit. After three seconds it still carries ~330 km/h;
+  // above the normal limit. After three seconds it still carries ~400 km/h;
   // the remaining momentum fades naturally instead of hitting a timed cap.
-  const accel = input.down ? -95 : boost ? 110
+  const accel = input.down ? -95 : boost ? 130
     : boostMomentum ? (input.up ? -4.5 : -7.5) : input.up ? 65 : -12;
   const limit = boost || boostMomentum ? NITRO_MAX_SPEED : MAX_SPEED;
   const floor = boostMomentum && input.up && !input.down ? MAX_SPEED : 0;
@@ -141,9 +141,10 @@ export function stepRace(s, input, dt, random = Math.random) {
   s.visualTurn += (targetTurn - s.visualTurn) * (1 - Math.exp(-dt / .12));
   // x is relative to the road, just like traffic and shots. The camera and car
   // follow the track tangent automatically; steering only changes lane offset.
-  s.x += steering * Math.min(2.1, s.speed / MAX_SPEED * 1.6) * dt;
+  s.x += steering * Math.min(2.1, s.speed * .023) * dt;
   s.x = Math.max(-1.65, Math.min(1.65, s.x));
   if (Math.abs(s.x) > 0.94 && s.speed > 22) s.speed = Math.max(22, s.speed - 55 * dt);
+  s.peakSpeed = Math.max(s.peakSpeed, Math.round(s.speed * 3.6));
   const previousDistance = s.distance;
   const travel = Math.min(s.speed * dt, s.fuel * TANK_RANGE / 100);
   s.distance += travel;
@@ -153,30 +154,30 @@ export function stepRace(s, input, dt, random = Math.random) {
   for (const car of s.traffic) { car.previousZ = car.z; car.z += car.speed * dt; }
   s.effects = s.effects.filter(effect => (effect.life -= dt) > 0);
   if (input.fire) fireShot(s);
-  for (const bullet of s.bullets) {
-    const previousZ = bullet.z;
-    bullet.z += bullet.speed * dt; bullet.life -= dt;
-    // Guided arcade rounds settle towards traffic after firing during a jump.
-    bullet.height = Math.max(.6, (bullet.height ?? .6) - 5 * dt);
+  for (const missile of s.missiles) {
+    const previousZ = missile.z;
+    missile.z += missile.speed * dt; missile.life -= dt;
+    // Missiles settle towards traffic after firing during a jump.
+    missile.height = Math.max(.6, (missile.height ?? .6) - 16 * dt);
     // Swept relative collision: even at nitro speed a shot cannot skip a car.
     let target = null, firstHit = Infinity;
     for (const car of s.traffic) {
-      if (car.destroyed || bullet.height > 1.5 || Math.abs(car.x - bullet.x) > 0.22) continue;
-      const before = car.previousZ - previousZ, after = car.z - bullet.z;
+      if (car.destroyed || missile.height > 1.5 || Math.abs(car.x - missile.x) > 0.22) continue;
+      const before = car.previousZ - previousZ, after = car.z - missile.z;
       if (before >= -3 && after <= 3) {
         const hit = Math.max(0, (before - 3) / Math.max(0.001, before - after));
         if (hit < firstHit) { firstHit = hit; target = car; }
       }
     }
     if (target) {
-      target.destroyed = true; bullet.life = 0; s.hits++;
+      target.destroyed = true; missile.life = 0; s.hits++;
       const gain = Math.min(NITRO_PER_HIT, 100 - s.nitroCharge);
       s.nitroCharge += gain;
       notify(s, gain < NITRO_PER_HIT ? 'NITRO AL MAXIMO' : 'NITRO +' + gain + '%', 'nitro');
       s.effects.push({ x: target.x, z: target.z, life: 0.45 });
     }
   }
-  s.bullets = s.bullets.filter(b => b.life > 0 && b.z > s.distance - 5);
+  s.missiles = s.missiles.filter(b => b.life > 0 && b.z > s.distance - 5);
   collectPickups(s, previousDistance);
   for (const car of s.traffic) {
     const gap = car.z - s.distance;

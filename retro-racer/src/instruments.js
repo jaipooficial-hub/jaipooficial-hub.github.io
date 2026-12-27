@@ -1,4 +1,4 @@
-import { drawPixelSprite } from './scenery.js?v=nitro2';
+import { drawPixelSprite } from './scenery.js?v=misiles1';
 
 const FONT = {
  A:[14,17,17,31,17,17,17],B:[30,17,17,30,17,17,30],C:[14,17,16,16,16,17,14],D:[30,17,17,17,17,17,30],E:[31,16,16,30,16,16,31],F:[31,16,16,30,16,16,16],G:[14,17,16,23,17,17,15],H:[17,17,17,31,17,17,17],I:[31,4,4,4,4,4,31],J:[7,2,2,2,18,18,12],K:[17,18,20,24,20,18,17],L:[16,16,16,16,16,16,31],M:[17,27,21,21,17,17,17],N:[17,25,21,19,17,17,17],O:[14,17,17,17,17,17,14],P:[30,17,17,30,16,16,16],Q:[14,17,17,17,21,18,13],R:[30,17,17,30,20,18,17],S:[15,16,16,14,1,1,30],T:[31,4,4,4,4,4,4],U:[17,17,17,17,17,17,14],V:[17,17,17,17,17,10,4],W:[17,17,17,21,21,21,10],X:[17,17,10,4,10,17,17],Y:[17,17,10,4,4,4,4],Z:[31,1,2,4,8,16,31],
@@ -19,15 +19,15 @@ const colors={ammo:'#ffce48',fuel:'#58ffc0',nitro:'#52dfff',warning:'#ff6274'};
 const palette={
   d:ink,a:'#ff9135',g:'#ffd54b',b:'#aa4e22',w:'#fff5bf',s:'#f0ffff',
   e:'#08705b',l:'#12d992',h:'#7fffd1',c:'#57eaff',v:'#2275ed',
-  r:'#ff405c',p:'#ffc8b8',m:'#ae254e'
+  r:'#ff405c',p:'#ffc8b8',m:'#ae254e',t:'#bad5eb',u:'#677894'
 };
 const sprites={
   ammo:[
-    '..d...d...d..','.dwd.dwd.dwd.','dwagdwagdwagd',
-    'dwgadwgadwgad','dgaadgaadgaad','dbbbdbbbdbbbd',
-    'dwggdwggdwggd','dwgadwgadwgad','dwgadwgadwgad',
-    'dwgadwgadwgad','dwgadwgadwgad','dggadggadggad',
-    'dbbbdbbbdbbbd','dwggdwggdwggd','ddddddddddddd'
+    '...........dddd','.........ddprrd','........dsrrrmd',
+    '.......dsswrmmd','......dssstudd.','.....dcssstud..',
+    '..dddsvcstud...','.drrsssvtud....','dmmssstsvd.....',
+    '.dddtsturd.....','..gwdturmd.....','.gwgadurd......',
+    '.wgad.dmd......','agg....d.......','a..............'
   ],
   fuel:[
     '....ddddddd....','...dhhhhhhhdddd','...dlddddlddwsd',
@@ -45,6 +45,19 @@ const sprites={
 function icon(ctx, kind, x, y, scale=1) {
   drawPixelSprite(ctx,sprites[kind],x,y,scale,palette);
 }
+export function drawMissileBadge(ctx) { icon(ctx,'ammo',0,0); }
+const rocket = [
+  '....d....','...drd...','..dprmd..','..drrmd..','..dsstd..',
+  '..dstud..','..dcvvd..','..dstud..','.drsturd.','drmstudrd',
+  'dmdduddrd','dd.gwg.dd','...gwg...','...aga...','....a....'
+];
+const farRocket = ['..r..','.rrr.','.swt.','.stu.','rrtrr','d.g.d','..a..'];
+export function drawMissile(ctx, obj, p, time) {
+  const rows=p.w<65?farRocket:rocket, scale=p.w>=155?2:1;
+  const x=Math.round(p.x), y=Math.round(p.y-p.scale*obj.height);
+  drawPixelSprite(ctx,rows,x-Math.floor(rows[0].length*scale/2),y-rows.length*scale,scale,palette);
+  block(ctx,Math.floor(time*24)%2?'#ffda42':'#ff6435',x,y,scale,scale*(1+Math.floor(time*30)%3));
+}
 function block(ctx,color,x,y,w,h) {
   ctx.fillStyle=color;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));
 }
@@ -61,7 +74,7 @@ export function drawPickup(ctx, item, p, gap, time) {
   const color=colors[item.kind], x=Math.round(p.x), y=Math.round(p.y);
   const scale=Math.max(1,Math.min(3,Math.floor(p.w/53)));
   const size=17*scale, half=Math.floor(size/2);
-  // The lane marker stays on the tarmac under the floating cartridges or can.
+  // The lane marker stays on the tarmac under the floating missile or can.
   block(ctx,ink,x-half,y-1,size,3);
   block(ctx,color,x-half+1,y,size-2,1);
   const base=y-6-Math.round(1.5*Math.sin(time*4));
@@ -71,7 +84,7 @@ export function drawPickup(ctx, item, p, gap, time) {
   block(ctx,color,x-half,top+size-1,size,1);
   icon(ctx,item.kind,x-7*scale,top+scale,scale);
   if(gap<185) {
-    const label=item.kind==='fuel'?'GAS':'BALAS';
+    const label=item.kind==='fuel'?'GAS':'MISILES';
     const w=label.length*6+6;
     block(ctx,ink,x-w/2,top-12,w,12);
     centered(ctx,label,x,top-10,color);
@@ -113,15 +126,15 @@ export function drawInstruments(ctx,s) {
   const distanceX=Math.round(w*.37);
   centered(ctx,km,distanceX,5,white);
   centered(ctx,'TRAMO '+(s.sector+1),distanceX,16,'#aab8d9');
-  const livesX=Math.round(w*.617);
+  const livesX=Math.round(w*.59);
   centered(ctx,'VIDAS',livesX,4,'#ffb1b9');
   for(let i=0;i<3;i++){
     const x=livesX-18+i*13;
     if(i<s.lives)icon(ctx,'heart',x,15);
     else drawPixelSprite(ctx,sprites.heart,x,15,1,{p:'#4a4663',r:'#4a4663',m:'#2f314e'});
   }
-  icon(ctx,'ammo',w-82,7);
-  pixelText(ctx,'BALAS',w-64,10,colors.ammo);
+  icon(ctx,'ammo',w-92,7);
+  pixelText(ctx,'MISILES',w-74,10,colors.ammo);
   pixelText(ctx,String(s.ammo).padStart(2,'0'),w-28,7,s.ammo<=5?colors.warning:white,2);
   const size=Math.min(140,Math.floor(w*.335));
   gauge(ctx,'fuel',s.fuel,4,h-33,size);
@@ -172,6 +185,6 @@ export function drawOverlay(ctx,s,best) {
   plaque(ctx,mid-114,top,228,84,over?colors.warning:colors.nitro);
   centered(ctx,line,mid,top+10,over?colors.warning:colors.nitro,2);
   centered(ctx,distance(s.distance)+' / '+s.hits+' BLANCOS',mid,top+34);
-  centered(ctx,'RECORD '+distance(best),mid,top+48,colors.ammo);
+  centered(ctx,over && s.placement ? 'TOP 10 / PUESTO '+s.placement+' / '+s.peakSpeed+' KM/H' : 'RECORD '+distance(best),mid,top+48,colors.ammo);
   centered(ctx,over?'PULSA PARA REINTENTAR':'PULSA PARA CONTINUAR',mid,top+65);
 }

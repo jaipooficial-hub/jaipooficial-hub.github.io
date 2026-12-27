@@ -7,8 +7,8 @@ export const TOTAL_SEGMENTS = LAP_LENGTH / SEGMENT_LENGTH;
 export const DRAW_DISTANCE = 76;
 export const FPS = 60;
 // Physics uses metres/second; the HUD converts back to the exact km/h limits.
-export const MAX_SPEED = 250 / 3.6;
-export const NITRO_MAX_SPEED = 380 / 3.6;
+export const MAX_SPEED = 320 / 3.6;
+export const NITRO_MAX_SPEED = 450 / 3.6;
 export const ROAD_WIDTH = 8;
 export const CAMERA_BACK = 34;
 export const CAMERA_HEIGHT = 12;

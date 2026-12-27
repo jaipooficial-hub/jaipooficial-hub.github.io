@@ -1,9 +1,9 @@
-import { SEGMENT_LENGTH, DRAW_DISTANCE, LANES, TRAFFIC_COLORS } from './config.js?v=nitro2';
-import { createRoadSegments, createProjection, roadAt } from './road.js?v=nitro2';
-import { drawShape } from './canvas-view.js?v=nitro2';
-import { loadCarSheet, drawCarSprite, playerSprite } from './car-sprites.js?v=nitro2';
-import { drawLandscape, drawRoadsideTree, drawGroundDetail, drawPixelSprite } from './scenery.js?v=nitro2';
-import { drawInstruments, drawOverlay, drawPickup } from './instruments.js?v=nitro2';
+import { SEGMENT_LENGTH, DRAW_DISTANCE, LANES, TRAFFIC_COLORS } from './config.js?v=misiles1';
+import { createRoadSegments, createProjection, roadAt } from './road.js?v=misiles1';
+import { drawShape } from './canvas-view.js?v=misiles1';
+import { loadCarSheet, drawCarSprite, playerSprite } from './car-sprites.js?v=misiles1';
+import { drawLandscape, drawRoadsideTree, drawGroundDetail, drawPixelSprite } from './scenery.js?v=misiles1';
+import { drawInstruments, drawOverlay, drawPickup, drawMissile } from './instruments.js?v=misiles1';
 
 const segments = createRoadSegments();
 let sprites = { player:{}, traffic:[], baseWidth:1 };
@@ -99,7 +99,7 @@ function drawObjects(ctx,s,project,occlusion) {
   }
   for(const car of s.traffic)if(!car.destroyed&&car.z>s.distance-3&&car.z<s.distance+350)objects.push(car);
   for(const item of s.pickups)if(item.z>s.distance-2&&item.z<s.distance+300)objects.push(item);
-  for(const bullet of s.bullets)objects.push({...bullet,bullet:true});
+  for(const missile of s.missiles)objects.push({...missile,missile:true});
   for(const effect of s.effects)if(effect.z>s.distance-2)objects.push({...effect,effect:true});
   objects.sort((a,b)=>b.z-a.z);
   for(const obj of objects) {
@@ -111,12 +111,8 @@ function drawObjects(ctx,s,project,occlusion) {
     if(obj.tree)drawRoadsideTree(ctx,p);
     else if(obj.post)drawPost(ctx,p);
     else if(obj.kind)drawPickup(ctx,obj,p,gap,s.elapsed);
-    else if(obj.bullet){
-      const w=Math.max(2,Math.round(p.w*.027)),h=Math.max(4,Math.round(p.w*.1));
-      const x=Math.round(p.x-w/2),y=Math.round(p.y-p.scale*obj.height-h);
-      ctx.fillStyle='#ff6b23';ctx.fillRect(x-1,y-1,w+2,h+2);
-      ctx.fillStyle='#fff87d';ctx.fillRect(x,y,w,h);
-    } else if(obj.effect)drawExplosion(ctx,p,obj.life);
+    else if(obj.missile)drawMissile(ctx,obj,p,s.elapsed);
+    else if(obj.effect)drawExplosion(ctx,p,obj.life);
     else drawTraffic(ctx,obj,p);
     ctx.restore();
   }

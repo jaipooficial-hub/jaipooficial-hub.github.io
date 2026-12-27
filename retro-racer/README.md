@@ -9,8 +9,8 @@ El bucle original se sustituye por una simulación fija de 60 pasos por segundo.
 ## Controles y reglas
 
 - Flechas / WASD: acelerar, frenar y cambiar de carril.
-- Usa C, espacio o DISPARAR para disparar. Empiezas con 20 balas. Los cartuchos
-  dorados dan 5 más, hasta 40.
+- Usa C, espacio o MISIL para lanzar misiles. Empiezas con 20. Los iconos de
+  misil con punta roja dan 5 más, hasta 40.
 - Pulsa R o NITRO una vez para gastar la carga hasta agotarla. Otra pulsación
   corta el impulso y conserva el resto. Al agotarse, la siguiente recarga
   queda disponible hasta que vuelvas a pulsar. Empiezas al
@@ -19,20 +19,26 @@ El bucle original se sustituye por una simulación fija de 60 pasos por segundo.
   el impulso. No hay reserva adicional, recogidas de nitro ni recarga por tiempo.
 - Un tanque lleno permite recorrer 2 km. Cada bidón verde añade 25 puntos de
   gasolina (hasta 500 m), con tope de 100 %. Detenerse conserva el combustible.
-  Hay cartuchos y bidones alternados cada 160 m desde el metro 90.
+  Hay misiles y bidones alternados cada 160 m desde el metro 90.
 - Los tres corazones indican las vidas restantes. Tras chocar tienes 1,4 s de
   protección. Un mismo auto solo puede quitar una vida por encuentro.
 - P / Escape: pausa. Enter: iniciar / continuar. Reiniciar: nueva carrera.
 - Botones con pulsación sostenida, multitáctil y captura de puntero.
-- Máximo normal de 250 km/h y de 380 km/h con nitro. Aceleración de 0–250 km/h
-  en unos 1.1 s y de 250–380 km/h en 0.33 s; frenado reforzado. Al terminar
-  el nitro, conserva unos 330 km/h tras 3 s con el acelerador y sigue bajando
-  gradualmente hasta 250 km/h (unos 8 s en total, sin frenar ni chocar);
-  al soltarlo decae más rápido y el freno permite reducirla inmediatamente.
+- Máximo normal de 320 km/h y de 450 km/h con nitro. Aceleración de 0–320 km/h
+  en unos 1,37 s y de 320–450 km/h en 0,28 s. Al terminar
+  el nitro, conserva unos 401 km/h tras 3 s con el acelerador y sigue bajando
+  gradualmente hasta 320 km/h (unos 8 s en total, sin frenar ni chocar).
+  Al soltarlo decae más rápido y el freno permite reducirla inmediatamente.
   Salida de 1 s, 30 autos y colisiones.
 - El recorrido de 4,8 km se repite con tramos de 1,6 km y sin límite de tiempo.
-  La partida termina al tercer choque o al quedarse sin gasolina. El récord de
-  distancia se guarda en `axbyz-racer-distance-best`, separado del tiempo anterior.
+  La partida termina al tercer choque o al quedarse sin gasolina.
+- Usa el trofeo o T para abrir el Top 10. Las partidas terminadas se ordenan
+  por distancia y muestran piloto, metros, blancos y velocidad máxima. Puedes
+  elegir apodo antes de jugar o asignarlo a tu marca al acabar. Se conserva
+  en el mismo navegador y origen con la clave `axbyz-racer-top10-v1`. El récord
+  previo de `axbyz-racer-distance-best` también se lee y actualiza. Para
+  cambiar de equipo o limpiar el navegador, descarga una copia JSON y usa
+  Restaurar copia. Se combinan las diez mejores sin duplicar las partidas.
 - Pausa automática al perder foco u ocultar la página.
 - Seis elevaciones suaves. A partir de 162 km/h puede despegar en las crestas;
   el salto depende de la curvatura y de la velocidad, con gravedad y aterrizaje.

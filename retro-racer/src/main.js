@@ -1,13 +1,15 @@
-import { createRace, startRace, pauseRace, stepRace, toggleNitro } from './race-model.js?v=nitro2';
-import { input, bindControls, clearInput } from './arcade-controls.js?v=nitro2';
-import { drawRace, loadCarSprites } from './arcade-view.js?v=nitro2';
+import { createRace, startRace, pauseRace, stepRace, toggleNitro } from './race-model.js?v=misiles1';
+import { input, bindControls, clearInput } from './arcade-controls.js?v=misiles1';
+import { drawRace, loadCarSprites } from './arcade-view.js?v=misiles1';
+import { drawMissileBadge } from './instruments.js?v=misiles1';
+import { createLeaderboard } from './leaderboard.js?v=misiles1';
 
 const byId = id => document.getElementById(id);
 const stage = byId('stage'), canvas = byId('canvas'), ctx = canvas.getContext('2d', {alpha:false});
 const audio = byId('music-background'), help = byId('help');
-const recordKey = 'axbyz-racer-distance-best';
-let state = createRace(), lastTime = 0, accumulator = 0, best = 0, assetsReady = false, assetError = '';
-try { best = Math.max(0, Number(localStorage.getItem(recordKey)) || 0); } catch (_) {}
+const board = createLeaderboard(), ranking = byId('ranking'), nickname = byId('pilot-name');
+let state = createRace(), lastTime = 0, accumulator = 0, assetsReady = false, assetError = '';
+drawMissileBadge(byId('missile-icon').getContext('2d'));
 
 // Choose a whole number of physical display pixels per art pixel, then extend
 // the world to fill the available aspect ratio, including portrait phones.
@@ -20,7 +22,7 @@ function resize() {
   canvas.height = Math.floor(h / zoom);
   canvas.style.width = canvas.width * zoom / dpr + 'px';
   canvas.style.height = canvas.height * zoom / dpr + 'px';
-  drawRace(ctx, state, best);
+  drawRace(ctx, state, board.best);
 }
 new ResizeObserver(resize).observe(stage);
 window.addEventListener('resize', resize);
@@ -35,7 +37,7 @@ function reset() {
   music(false); updateUI();
 }
 function start() {
-  if (!assetsReady || help.open || ['racing','countdown'].includes(state.phase)) return;
+  if (!assetsReady || help.open || ranking.open || ['racing','countdown'].includes(state.phase)) return;
   if (state.phase === 'over') reset();
   if (state.phase === 'paused') pauseRace(state);
   else startRace(state);
@@ -50,7 +52,7 @@ function suspend() { if (['racing','countdown'].includes(state.phase)) pause(); 
 function updateUI() {
   const status = byId('race-status');
   const descriptions = {
-    ready: assetError || (assetsReady ? 'Tres vidas. Recoge gasolina y balas. Pulsa R para activar o cortar el nitro.' : 'Cargando autos…'),
+    ready: assetError || (assetsReady ? 'Tres vidas. Recoge gasolina y misiles. Pulsa R para activar o cortar el nitro.' : 'Cargando autos…'),
     countdown: 'Mantén acelerar para salir.',
     racing: state.messageTime ? state.message : 'En carrera. Vidas restantes ' + state.lives,
     paused: 'Partida en pausa.',
@@ -72,14 +74,75 @@ function updateUI() {
   if (nitroButton.getAttribute('aria-pressed') !== String(state.nitroOn)) {
     nitroButton.setAttribute('aria-pressed', String(state.nitroOn));
   }
-  drawRace(ctx, state, best);
+  drawRace(ctx, state, board.best);
 }
 function nitro() {
   start();
   toggleNitro(state);
   updateUI();
 }
-bindControls({ start, pause, reset, suspend, nitro });
+function renderRanking() {
+  const list = byId('ranking-list'), index = board.rows.findIndex(row => row.id === state.runId);
+  if (state.phase === 'over') state.placement = index + 1;
+  list.replaceChildren();
+  board.rows.forEach((score, i) => {
+    const row = list.insertRow();
+    if (i === index) row.className = 'latest';
+    for (const value of [i+1, score.name, Math.floor(score.distance).toLocaleString('es-CL'), score.hits, score.peak]) {
+      row.insertCell().textContent = value ?? '–';
+    }
+  });
+  byId('ranking-empty').hidden = !!board.rows.length;
+  byId('backup-save').disabled = !board.rows.length;
+  byId('ranking-summary').textContent = index >= 0
+    ? 'Tu carrera · Puesto ' + (index+1) + ' de 10'
+    : state.phase === 'over' ? 'Tu carrera quedó fuera del Top 10.' : 'Mejores distancias · Este navegador';
+  byId('ranking-status').textContent = !board.persistent ? 'El navegador bloqueó el guardado. Solo se conserva esta sesión.'
+    : index >= 0 ? 'El apodo se aplica a esta marca y a tus próximas carreras.'
+    : 'Las marcas se guardan en este navegador al terminar cada carrera.';
+}
+function showRanking() {
+  suspend();
+  board.refresh();
+  renderRanking();
+  nickname.value = board.name;
+  ranking.showModal();
+}
+byId('pilot-form').addEventListener('submit', event => {
+  event.preventDefault();
+  board.rename(nickname.value, state.runId);
+  nickname.value = board.name;
+  renderRanking();
+  if (board.persistent) byId('ranking-status').textContent = 'Apodo guardado en este navegador.';
+});
+byId('btn-ranking').addEventListener('click', showRanking);
+const backupFile = byId('backup-file');
+byId('backup-save').addEventListener('click', () => {
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([board.backup()], {type:'application/json'}));
+  link.download = 'retro-racer-top10.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+});
+byId('backup-load').addEventListener('click', () => backupFile.click());
+backupFile.addEventListener('change', async () => {
+  const file = backupFile.files[0];
+  if (!file) return;
+  backupFile.value = '';
+  try {
+    if (file.size > 32768) throw new Error('Tamaño inválido');
+    board.restore(await file.text());
+    renderRanking();
+    if (board.persistent) byId('ranking-status').textContent = 'Copia restaurada. Se conservan las diez mejores marcas.';
+  } catch {
+    byId('ranking-status').textContent = 'Copia inválida. Elige un archivo JSON de Retro Racer.';
+  }
+});
+ranking.addEventListener('close', () => {
+  canvas.focus({preventScroll:true});
+  updateUI();
+});
+bindControls({ start, pause, reset, suspend, nitro, showRanking });
 byId('btn-audio-toggle').addEventListener('click', () => {
   audio.muted = !audio.muted;
   byId('btn-audio-toggle').textContent = audio.muted ? 'Sonido: OFF' : 'Sonido: ON';
@@ -109,10 +172,7 @@ function frame(timestamp) {
   while (accumulator >= 1/60) { stepRace(state,input,1/60); accumulator -= 1/60; }
   if (state.phase === 'over') {
     clearInput(); music(false);
-    if (state.distance > best) {
-      best = state.distance;
-      try { localStorage.setItem(recordKey, String(best)); } catch (_) {}
-    }
+    board.finish(state);
   }
   updateUI();
 }
