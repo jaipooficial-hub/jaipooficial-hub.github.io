@@ -52,6 +52,10 @@ kbd{font:12px 'Courier New',monospace;margin-left:9px;color:#c2cbe2;letter-spaci
 dialog{max-width:min(400px,94vw);color:white;background:#151932;border:3px ridge #e1e4ec;line-height:1.5;padding:16px}
 dialog::backdrop{background:#070a20b0}
 dialog h2{margin:0;font:italic bold 21px monospace;color:#ffcf56}
+#help .touch-setting{display:flex;align-items:center;gap:9px;min-height:44px;margin-top:8px;padding:6px 10px;background:#232c4b;color:#a7eeff;font-weight:bold;cursor:pointer}
+#touch-vibration{width:18px;height:18px;margin:0;accent-color:#58f6b0;flex:none}
+#touch-vibration:disabled + span{color:#bcc4d7}
+#touch-vibration:disabled + span::after{content:' (no disponible)'}
 dialog a{color:#98deff}
 dialog small{display:block;color:#bec5dc;margin:10px 0}
 #btn-ranking svg{vertical-align:middle;margin-right:5px}
@@ -155,6 +159,7 @@ dialog small{display:block;color:#bec5dc;margin:10px 0}
 </dialog>
 <dialog id="help">
 <h2>Retro Racer</h2>
+<label class="touch-setting"><input id="touch-vibration" type="checkbox"><span>Vibración al tocar los controles</span></label>
 <p>Recorre tantos kilómetros como puedas. La carrera termina al tercer choque o cuando te quedas sin gasolina.</p>
 <p><b class="fuel">Bidón verde</b> · +25 % de gasolina, hasta 500 m extra.<br>
 <b class="ammo">Misil con punta roja</b> · +5 misiles, máximo 40.<br>
@@ -166,6 +171,6 @@ dialog small{display:block;color:#bec5dc;margin:10px 0}
 </dialog>
 <audio id="music-background" src="/retro-racer/assets/sounds/The_Chip_Life_v1.0.mp3" loop preload="none"></audio>
 </main>
-<script src="/retro-racer/src/main.js?v=controles1" type="module"></script>
+<script src="/retro-racer/src/main.js?v=pulso1" type="module"></script>
 </body>
 </html>
