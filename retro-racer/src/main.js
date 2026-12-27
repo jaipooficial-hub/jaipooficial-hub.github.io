@@ -1,8 +1,8 @@
-import { createRace, startRace, pauseRace, stepRace, toggleNitro } from './race-model.js?v=misiles1';
-import { input, bindControls, clearInput } from './arcade-controls.js?v=misiles1';
-import { drawRace, loadCarSprites } from './arcade-view.js?v=misiles1';
-import { drawMissileBadge } from './instruments.js?v=misiles1';
-import { createLeaderboard } from './leaderboard.js?v=misiles1';
+import { createRace, startRace, pauseRace, stepRace, toggleNitro } from './race-model.js?v=controles1';
+import { input, bindControls, clearInput } from './arcade-controls.js?v=controles1';
+import { drawRace, loadCarSprites } from './arcade-view.js?v=controles1';
+import { drawMissileBadge } from './instruments.js?v=controles1';
+import { createLeaderboard } from './leaderboard.js?v=controles1';
 
 const byId = id => document.getElementById(id);
 const stage = byId('stage'), canvas = byId('canvas'), ctx = canvas.getContext('2d', {alpha:false});

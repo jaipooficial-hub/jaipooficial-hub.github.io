@@ -1,9 +1,9 @@
-import { SEGMENT_LENGTH, DRAW_DISTANCE, LANES, TRAFFIC_COLORS } from './config.js?v=misiles1';
-import { createRoadSegments, createProjection, roadAt } from './road.js?v=misiles1';
-import { drawShape } from './canvas-view.js?v=misiles1';
-import { loadCarSheet, drawCarSprite, playerSprite } from './car-sprites.js?v=misiles1';
-import { drawLandscape, drawRoadsideTree, drawGroundDetail, drawPixelSprite } from './scenery.js?v=misiles1';
-import { drawInstruments, drawOverlay, drawPickup, drawMissile } from './instruments.js?v=misiles1';
+import { SEGMENT_LENGTH, DRAW_DISTANCE, LANES, TRAFFIC_COLORS } from './config.js?v=controles1';
+import { createRoadSegments, createProjection, roadAt } from './road.js?v=controles1';
+import { drawShape } from './canvas-view.js?v=controles1';
+import { loadCarSheet, drawCarSprite, playerSprite } from './car-sprites.js?v=controles1';
+import { drawLandscape, drawRoadsideTree, drawGroundDetail, drawPixelSprite } from './scenery.js?v=controles1';
+import { drawInstruments, drawOverlay, drawPickup, drawMissile } from './instruments.js?v=controles1';
 
 const segments = createRoadSegments();
 let sprites = { player:{}, traffic:[], baseWidth:1 };

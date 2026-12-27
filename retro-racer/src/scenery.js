@@ -1,4 +1,4 @@
-import { HORIZON } from './config.js?v=misiles1';
+import { HORIZON } from './config.js?v=controles1';
 
 const PALETTE = {
   d:'#121d40', k:'#173458', g:'#126059', l:'#129274', h:'#64cd87',

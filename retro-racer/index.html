@@ -20,17 +20,34 @@ button:disabled{color:#707070;cursor:default}
 #btn-start,#btn-pause{min-width:76px}
 #stage{min-width:0;min-height:0;overflow:hidden;position:relative}
 #canvas{display:block;position:absolute;image-rendering:crisp-edges;image-rendering:pixelated;touch-action:manipulation;cursor:pointer;outline:none}
-.retro-touch-controls{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;padding:5px;background:#15192d;border-top:2px solid #777fa1}
-.retro-touch-controls button{min-height:44px;font:bold 14px 'Courier New',monospace;letter-spacing:1px;background:#292f49;color:#fff;border-color:#636d8a #0b1024 #0b1024 #636d8a;padding:3px}
+.retro-touch-controls{
+  --pad:clamp(8px,2.6vw,20px);--space:8px;--key-height:clamp(48px,7.6dvh,70px);
+  display:grid;grid-template-columns:min(47%,300px) min(38%,260px);justify-content:space-between;
+  padding:10px max(var(--pad),calc((100% - 960px)/2)) max(10px,env(safe-area-inset-bottom));
+  background:#15192d;border-top:2px solid #777fa1
+}
+.drive-pad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,var(--key-height));gap:var(--space)}
+.retro-touch-controls button{
+  display:flex;align-items:center;justify-content:center;gap:5px;padding:2px;min-width:0;
+  font:bold 14px 'Courier New',monospace;background:#292f49;color:#fff;
+  border-color:#636d8a #0b1024 #0b1024 #636d8a;box-shadow:1px 1px #05081b
+}
+.retro-touch-controls button>*{pointer-events:none}
+.retro-touch-controls svg{shape-rendering:crispEdges;fill:currentColor;flex:none}
 .retro-touch-controls button:focus-visible{outline-color:#fff}
 .retro-touch-controls button.pressed{background:#101427;border-color:#080d21 #606a8a #606a8a #080d21;box-shadow:inset 0 -3px currentColor}
 kbd{font:12px 'Courier New',monospace;margin-left:9px;color:#c2cbe2;letter-spacing:0}
 #btn-touch-nitro,.nitro{color:#59e7ff}
 #btn-touch-fire,.ammo{color:#ffcf56}
-#btn-touch-fire canvas{image-rendering:pixelated;vertical-align:middle;margin-right:6px}
+#btn-touch-fire canvas{image-rendering:pixelated}
 #btn-touch-up,.fuel{color:#58f6b0}
-#btn-touch-down{color:#ff8881}
-#btn-touch-left,#btn-touch-right{font-size:18px}
+.retro-touch-controls .accelerator{flex-direction:column;gap:7px;font-size:clamp(16px,3vw,20px);letter-spacing:1px;background:#153e40;border-color:#4f9c8b #071c27 #071c27 #4f9c8b}
+.accelerator svg{color:#76ffc0}
+.accelerator.pressed svg{color:#fff}
+#btn-touch-right svg{transform:scaleX(-1)}
+@media(min-width:721px) and (pointer:fine){
+  .retro-touch-controls{--key-height:clamp(36px,calc(10dvh - 41px),50px);--space:5px;padding-block:4px}
+}
 #race-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
 dialog{max-width:min(400px,94vw);color:white;background:#151932;border:3px ridge #e1e4ec;line-height:1.5;padding:16px}
 dialog::backdrop{background:#070a20b0}
@@ -64,18 +81,31 @@ dialog small{display:block;color:#bec5dc;margin:10px 0}
 #ranking .backup button:disabled{color:#9a9fb8;text-decoration:none}
 @media(max-width:600px){#btn-ranking span{display:none}#btn-ranking svg{margin:0}}
 @media(max-width:370px){#ranking .board-body{padding:8px}#ranking th,#ranking td{padding:7px 2px}#ranking table{font-size:13px}}
-@media(max-height:480px) and (orientation:landscape){#btn-touch-fire canvas{display:block;margin:0 auto 3px}}
-@media(max-width:720px),(pointer:coarse){.brand,kbd{display:none}.toolbar{gap:3px}.toolbar button{padding:2px 6px;min-width:0!important;font-size:11px;min-height:34px}.retro-touch-controls button{font-size:12px}}
-@media(max-width:720px) and (orientation:portrait){.retro-touch-controls{grid-template-columns:repeat(3,minmax(0,1fr))}.retro-touch-controls button{height:clamp(46px,8dvh,76px)}}
-@media(max-height:480px) and (orientation:landscape){
- #game-container{grid-template-columns:clamp(68px,12vw,110px) minmax(0,1fr) clamp(68px,12vw,110px);grid-template-rows:auto repeat(3,minmax(0,1fr));gap:0;background:#14182c}
+@media(max-width:720px),(pointer:coarse){.brand,kbd{display:none}.toolbar{gap:3px}.toolbar button{padding:2px 6px;min-width:0!important;font-size:11px;min-height:34px}}
+@media(max-width:420px){
+ .drive-pad button{font-size:12px;gap:4px}
+ .retro-touch-controls{--space:7px}
+}
+@media(max-width:350px){.drive-pad button{font-size:11px;gap:3px}}
+@media(max-height:480px) and (orientation:landscape) and (min-width:560px){
+ #game-container{
+   --rail:clamp(122px,21vw,178px);--edge:clamp(6px,1vw,10px);
+   grid-template-columns:var(--rail) minmax(0,1fr) var(--rail);grid-template-rows:auto minmax(0,1fr);
+   background:#15192d
+ }
  .toolbar{grid-column:1/-1}.toolbar button{min-height:25px}
- #stage{grid-area:2/2/5/3}.retro-touch-controls{display:contents}
- .retro-touch-controls button{margin:3px;font-size:11px;min-height:0;letter-spacing:0}
- #btn-touch-fire{grid-area:2/1}#btn-touch-left{grid-area:3/1}#btn-touch-right{grid-area:4/1}
- #btn-touch-nitro{grid-area:2/3}#btn-touch-down{grid-area:3/3}#btn-touch-up{grid-area:4/3}
+ #stage{grid-area:2/2}
+ .retro-touch-controls{display:contents;--space:6px;--key-height:clamp(46px,18dvh,80px)}
+ .drive-pad,.retro-touch-controls .accelerator{
+   align-self:end;height:calc(2 * var(--key-height) + var(--space));
+   margin:0 var(--edge) max(8dvh,env(safe-area-inset-bottom))
+ }
+ .drive-pad{grid-area:2/1}
+ .drive-pad button{flex-direction:column;gap:4px;font-size:12px}
+ .retro-touch-controls .accelerator{grid-area:2/3;font-size:16px}
  kbd{display:none}
 }
+@media(max-height:480px) and (max-width:559px){.retro-touch-controls{--key-height:44px;--space:5px;padding-block:5px}}
 @media(max-width:374px){.toolbar button{padding:2px 4px;font-size:10px}.retro-touch-controls button{letter-spacing:0}}
 </style>
 </head>
@@ -95,13 +125,14 @@ dialog small{display:block;color:#bec5dc;margin:10px 0}
 <div id="stage">
 <canvas id="canvas" width="320" height="240" tabindex="0" aria-label="Retro Racer. Flechas o WASD para conducir. C o espacio para lanzar misiles. R para activar o cortar el nitro. P para pausa. T para clasificación."></canvas>
 </div>
-<div class="retro-touch-controls" aria-label="Controles de conducción">
+<div class="retro-touch-controls" role="group" aria-label="Controles de conducción">
+<div class="drive-pad">
+<button id="btn-touch-nitro" aria-pressed="false" type="button" title="Pulsa para activar o cortar el nitro"><svg width="12" height="16" aria-hidden="true"><path d="M6 0h6v2h-2v2H8v2h4v2h-2v2H8v2H6v2H4v2H2v-4h1v-2h1V9H0V7h2V5h1V3h2V1h1z"/></svg>NITRO<kbd>R</kbd></button>
 <button id="btn-touch-fire" data-drive="fire" type="button" aria-label="Lanzar misiles"><canvas id="missile-icon" width="15" height="15" aria-hidden="true"></canvas>MISIL<kbd>C</kbd></button>
-<button id="btn-touch-down" data-drive="down" type="button">FRENO<kbd>↓ S</kbd></button>
-<button id="btn-touch-up" data-drive="up" type="button">ACELERAR<kbd>↑ W</kbd></button>
-<button id="btn-touch-left" data-drive="left" type="button" aria-label="Girar a la izquierda">◀<kbd>A</kbd></button>
-<button id="btn-touch-right" data-drive="right" type="button" aria-label="Girar a la derecha">▶<kbd>D</kbd></button>
-<button id="btn-touch-nitro" aria-pressed="false" type="button" title="Pulsa para activar o cortar el nitro">NITRO<kbd>R</kbd></button>
+<button id="btn-touch-left" data-drive="left" type="button" aria-label="Girar a la izquierda"><svg width="14" height="18" aria-hidden="true"><path id="steer-arrow" d="M8 0h6v2h-2v2h-2v2H8v2H6v2h2v2h2v2h2v2h2v2H8v-2H6v-2H4v-2H2v-2H0V8h2V6h2V4h2V2h2z"/></svg><kbd>A</kbd></button>
+<button id="btn-touch-right" data-drive="right" type="button" aria-label="Girar a la derecha"><svg width="14" height="18" aria-hidden="true"><use href="#steer-arrow"/></svg><kbd>D</kbd></button>
+</div>
+<button id="btn-touch-up" class="accelerator" data-drive="up" type="button"><svg width="22" height="20" aria-hidden="true"><path id="gas-chevron" d="M0 8h2V6h2V4h2V2h2V0h6v2h2v2h2v2h2v2h2v2h-6V8h-2V6H8v2H6v2H0z"/><use href="#gas-chevron" y="10"/></svg><span>ACELERAR<kbd>↑ W</kbd></span></button>
 </div>
 <p id="race-status" role="status"></p>
 <dialog id="ranking" aria-labelledby="ranking-title">
@@ -128,13 +159,13 @@ dialog small{display:block;color:#bec5dc;margin:10px 0}
 <p><b class="fuel">Bidón verde</b> · +25 % de gasolina, hasta 500 m extra.<br>
 <b class="ammo">Misil con punta roja</b> · +5 misiles, máximo 40.<br>
 <b class="nitro">Nitro azul</b> · Pulsa R o NITRO para usar toda la carga. Vuelve a pulsar para cortar el impulso y guardar lo que queda. Cada auto destruido suma 15 puntos, hasta el 100 %.</p>
-<p>Usa las flechas o WASD para conducir, C o espacio para lanzar misiles y P para pausar. Velocidad máxima de 320 km/h y 450 km/h con nitro.</p>
+<p>Mantén ACELERAR para avanzar. Suéltalo para reducir la velocidad. Con teclado, usa las flechas o WASD para conducir, ↓ o S para frenar, C o espacio para lanzar misiles y P para pausar. Velocidad máxima de 320 km/h y 450 km/h con nitro.</p>
 <p>Pulsa T o el trofeo para ver las diez mejores distancias y elegir tu apodo. Se registra cada carrera al terminar.</p>
 <small>Base de <a href="https://github.com/simondiep/retro-racer" target="_blank" rel="noopener noreferrer">simondiep</a> · Sprites de Turbo OutRun / SEGA, rip de Yawackhary · Música de Josh Penn-Pierson</small>
 <form method="dialog"><button>Volver</button></form>
 </dialog>
 <audio id="music-background" src="/retro-racer/assets/sounds/The_Chip_Life_v1.0.mp3" loop preload="none"></audio>
 </main>
-<script src="/retro-racer/src/main.js?v=misiles1" type="module"></script>
+<script src="/retro-racer/src/main.js?v=controles1" type="module"></script>
 </body>
 </html>

@@ -23,7 +23,7 @@ El bucle original se sustituye por una simulación fija de 60 pasos por segundo.
 - Los tres corazones indican las vidas restantes. Tras chocar tienes 1,4 s de
   protección. Un mismo auto solo puede quitar una vida por encuentro.
 - P / Escape: pausa. Enter: iniciar / continuar. Reiniciar: nueva carrera.
-- Botones con pulsación sostenida, multitáctil y captura de puntero.
+- A la izquierda, NITRO y MISIL sobre los dos giros. A la derecha, ACELERAR ocupa ambas filas. Puedes mantener varios botones a la vez. Suelta el acelerador para perder velocidad. Con teclado, ↓ o S frenan.
 - Máximo normal de 320 km/h y de 450 km/h con nitro. Aceleración de 0–320 km/h
   en unos 1,37 s y de 320–450 km/h en 0,28 s. Al terminar
   el nitro, conserva unos 401 km/h tras 3 s con el acelerador y sigue bajando

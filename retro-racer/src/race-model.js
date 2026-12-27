@@ -1,5 +1,5 @@
-import { LANE_CENTERS, LAP_LENGTH, MAX_SPEED, NITRO_MAX_SPEED, TRAFFIC_COLORS } from './config.js?v=misiles1';
-import { elevationAt, carTurn } from './road.js?v=misiles1';
+import { LANE_CENTERS, LAP_LENGTH, MAX_SPEED, NITRO_MAX_SPEED, TRAFFIC_COLORS } from './config.js?v=controles1';
+import { elevationAt, carTurn } from './road.js?v=controles1';
 export { MAX_SPEED };
 export const MAX_AMMO = 40;
 export const AMMO_PER_CRATE = 5;
