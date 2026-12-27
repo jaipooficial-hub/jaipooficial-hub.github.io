@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2vfbzBtAWcExUOTOyuyt62fCg6vDf/llJNzAXM68Pz0=' 'sha256-IdRnJYfYPCvqbo6TRVAAkMnLf9fVCcx7Qqg0xWaBLdI=' 'sha256-pxl6DAr+WXL3L36jnydkhN0z0xRYHEo/ulFa+0x0N4I='; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; frame-src 'self' blob:; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4Ft9t/HumYu+MCZGv572eYImrrW2z1WzTAc1aHW9QdU=' 'sha256-IdRnJYfYPCvqbo6TRVAAkMnLf9fVCcx7Qqg0xWaBLdI=' 'sha256-UV6tnT9oYADiWC5oCochxrOVC4Rytjh2WmCmFMnCsJg='; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; frame-src 'self' blob:; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#100d29">
@@ -130,7 +130,7 @@ iframe{width:100%;height:calc(100vh - 51px);height:calc(100dvh - 51px);border:0;
 <script>
 (()=>{
 'use strict';
-const cfg={"iterations":1200000,"salt":"Q+kZTFGa595XwzeB41wgVX3aipZZz8ro","entry":"391aa9f900df56a3376210ac6d0341c0"};
+const cfg={"iterations":1200000,"salt":"NaH4r62nTHdApRQQCmY/GUKTJhIeFYYA","entry":"e50b7374f50d71a6b514894cdb0f9aeb"};
 const $=id=>document.getElementById(id);
 const msg=text=>$('msg').textContent=text;
 const utf=new TextEncoder(),decode=bytes=>new TextDecoder().decode(bytes);
@@ -183,7 +183,7 @@ function open(s,manifest){
  const notice=text=>{if(live()){$('notice').textContent=text;$('notice').hidden=!text}};
  const args=new URLSearchParams({modelo:'1'});
  if(query.get('modelo')!=='1'||query.has('xyzan'))args.set('xyzan','1');
- const zone=query.get('zona');if(['reflejo','filetes','costado','luneta','maleta'].includes(zone))args.set('zona',zone);
+ const zone=query.get('zona');if(['giro','opuesto','reflejo','filetes','costado','luneta','maleta'].includes(zone))args.set('zona',zone);
  $('open').href='./?'+args;
  if(self!==top){$('home').hidden=true;$('inside').hidden=false}
  $('lock').onclick=()=>{lock();password.focus()};
