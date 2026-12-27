@@ -11,7 +11,9 @@ El bucle original se sustituye por una simulación fija de 60 pasos por segundo.
 - Flechas / WASD: acelerar, frenar y cambiar de carril.
 - Usa C, espacio o DISPARAR para disparar. Empiezas con 20 balas. Los cartuchos
   dorados dan 5 más, hasta 40.
-- Mantén R o NITRO para acelerar y suelta para conservar la carga. Empiezas al
+- Pulsa R o NITRO una vez para gastar la carga hasta agotarla. Otra pulsación
+  corta el impulso y conserva el resto. Al agotarse, la siguiente recarga
+  queda disponible hasta que vuelvas a pulsar. Empiezas al
   100 % y puedes utilizar cualquier fracción. Una barra completa dura 3 s.
   Destruir un auto con un disparo añade 15 puntos hasta 100, incluso durante
   el impulso. No hay reserva adicional, recogidas de nitro ni recarga por tiempo.

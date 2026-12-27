@@ -1,5 +1,5 @@
-import { LANE_CENTERS, LAP_LENGTH, MAX_SPEED, NITRO_MAX_SPEED, TRAFFIC_COLORS } from './config.js?v=fuel1';
-import { elevationAt, carTurn } from './road.js?v=fuel1';
+import { LANE_CENTERS, LAP_LENGTH, MAX_SPEED, NITRO_MAX_SPEED, TRAFFIC_COLORS } from './config.js?v=nitro2';
+import { elevationAt, carTurn } from './road.js?v=nitro2';
 export { MAX_SPEED };
 export const MAX_AMMO = 40;
 export const AMMO_PER_CRATE = 5;
@@ -21,7 +21,7 @@ function populatePickups(s) {
 export function createRace(random = Math.random) {
   const s = { phase: 'ready', resumePhase: 'racing', countdown: 1, speed: 0, x: 0,
     distance: 0, elapsed: 0, sector: 0, overtakes: 0, hits: 0, endReason: '',
-    fuel: 100, lives: MAX_LIVES, boosting: false, nitroCharge: 100, ammo: 20,
+    fuel: 100, lives: MAX_LIVES, nitroOn: false, boosting: false, nitroCharge: 100, ammo: 20,
     hitCooldown: 0, flash: 0, message: '', messageTime: 0, messageKind: '',
     shotCooldown: 0, bullets: [], effects: [], pickups: [], nextPickup: 0, visualTurn: 0,
     y: 0, verticalSpeed: 0, airHeight: 0, airborne: false, landingTime: 0, jumps: 0,
@@ -31,12 +31,18 @@ export function createRace(random = Math.random) {
   return s;
 }
 export function startRace(s) { if (s.phase === 'ready') s.phase = 'countdown'; }
+export function toggleNitro(s) {
+  if (!['racing', 'countdown'].includes(s.phase) || s.nitroCharge <= 0) return;
+  s.nitroOn = !s.nitroOn;
+  if (!s.nitroOn) s.boosting = false;
+}
 export function pauseRace(s) {
   if (s.phase === 'paused') s.phase = s.resumePhase;
   else if (['racing', 'countdown'].includes(s.phase)) { s.resumePhase = s.phase; s.phase = 'paused'; s.boosting = false; }
 }
 function endRun(s, reason) {
   s.phase = 'over';
+  s.nitroOn = false;
   s.boosting = false;
   s.endReason = reason;
 }
@@ -111,11 +117,15 @@ export function stepRace(s, input, dt, random = Math.random) {
   s.hitCooldown = Math.max(0, s.hitCooldown - dt); s.flash = Math.max(0, s.flash - dt);
   s.messageTime = Math.max(0, s.messageTime - dt);
   s.shotCooldown = Math.max(0, s.shotCooldown - dt);
-  const boost = !!input.nitro && !input.down && s.nitroCharge > 0;
+  const boost = s.nitroOn && !input.down && s.nitroCharge > 0;
   const boostTime = boost ? Math.min(dt, s.nitroCharge * BOOST_SECONDS / 100) : 0;
   s.nitroCharge = Math.max(0, s.nitroCharge - boostTime * 100 / BOOST_SECONDS);
-  if (s.nitroCharge < 1e-8) s.nitroCharge = 0;
-  s.boosting = boost && s.nitroCharge > 0;
+  // Disarm before applying hits so a later refill never starts a new boost.
+  if (s.nitroCharge < 1e-8) {
+    s.nitroCharge = 0;
+    s.nitroOn = false;
+  }
+  s.boosting = boost && s.nitroOn;
   const boostMomentum = !boost && s.speed > MAX_SPEED;
   // Preserve turbo momentum after the charge expires. Throttle cannot add speed
   // above the normal limit. After three seconds it still carries ~330 km/h;

@@ -1,6 +1,6 @@
-export const input = { up: false, down: false, left: false, right: false, fire: false, nitro: false };
+export const input = { up: false, down: false, left: false, right: false, fire: false };
 const keyboard = new Set(), touch = new Map();
-const keyMap = { ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', KeyC: 'fire', Space: 'fire', KeyR: 'nitro' };
+const keyMap = { ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', KeyC: 'fire', Space: 'fire' };
 function sync() {
   for (const dir of Object.keys(input)) input[dir] = [...keyboard].some(k => keyMap[k] === dir) || [...touch.values()].includes(dir);
 }
@@ -16,9 +16,10 @@ export function bindControls(actions) {
   document.addEventListener('keydown', e => {
     if (e.target?.closest?.('dialog, input, textarea, select') || e.ctrlKey || e.metaKey || e.altKey) return;
     if (keyMap[e.code]) { e.preventDefault(); if (!e.repeat) { actions.start(); keyboard.add(e.code); sync(); } }
-    else if (['Enter', 'KeyP', 'Escape'].includes(e.code)) {
+    else if (['Enter', 'KeyP', 'Escape', 'KeyR'].includes(e.code)) {
       e.preventDefault(); if (e.repeat) return;
-      if (e.code === 'KeyP' || e.code === 'Escape') actions.pause();
+      if (e.code === 'KeyR') actions.nitro();
+      else if (e.code === 'KeyP' || e.code === 'Escape') actions.pause();
       else actions.start();
     }
   });
@@ -41,6 +42,21 @@ export function bindControls(actions) {
     }
   };
   for (const button of document.querySelectorAll('[data-drive]')) bindHold(button, button.dataset.drive);
+  const nitro = document.getElementById('btn-touch-nitro');
+  // React on contact, including a second finger while driving. Ignore the
+  // synthetic click after a press, but allow assistive activation.
+  const pressNitro = e => {
+    if (e.button != null && e.button !== 0) return;
+    e.preventDefault();
+    document.getElementById('canvas').focus({preventScroll:true});
+    actions.nitro();
+  };
+  if ('PointerEvent' in window) nitro.addEventListener('pointerdown', pressNitro);
+  else {
+    nitro.addEventListener('touchstart', pressNitro, {passive:false});
+    nitro.addEventListener('mousedown', pressNitro);
+  }
+  nitro.addEventListener('click', e => { if (e.detail === 0) actions.nitro(); });
   document.getElementById('btn-start').addEventListener('click', actions.start);
   document.getElementById('btn-pause').addEventListener('click', actions.pause);
   document.getElementById('btn-reload-mini').addEventListener('click', actions.reset);

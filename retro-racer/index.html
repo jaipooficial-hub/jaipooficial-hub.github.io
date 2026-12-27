@@ -63,7 +63,7 @@ dialog small{display:block;color:#bec5dc;margin:10px 0}
 <button id="btn-fullscreen" type="button" aria-label="Pantalla completa" title="Pantalla completa">⛶</button>
 </div>
 <div id="stage">
-<canvas id="canvas" width="320" height="240" tabindex="0" aria-label="Retro Racer. Flechas o WASD para conducir. C o espacio para disparar. Mantén R para nitro. P para pausa."></canvas>
+<canvas id="canvas" width="320" height="240" tabindex="0" aria-label="Retro Racer. Flechas o WASD para conducir. C o espacio para disparar. Pulsa R para activar o cortar el nitro. P para pausa."></canvas>
 </div>
 <div class="retro-touch-controls" aria-label="Controles de conducción">
 <button id="btn-touch-fire" data-drive="fire" type="button">DISPARAR<kbd>C</kbd></button>
@@ -71,7 +71,7 @@ dialog small{display:block;color:#bec5dc;margin:10px 0}
 <button id="btn-touch-up" data-drive="up" type="button">ACELERAR<kbd>↑ W</kbd></button>
 <button id="btn-touch-left" data-drive="left" type="button" aria-label="Girar a la izquierda">◀<kbd>A</kbd></button>
 <button id="btn-touch-right" data-drive="right" type="button" aria-label="Girar a la derecha">▶<kbd>D</kbd></button>
-<button id="btn-touch-nitro" data-drive="nitro" type="button">NITRO<kbd>R</kbd></button>
+<button id="btn-touch-nitro" aria-pressed="false" type="button" title="Pulsa para activar o cortar el nitro">NITRO<kbd>R</kbd></button>
 </div>
 <p id="race-status" role="status"></p>
 <dialog id="help">
@@ -79,13 +79,13 @@ dialog small{display:block;color:#bec5dc;margin:10px 0}
 <p>Recorre tantos kilómetros como puedas. La carrera termina al tercer choque o cuando te quedas sin gasolina.</p>
 <p><b class="fuel">Bidón verde</b> · +25 % de gasolina, hasta 500 m extra.<br>
 <b class="ammo">Cartuchos dorados</b> · +5 balas, máximo 40.<br>
-<b class="nitro">Nitro azul</b> · Cada auto destruido suma 15 puntos, hasta el 100 %. Mantén R o NITRO y suelta para ahorrar carga.</p>
+<b class="nitro">Nitro azul</b> · Pulsa R o NITRO para usar toda la carga. Vuelve a pulsar para cortar el impulso y guardar lo que queda. Cada auto destruido suma 15 puntos, hasta el 100 %.</p>
 <p>Usa las flechas o WASD para conducir, C o espacio para disparar y P para pausar. También puedes mantener varios botones a la vez.</p>
 <small>Base de <a href="https://github.com/simondiep/retro-racer" target="_blank" rel="noopener noreferrer">simondiep</a> · Sprites de Turbo OutRun / SEGA, rip de Yawackhary · Música de Josh Penn-Pierson</small>
 <form method="dialog"><button>Volver</button></form>
 </dialog>
 <audio id="music-background" src="/retro-racer/assets/sounds/The_Chip_Life_v1.0.mp3" loop preload="none"></audio>
 </main>
-<script src="/retro-racer/src/main.js?v=fuel1" type="module"></script>
+<script src="/retro-racer/src/main.js?v=nitro2" type="module"></script>
 </body>
 </html>

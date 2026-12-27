@@ -1,6 +1,6 @@
-import { createRace, startRace, pauseRace, stepRace } from './race-model.js?v=fuel1';
-import { input, bindControls, clearInput } from './arcade-controls.js?v=fuel1';
-import { drawRace, loadCarSprites } from './arcade-view.js?v=fuel1';
+import { createRace, startRace, pauseRace, stepRace, toggleNitro } from './race-model.js?v=nitro2';
+import { input, bindControls, clearInput } from './arcade-controls.js?v=nitro2';
+import { drawRace, loadCarSprites } from './arcade-view.js?v=nitro2';
 
 const byId = id => document.getElementById(id);
 const stage = byId('stage'), canvas = byId('canvas'), ctx = canvas.getContext('2d', {alpha:false});
@@ -50,7 +50,7 @@ function suspend() { if (['racing','countdown'].includes(state.phase)) pause(); 
 function updateUI() {
   const status = byId('race-status');
   const descriptions = {
-    ready: assetError || (assetsReady ? 'Tres vidas. Recoge gasolina y balas. Mantén R para usar nitro.' : 'Cargando autos…'),
+    ready: assetError || (assetsReady ? 'Tres vidas. Recoge gasolina y balas. Pulsa R para activar o cortar el nitro.' : 'Cargando autos…'),
     countdown: 'Mantén acelerar para salir.',
     racing: state.messageTime ? state.message : 'En carrera. Vidas restantes ' + state.lives,
     paused: 'Partida en pausa.',
@@ -68,9 +68,18 @@ function updateUI() {
   for (const button of driveButtons) {
     button.classList.toggle('pressed', input[button.dataset.drive]);
   }
+  nitroButton.classList.toggle('pressed', state.nitroOn);
+  if (nitroButton.getAttribute('aria-pressed') !== String(state.nitroOn)) {
+    nitroButton.setAttribute('aria-pressed', String(state.nitroOn));
+  }
   drawRace(ctx, state, best);
 }
-bindControls({ start, pause, reset, suspend });
+function nitro() {
+  start();
+  toggleNitro(state);
+  updateUI();
+}
+bindControls({ start, pause, reset, suspend, nitro });
 byId('btn-audio-toggle').addEventListener('click', () => {
   audio.muted = !audio.muted;
   byId('btn-audio-toggle').textContent = audio.muted ? 'Sonido: OFF' : 'Sonido: ON';
@@ -108,6 +117,7 @@ function frame(timestamp) {
   updateUI();
 }
 const driveButtons = document.querySelectorAll('[data-drive]');
+const nitroButton = byId('btn-touch-nitro');
 updateUI(); resize(); requestAnimationFrame(frame);
 loadCarSprites().then(() => {
   assetsReady = true; updateUI();

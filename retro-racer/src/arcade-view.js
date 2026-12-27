@@ -1,9 +1,9 @@
-import { SEGMENT_LENGTH, DRAW_DISTANCE, LANES, TRAFFIC_COLORS } from './config.js?v=fuel1';
-import { createRoadSegments, createProjection, roadAt } from './road.js?v=fuel1';
-import { drawShape } from './canvas-view.js?v=fuel1';
-import { loadCarSheet, drawCarSprite, playerSprite } from './car-sprites.js?v=fuel1';
-import { drawLandscape, drawRoadsideTree, drawGroundDetail, drawPixelSprite } from './scenery.js?v=fuel1';
-import { drawInstruments, drawOverlay, drawPickup } from './instruments.js?v=fuel1';
+import { SEGMENT_LENGTH, DRAW_DISTANCE, LANES, TRAFFIC_COLORS } from './config.js?v=nitro2';
+import { createRoadSegments, createProjection, roadAt } from './road.js?v=nitro2';
+import { drawShape } from './canvas-view.js?v=nitro2';
+import { loadCarSheet, drawCarSprite, playerSprite } from './car-sprites.js?v=nitro2';
+import { drawLandscape, drawRoadsideTree, drawGroundDetail, drawPixelSprite } from './scenery.js?v=nitro2';
+import { drawInstruments, drawOverlay, drawPickup } from './instruments.js?v=nitro2';
 
 const segments = createRoadSegments();
 let sprites = { player:{}, traffic:[], baseWidth:1 };
