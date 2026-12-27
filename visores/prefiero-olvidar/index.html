@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ARpmPYHTW1xW8MGXTVK61b5EfKu1bZsM82O0nOnQIhU=' 'sha256-IdRnJYfYPCvqbo6TRVAAkMnLf9fVCcx7Qqg0xWaBLdI=' 'sha256-X/nErCVZ/iHB0/NHEJGdytTtjyjGVodAzI7U2S/TCUk='; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; frame-src 'self' blob:; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WSm4k49CUveVce6zYBNcKXHxh6QRmfi3Cj7gXEvJ8iU=' 'sha256-IdRnJYfYPCvqbo6TRVAAkMnLf9fVCcx7Qqg0xWaBLdI=' 'sha256-r6ULZXspm0/47EVJeg3lxgihrqFWfggCP12ioZwdMtM='; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; frame-src 'self' blob:; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#100d29">
@@ -130,7 +130,7 @@ iframe{width:100%;height:calc(100vh - 51px);height:calc(100dvh - 51px);border:0;
 <script>
 (()=>{
 'use strict';
-const cfg={"iterations":1200000,"salt":"OQ9OWsg96Yo0YPphg+zUrfikMeg/gE7J","entry":"f801b9960c40e043c63d840f3a9dcb23"};
+const cfg={"iterations":1200000,"salt":"qMR4iFSTAHFfvG5SPlkMqsFX8PpO4WWR","entry":"2d96fafb48b8f737ce62500a5a984654"};
 const $=id=>document.getElementById(id);
 const msg=text=>$('msg').textContent=text;
 const utf=new TextEncoder(),decode=bytes=>new TextDecoder().decode(bytes);
@@ -183,7 +183,7 @@ function open(s,manifest){
  const notice=text=>{if(live()){$('notice').textContent=text;$('notice').hidden=!text}};
  const args=new URLSearchParams({modelo:'1'});
  if(query.get('modelo')!=='1'||query.has('xyzan'))args.set('xyzan','1');
- const zone=query.get('zona');if(['interfaz','brillo','rasante','pendiente','labio','borde','pilar34','costado34','reves','frontal','costado33','senalero','giro','opuesto','reflejo','filetes','costado','luneta','maleta'].includes(zone))args.set('zona',zone);
+ const zone=query.get('zona');if(['curva','curvaop','diagonal','detalle36','interfaz','brillo','rasante','pendiente','labio','borde','pilar34','costado34','reves','frontal','costado33','senalero','giro','opuesto','reflejo','filetes','costado','luneta','maleta'].includes(zone))args.set('zona',zone);
  $('open').href='./?'+args;
  if(self!==top){$('home').hidden=true;$('inside').hidden=false}
  $('lock').onclick=()=>{lock();password.focus()};
