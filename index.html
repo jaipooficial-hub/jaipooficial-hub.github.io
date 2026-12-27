@@ -2612,6 +2612,90 @@
       margin: 2px 4px 3px 4px;
     }
 
+    /* Documentos — navegación y catálogo público de visores independientes. */
+    #window-docs [hidden] { display:none !important }
+    #window-docs .docs-tabs {
+      display:flex; align-items:end; padding:7px 5px 0; border-bottom:1px solid white;
+      flex-shrink:0; gap:2px;
+    }
+    .docs-tabs button {
+      display:flex; align-items:center; justify-content:center; gap:6px;
+      font:inherit; font-size:12px; color:black; background:var(--win-bg);
+      border:1px solid; border-color:white #111 var(--win-bg) white;
+      box-shadow:inset -1px 0 #808080; border-radius:3px 3px 0 0;
+      min-height:29px; padding:2px 14px; white-space:nowrap; touch-action:manipulation;
+    }
+    .docs-tabs button[aria-selected="true"] {
+      position:relative; top:1px; min-height:33px; padding-bottom:5px;
+      font-weight:bold; color:#000060;
+    }
+    .docs-tabs button::before, .docs-empty-state::before, .docs-web-heading::before {
+      content:""; display:inline-block; width:16px; height:16px;
+      background:url('/visores/iconos.svg') no-repeat 0 0; image-rendering:pixelated;
+    }
+    .docs-tabs #docs-tab-files::before, #window-docs[data-section="files"] .docs-empty-state::before { background-position:-16px 0 }
+    .docs-tabs #docs-tab-web::before, .docs-web-heading::before { background-position:-32px 0 }
+    .docs-tabs #btn-docs-help {
+      margin:0 0 4px auto; min-height:22px; width:23px; padding:0; font-weight:bold;
+      border-color:#fff #111 #111 #fff; border-radius:0; box-shadow:inset -1px -1px #808080;
+    }
+    .docs-tabs #btn-docs-help::before { content:none }
+    #window-docs :is(button,a,.docs-file-item):focus-visible { outline:1px dotted currentColor; outline-offset:-4px }
+    #window-docs .docs-window-body { height:auto; min-height:0 }
+    #window-docs .docs-statusbar { gap:6px; min-height:21px; flex-shrink:0 }
+    #docs-status-count { overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+    #window-docs .docs-empty-state { min-height:180px; justify-content:center; gap:7px; font-size:12px }
+    #window-docs .docs-empty-state::before { transform:scale(3); margin:16px 0 18px }
+    #window-docs .docs-empty-state strong { font-size:14px; color:#252549 }
+    #window-docs .docs-tool-btn:disabled { color:#686868 }
+    #window-docs .docs-tool-btn:disabled .docs-tool-icon { filter:grayscale(1); opacity:.52 }
+    #window-docs[data-section="notes"] #btn-docs-upload,
+    #window-docs[data-section="files"] #btn-docs-newnote,
+    #window-docs[data-section="web"] :is(.docs-toolbar,#docs-dropzone,.docs-statusbar) { display:none }
+    #docs-web { flex:1; min-height:0; display:flex; flex-direction:column; padding:5px 4px 4px }
+    #docs-web-catalog { flex:1; min-height:0; overflow:auto; padding:15px; background:#fff;
+      box-shadow:inset 1px 1px #808080,inset 2px 2px #111,1px 1px #fff; container-type:inline-size }
+    .docs-web-heading { display:flex; gap:8px; align-items:center; color:#13134c;
+      font-size:14px; line-height:22px; margin:0 0 12px }
+    .docs-web-heading::after { content:""; height:1px; flex:1; background:#c2c2ce }
+    #docs-web-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr)); gap:12px }
+    .docs-project {
+      color:#fff; background:#100d2b; position:relative; overflow:hidden; isolation:isolate;
+      min-height:200px; display:flex; flex-direction:column; align-items:flex-start;
+      justify-content:center; padding:20px; font-family:Tahoma,Arial,sans-serif;
+    }
+    .docs-project img { width:320px; height:200px; position:absolute; z-index:-1;
+      right:0; top:0; image-rendering:pixelated }
+    .docs-project h3 { font:bold 26px/1.08 'Courier New',monospace; letter-spacing:-1.5px;
+      margin:0; max-width:56%; overflow-wrap:anywhere; text-shadow:2px 2px #522675 }
+    .docs-project p { margin:9px 0 22px; color:#c9d7ff; font-size:13px; max-width:56% }
+    .docs-web-actions { display:flex; align-items:center; gap:15px; flex-wrap:wrap }
+    #window-docs .docs-web-actions button, .docs-web-bar button { font:12px Tahoma,Arial,sans-serif; min-height:30px; padding:4px 13px }
+    #window-docs .docs-web-actions button { font-weight:bold }
+    .docs-web-actions a { color:#a6ecff; font-size:12px; text-underline-offset:3px; padding:6px 0 }
+    .docs-web-bar { display:flex; align-items:center; gap:10px; padding:2px 2px 6px; font-size:12px }
+    #docs-web-name { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:bold }
+    #docs-web-external { margin-left:auto; color:#000080; flex-shrink:0; padding:6px 2px }
+    #docs-web-frame { width:100%; flex:1; min-height:0; border:2px inset #ddd; background:#100d2b }
+    #docs-web-footer { font-size:11px; padding:5px 5px 1px; color:#333 }
+    @container (max-width:505px) {
+      .docs-project { padding:194px 12px 20px; text-align:center; align-items:center }
+      .docs-project img { left:calc(50% - 174px); right:auto }
+      .docs-project h3,.docs-project p { max-width:100% }
+      .docs-project p { margin:8px 0 14px }
+      .docs-web-actions { justify-content:center; gap:12px }
+    }
+    body.mode-mobile #window-docs { height:calc(100dvh - var(--taskbar-height)) !important; max-height:calc(100dvh - var(--taskbar-height)) !important }
+    body.mode-mobile #window-docs .docs-tabs button:not(#btn-docs-help) { flex:1; padding-inline:4px; min-height:40px; gap:4px }
+    body.mode-mobile #window-docs .docs-tabs #btn-docs-help { min-height:31px; width:26px }
+    body.mode-mobile #window-docs .docs-web-actions button,body.mode-mobile #window-docs .docs-web-bar button { min-height:38px }
+    body.mode-mobile #window-docs .docs-tool-sep { display:none }
+    body.mode-mobile #window-docs .docs-tool-btn { min-height:34px }
+    @media(max-width:500px) {
+      #window-docs .docs-tabs button { padding-inline:5px }
+      #window-docs #docs-web-catalog { padding:12px }
+    }
+
     /* Bloc de notas / Visor retro */
     #window-doc-viewer {
       width: 540px;
@@ -6207,11 +6291,11 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
     </div>
 
     <!-- Ventana Documentos (Explorador y Base de Datos) -->
-    <div class="retro-window win-bevel" id="window-docs" style="width: 620px; height: 440px; top: 70px; left: 140px; max-width: 96vw; max-height: calc(100vh - 42px);">
+    <div class="retro-window win-bevel" id="window-docs" data-section="notes" style="width: 620px; height: 440px; top: 70px; left: 140px; max-width: 96vw; max-height: calc(100vh - 42px);">
       <div class="title-bar">
         <div class="titlebar-text">
           <span class="titlebar-icon"><img src="icon_documents.png" alt="" style="width: 14px; height: 14px; image-rendering: pixelated; vertical-align: middle;" /></span>
-          <span>_documentos - Base de Datos de Archivos</span>
+          <span>_documentos</span>
         </div>
         <div class="titlebar-controls">
           <button class="win-btn" onclick="minimizeWindow('window-docs')" title="Minimizar">_</button>
@@ -6220,17 +6304,16 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
         </div>
       </div>
 
-      <!-- Menubar -->
-      <div class="window-menubar">
-        <span onclick="triggerDocUpload()"><u>A</u>rchivo</span>
-        <span onclick="promptCreateNote()"><u>E</u>dición</span>
-        <span onclick="loadDocuments(true)"><u>V</u>er</span>
-        <span onclick="showDocsHelp()"><u>A</u>yuda</span>
+      <div class="docs-tabs" role="tablist" aria-label="Secciones de Documentos">
+        <button type="button" role="tab" id="docs-tab-notes" data-section="notes" aria-controls="docs-pane" aria-selected="true">Notas</button>
+        <button type="button" role="tab" id="docs-tab-files" data-section="files" aria-controls="docs-pane" tabindex="-1" aria-selected="false">Archivos</button>
+        <button type="button" role="tab" id="docs-tab-web" data-section="web" aria-controls="docs-pane" tabindex="-1" aria-selected="false">Visor Web</button>
+        <button type="button" id="btn-docs-help" onclick="showDocsHelp()" aria-label="Ayuda de Documentos" title="Ayuda">?</button>
       </div>
 
       <!-- Retro Toolbar -->
       <div class="docs-toolbar">
-        <button class="docs-tool-btn" id="btn-docs-upload" onclick="triggerDocUpload()" title="Subir archivo(s) a la base de datos">
+        <button class="docs-tool-btn" id="btn-docs-upload" onclick="triggerDocUpload()" title="Añadir archivos">
           <span class="docs-tool-icon">➕</span> Subir Archivo
         </button>
         <button class="docs-tool-btn" id="btn-docs-newnote" onclick="promptCreateNote()" title="Crear nueva nota de texto .TXT">
@@ -6246,11 +6329,11 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
         <button class="docs-tool-btn" id="btn-docs-download" onclick="downloadSelectedDoc()" title="Descargar archivo seleccionado al equipo">
           <span class="docs-tool-icon">💾</span> Descargar
         </button>
-        <button class="docs-tool-btn" id="btn-docs-delete" onclick="deleteSelectedDoc()" title="Eliminar archivo de la base de datos">
+        <button class="docs-tool-btn" id="btn-docs-delete" onclick="deleteSelectedDoc()" title="Eliminar archivo">
           <span class="docs-tool-icon">🗑️</span> Eliminar
         </button>
         <div class="docs-tool-sep"></div>
-        <button class="docs-tool-btn" id="btn-docs-refresh" onclick="loadDocuments(true)" title="Recargar base de datos">
+        <button class="docs-tool-btn" id="btn-docs-refresh" onclick="loadDocuments(true)" title="Actualizar lista">
           <span class="docs-tool-icon">🔄</span> Actualizar
         </button>
       </div>
@@ -6259,14 +6342,14 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
       <input type="file" id="docs-file-input" multiple style="display: none;" onchange="handleFileInputChange(event)">
 
       <!-- Main Window Body / Explorer View -->
-      <div class="window-body docs-window-body">
+      <div class="window-body docs-window-body" id="docs-pane" role="tabpanel" aria-labelledby="docs-tab-notes">
         <div class="docs-explorer-container" id="docs-dropzone">
           <!-- Dropzone visual cue overlay -->
           <div class="docs-dropzone-overlay" id="docs-dropzone-overlay">
             <div class="docs-dropzone-box">
               <div style="font-size: 38px; line-height: 1;">📥</div>
               <div style="font-weight: bold; font-size: 13px; margin-top: 8px;">SOLTAR ARCHIVOS AQUÍ</div>
-              <div style="font-size: 11px; color: #333; margin-top: 4px;">Se añadirán automáticamente a la Base de Datos de AxByZ OS</div>
+              <div style="font-size: 11px; color: #333; margin-top: 4px;">Se añadirán a Archivos</div>
             </div>
           </div>
 
@@ -6280,10 +6363,24 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
         </div>
 
         <!-- Statusbar -->
+        <section id="docs-web" hidden>
+          <div id="docs-web-catalog">
+            <h2 class="docs-web-heading">Visores web</h2>
+            <div id="docs-web-list"></div>
+          </div>
+          <div class="docs-web-bar" id="docs-web-bar" hidden>
+            <button type="button" id="docs-web-back" class="docs-tool-btn">◀ Volver</button>
+            <span id="docs-web-name"></span>
+            <a id="docs-web-external" target="_blank" rel="noopener">Nueva pestaña ↗</a>
+          </div>
+          <iframe id="docs-web-frame" title="Visor Web" allowfullscreen hidden></iframe>
+          <div id="docs-web-footer" role="status"></div>
+        </section>
+
         <div class="docs-statusbar">
           <span id="docs-status-count">Iniciando...</span>
           <span id="docs-status-size">0 KB</span>
-          <span id="docs-status-db" style="color: #008000; font-weight: bold;">● DB Online</span>
+          <span id="docs-status-db" style="color: #008000; font-weight: bold;">Conectando…</span>
         </div>
       </div>
     </div>
@@ -7937,7 +8034,8 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
 
         if (windowId === 'window-docs') {
           if (typeof window.loadDocuments === 'function') {
-            window.loadDocuments();
+            if (docsSection === 'web') loadWebCatalog();
+            else window.loadDocuments();
           }
         }
 
@@ -7955,6 +8053,7 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
         win.classList.remove('active');
         if (activeWindowId === windowId) activeWindowId = null;
 
+        if (windowId === 'window-docs') closeWebProject();
         if (windowId === 'window-doc-viewer') {
           win.style.display = 'none';
         }
@@ -8001,6 +8100,7 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
       window.minimizeWindow = function (windowId) {
         const win = document.getElementById(windowId);
         if (!win) return;
+        if (windowId === 'window-docs') closeWebProject();
         win.classList.add('minimized');
         win.classList.remove('active');
         if (windowId === 'window-network') {
@@ -8600,6 +8700,144 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
       let activeViewerDoc = null;
       let docsDbIsOffline = false;
 
+      const docsWindow = document.getElementById('window-docs');
+      const docsTabs = [...docsWindow.querySelectorAll('[role="tab"]')];
+      const webCatalog = document.getElementById('docs-web-catalog');
+      const webList = document.getElementById('docs-web-list');
+      const webBar = document.getElementById('docs-web-bar');
+      const webFrame = document.getElementById('docs-web-frame');
+      const webFooter = document.getElementById('docs-web-footer');
+      const webBack = document.getElementById('docs-web-back');
+      let docsSection = 'notes';
+      let lastWebButton = null;
+      let catalogRequest = null;
+
+      // Older documents have no kind. Keep the original records intact.
+      function docKind(doc) {
+        if (doc.kind === 'note' || doc.kind === 'file') return doc.kind;
+        return /\.(txt|md)$/i.test(doc.name) || doc.type === 'text/plain' ? 'note' : 'file';
+      }
+      function visibleDocuments() {
+        const kind = docsSection === 'notes' ? 'note' : 'file';
+        return currentDocuments.filter(doc => docKind(doc) === kind);
+      }
+
+      function closeWebProject() {
+        if (!webFrame.hidden) webFrame.removeAttribute('src');
+        webFrame.hidden = webBar.hidden = true;
+        webCatalog.hidden = webFooter.hidden = false;
+      }
+      webBack.addEventListener('click', () => {
+        closeWebProject();
+        lastWebButton?.focus();
+      });
+
+      function projectCard(project) {
+        const base = '/visores/' + project.slug + '/';
+        const viewerUrl = base + 'index.html';
+        const card = document.createElement('article');
+        card.className = 'docs-project';
+        if (/^[a-z0-9_-]+\.(svg|png|webp|jpg)$/i.test(project.portada)) {
+          const art = document.createElement('img');
+          art.src = base + project.portada;
+          art.alt = '';
+          art.loading = 'lazy';
+          art.addEventListener('error', () => art.remove());
+          card.append(art);
+        }
+        const title = document.createElement('h3');
+        title.textContent = project.titulo;
+        const desc = document.createElement('p');
+        desc.textContent = project.descripcion || '';
+        const actions = document.createElement('div');
+        actions.className = 'docs-web-actions';
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'docs-tool-btn';
+        button.textContent = 'Abrir visor';
+        button.setAttribute('aria-label', 'Abrir visor ' + project.titulo);
+        const link = document.createElement('a');
+        link.textContent = 'Nueva pestaña ↗';
+        link.setAttribute('aria-label', 'Abrir ' + project.titulo + ' en otra pestaña');
+        link.href = viewerUrl;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        button.addEventListener('click', () => {
+          lastWebButton = button;
+          webCatalog.hidden = webFooter.hidden = true;
+          webBar.hidden = webFrame.hidden = false;
+          document.getElementById('docs-web-external').href = viewerUrl;
+          document.getElementById('docs-web-name').textContent = project.titulo;
+          webFrame.title = project.titulo;
+          webFrame.src = viewerUrl;
+          webBack.focus();
+        });
+        actions.append(button, link);
+        card.append(title, desc, actions);
+        return card;
+      }
+
+      async function loadWebCatalog() {
+        if (catalogRequest) return;
+        webFooter.textContent = 'Cargando visores…';
+        try {
+          catalogRequest = fetch('/visores/catalogo.json', { cache: 'no-cache' });
+          const response = await catalogRequest;
+          if (!response.ok) throw Error('HTTP ' + response.status);
+          const projects = await response.json();
+          if (!Array.isArray(projects)) throw Error('Catálogo inválido');
+          const slugs = new Set();
+          const cards = [];
+          for (const project of projects) {
+            if (!project?.titulo || typeof project.slug !== 'string' ||
+                !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(project.slug) || slugs.has(project.slug)) continue;
+            slugs.add(project.slug);
+            cards.push(projectCard(project));
+          }
+          webList.replaceChildren(...cards);
+          if (!cards.length) webList.textContent = 'Todavía no hay visores publicados.';
+          webFooter.textContent = cards.length === 1 ? '1 visor público' : cards.length + ' visores públicos';
+        } catch {
+          const retry = document.createElement('button');
+          retry.className = 'docs-tool-btn';
+          retry.textContent = 'Reintentar';
+          retry.addEventListener('click', loadWebCatalog);
+          webList.replaceChildren(retry);
+          webFooter.textContent = 'No se pudo cargar el catálogo.';
+        } finally {
+          catalogRequest = null;
+        }
+      }
+
+      function setDocsSection(section) {
+        closeWebProject();
+        docsSection = docsWindow.dataset.section = section;
+        for (const tab of docsTabs) {
+          const active = tab.dataset.section === section;
+          tab.setAttribute('aria-selected', String(active));
+          tab.tabIndex = active ? 0 : -1;
+        }
+        document.getElementById('docs-pane').setAttribute('aria-labelledby', 'docs-tab-' + section);
+        document.getElementById('docs-web').hidden = section !== 'web';
+        selectDocument(null);
+        if (section === 'web') loadWebCatalog();
+        else {
+          document.getElementById('docs-dropzone').scrollTop = 0;
+          renderDocumentsGrid();
+        }
+      }
+      docsTabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => setDocsSection(tab.dataset.section));
+        tab.addEventListener('keydown', event => {
+          const next = { ArrowLeft:index-1, ArrowRight:index+1, Home:0, End:docsTabs.length-1 }[event.key];
+          if (next === undefined) return;
+          event.preventDefault();
+          const target = docsTabs[(next+docsTabs.length)%docsTabs.length];
+          target.focus();
+          setDocsSection(target.dataset.section);
+        });
+      });
+
       function formatDocBytes(bytes) {
         if (typeof bytes !== 'number' || isNaN(bytes)) return '0 B';
         if (bytes < 1024) return bytes + ' B';
@@ -8698,18 +8936,16 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
         let fetchedDocs = null;
         try {
           const res = await fetch('/api/documents?_t=' + Date.now());
-          if (res.ok) {
-            fetchedDocs = await res.json();
-            docsDbIsOffline = false;
-            if (statusDb) {
-              statusDb.textContent = '● DB Online';
-              statusDb.style.color = '#008000';
-            }
-          }
+          if (res.ok) fetchedDocs = await res.json();
         } catch (err) {
           console.warn('[Docs] No se pudo contactar con la API del servidor, usando almacenamiento local:', err);
         }
 
+        docsDbIsOffline = !Array.isArray(fetchedDocs);
+        if (statusDb) {
+          statusDb.textContent = docsDbIsOffline ? 'Este navegador' : 'Servidor local';
+          statusDb.style.color = docsDbIsOffline ? '#333' : '#006300';
+        }
         if (Array.isArray(fetchedDocs) && fetchedDocs.length > 0) {
           currentDocuments = fetchedDocs;
           saveDocsToIDB(currentDocuments);
@@ -8720,19 +8956,15 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
           } else if (Array.isArray(fetchedDocs)) {
             currentDocuments = fetchedDocs;
           }
-          if (docsDbIsOffline && statusDb) {
-            statusDb.textContent = '○ DB Local (Caché)';
-            statusDb.style.color = '#aa7700';
-          }
         }
 
         renderDocumentsGrid();
 
         if (forceRefreshNotice) {
           if (statusCount) {
-            statusCount.textContent = '✓ Base de datos actualizada';
+            statusCount.textContent = 'Lista actualizada';
             setTimeout(() => {
-              if (statusCount.textContent === '✓ Base de datos actualizada') {
+              if (statusCount.textContent === 'Lista actualizada') {
                 updateDocsStatusUI();
               }
             }, 1800);
@@ -8745,30 +8977,41 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
         if (!grid) return;
         grid.innerHTML = '';
 
-        if (!currentDocuments || currentDocuments.length === 0) {
-          grid.innerHTML = `
-            <div class="docs-empty-state">
-              <div class="docs-empty-icon">📁</div>
-              <div style="font-weight: bold; margin-bottom: 4px;">La base de datos está vacía</div>
-              <div style="font-size: 10px; color: #555;">Haz clic en <strong>[➕ Subir Archivo]</strong> o arrastra archivos aquí para agregarlos al sistema.</div>
-            </div>
-          `;
+        if (docsSection === 'web') return;
+        const visible = visibleDocuments();
+        selectDocument(visible.some(doc => doc.id === selectedDocId) ? selectedDocId : null);
+        if (!visible.length) {
+          const notes = docsSection === 'notes';
+          const empty = document.createElement('div');
+          empty.className = 'docs-empty-state';
+          const title = document.createElement('strong');
+          title.textContent = notes ? 'Todavía no hay notas' : 'Todavía no hay archivos';
+          empty.append(title, notes ? 'Pulsa Nueva Nota para escribir la primera.' : 'Pulsa Subir Archivo o arrastra tus archivos aquí.');
+          grid.append(empty);
           updateDocsStatusUI();
           return;
         }
 
-        currentDocuments.forEach((doc) => {
+        visible.forEach(doc => {
           const item = document.createElement('div');
           item.className = 'docs-file-item' + (selectedDocId === doc.id ? ' selected' : '');
           item.setAttribute('data-doc-id', doc.id);
           item.title = `${doc.name}\nTamaño: ${doc.size}\nFecha: ${doc.date || 'Desconocida'}`;
 
-          const iconChar = getDocFileIcon(doc.name, doc.type);
-          item.innerHTML = `
-            <div class="docs-file-icon">${iconChar}</div>
-            <div class="docs-file-name">${doc.name}</div>
-            <div class="docs-file-size">${doc.size || ''}</div>
-          `;
+          item.tabIndex = 0;
+          item.setAttribute('role', 'button');
+          for (const [suffix, value] of [['icon',getDocFileIcon(doc.name, doc.type)],['name',doc.name],['size',doc.size || '']]) {
+            const part = document.createElement('div');
+            part.className = 'docs-file-' + suffix;
+            part.textContent = value;
+            item.append(part);
+          }
+          item.addEventListener('keydown', event => {
+            if (event.key !== 'Enter' && event.key !== ' ') return;
+            event.preventDefault();
+            selectDocument(doc.id);
+            if (event.key === 'Enter') openDocument(doc);
+          });
 
           item.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -8819,13 +9062,9 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
         });
 
         const doc = currentDocuments.find(d => d.id === id);
-        const btnDel = document.getElementById('btn-docs-delete');
-        if (btnDel) {
-          btnDel.disabled = !!(doc && doc.isSystem);
-        }
-        const btnRen = document.getElementById('btn-docs-rename');
-        if (btnRen) {
-          btnRen.disabled = !!(doc && doc.isSystem);
+        for (const action of ['open','download','rename','delete']) {
+          const readOnly = doc?.isSystem && (action === 'delete' || action === 'rename');
+          document.getElementById('btn-docs-' + action).disabled = !doc || !!readOnly;
         }
       }
 
@@ -8834,11 +9073,12 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
         const statusSize = document.getElementById('docs-status-size');
         if (!statusCount || !statusSize) return;
 
-        const count = currentDocuments.length;
-        statusCount.textContent = count + ' objeto(s)';
+        const visible = visibleDocuments();
+        const noun = docsSection === 'notes' ? 'nota' : 'archivo';
+        statusCount.textContent = visible.length + ' ' + noun + (visible.length === 1 ? '' : 's');
 
         let totalBytes = 0;
-        currentDocuments.forEach(d => {
+        visible.forEach(d => {
           if (typeof d.bytes === 'number') totalBytes += d.bytes;
           else if (typeof d.size === 'string') {
             if (d.size.includes('MB')) totalBytes += parseFloat(d.size) * 1024 * 1024;
@@ -8864,6 +9104,7 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
       };
 
       async function uploadDocumentsBatch(files) {
+        if (docsSection !== 'files') setDocsSection('files');
         const statusCount = document.getElementById('docs-status-count');
         for (let i = 0; i < files.length; i++) {
           const f = files[i];
@@ -8899,6 +9140,7 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
                 name: file.name,
+                kind: 'file',
                 size: sizeStr,
                 bytes: file.size,
                 type: file.type || 'application/octet-stream',
@@ -8920,6 +9162,7 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
           const localDoc = {
             id: 'local-doc-' + Date.now() + '-' + Math.random().toString(36).substring(2, 6),
             name: file.name,
+            kind: 'file',
             size: sizeStr,
             bytes: file.size,
             type: file.type || 'application/octet-stream',
@@ -9118,7 +9361,7 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
         if (!viewer || !bodyEl) return;
 
         const ext = (doc.name.split('.').pop() || '').toLowerCase();
-        const isText = ['txt', 'md', 'log', 'json', 'csv', 'js', 'ts', 'html', 'css', 'xml'].includes(ext) || (doc.type && doc.type.startsWith('text/'));
+        const isText = docKind(doc) === 'note' || ['txt', 'md', 'log', 'json', 'csv', 'js', 'ts', 'html', 'css', 'xml'].includes(ext) || (doc.type && doc.type.startsWith('text/'));
         const isImage = ['png', 'jpg', 'jpeg', 'gif', 'svg', 'webp', 'bmp', 'ico'].includes(ext) || (doc.type && doc.type.startsWith('image/'));
         const isAudio = ['mp3', 'wav', 'ogg', 'm4a'].includes(ext) || (doc.type && doc.type.startsWith('audio/'));
         const isVideo = ['mp4', 'webm', 'avi', 'mov'].includes(ext) || (doc.type && doc.type.startsWith('video/'));
@@ -9215,15 +9458,17 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
       }
 
       window.promptCreateNote = function () {
-        const filename = prompt('Crear nueva nota de texto en la base de datos:\nIngrese el nombre del archivo:', 'nueva_nota.txt');
+        const filename = prompt('Nombre de la nueva nota', 'nueva_nota.txt');
         if (!filename) return;
 
+        if (docsSection !== 'notes') setDocsSection('notes');
         let safeName = filename.trim();
         if (!safeName.includes('.')) safeName += '.txt';
 
         activeViewerDoc = {
           id: null,
           name: safeName,
+          kind: 'note',
           type: 'text/plain',
           size: '0 B',
           bytes: 0,
@@ -9278,6 +9523,7 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               name: activeViewerDoc.name,
+              kind: docKind(activeViewerDoc),
               size: sizeStr,
               bytes: byteLength,
               type: 'text/plain',
@@ -9295,7 +9541,7 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
             const titleEl = document.getElementById('doc-viewer-title');
             if (titleEl) titleEl.textContent = `Bloc de notas - [${activeViewerDoc.name}]`;
             await window.loadDocuments(false);
-            selectDocument(activeViewerDoc.id);
+            if (docsSection !== 'web' && visibleDocuments().some(doc => doc.id === activeViewerDoc.id)) selectDocument(activeViewerDoc.id);
             return;
           }
         } catch (err) {
@@ -9335,11 +9581,11 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
       };
 
       window.showDocsHelp = function () {
-        alert('EXPLORADOR DE ARCHIVOS Y BASE DE DATOS AXBYZ OS\n\n' +
-          '• Puedes subir archivos haciendo clic en [➕ Subir Archivo] o arrastrándolos directamente a la ventana.\n' +
-          '• Para abrir un archivo (texto, imagen, audio), haz doble clic sobre él o presiona [👁️ Abrir].\n' +
-          '• Puedes crear notas de texto directamente en la base de datos con [📝 Nueva Nota].\n' +
-          '• Los archivos se sincronizan de forma permanente con el servidor y cuentan con respaldo local.');
+        alert('DOCUMENTOS\n\n' +
+          'Notas · Crea y edita notas de texto.\n' +
+          'Archivos · Sube o arrastra archivos. Usa doble clic o Abrir para verlos.\n' +
+          'Visor Web · Abre un proyecto público aquí o en una pestaña nueva.\n\n' +
+          (docsDbIsOffline ? 'Las notas y los archivos se guardan en este navegador.' : 'Las notas y los archivos se guardan en el servidor de desarrollo.'));
       };
 
       initDocsDropzone();
