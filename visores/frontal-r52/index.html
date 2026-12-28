@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-olugOB9OKws6oY7xFmDjQd1+VM1ZKEQfqH6tZuBnFcM='; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; frame-src 'self' blob:; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#100d29">
+<title>Frontal R52 · Prefiero Olvidar</title>
+<link rel="icon" href="./portada.svg">
+<style>
+:root{color-scheme:dark;--blue:#9bebff;--pink:#ffa0cc;--muted:#b4abd8;--border:#403563}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(ellipse at top,#281b50 0%,#100d28 60%,#070518);color:#f9f7ff;font:15px/1.4 Tahoma,Arial,sans-serif}
+button,a{color:inherit;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;touch-action:manipulation;background:none;border:0;font:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#cinema{max-width:990px;min-height:100vh;min-height:100dvh;margin:auto;padding:0 24px 18px}
+.vhead,.meter{display:flex;justify-content:space-between;align-items:center}
+.vhead{height:64px;border-bottom:1px solid var(--border)}
+.vhead #lock{padding:10px 0 10px 10px;font-weight:bold;font-size:13px}
+.word,.tag,.meter,.spec{font:bold 13px/1.35 'Courier New',monospace}
+.word{color:var(--blue);letter-spacing:1px}
+.word span{margin:0 8px;color:#977abb}.word strong{color:white;letter-spacing:-.55px;font-size:19px;text-shadow:1px 1px #674389}
+.panel{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(275px,1fr);align-items:center;gap:clamp(24px,5vw,58px);padding:22px 0;max-width:835px;margin:auto}
+.frame{display:grid;position:relative;background:#060414;border:1px solid #574977;border-radius:14px;overflow:hidden;box-shadow:0 15px 42px #0004}
+#film{width:100%;display:block;height:clamp(320px,calc(100dvh - 128px),810px);object-fit:contain}
+.frame #start{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;background:#130d2bdd;border:1px solid #fff9;border-radius:50%;width:64px;height:64px;box-shadow:0 4px 20px #0006;z-index:2}
+#start svg{fill:currentColor;width:28px;height:28px}
+.tag{color:var(--pink);letter-spacing:1.8px}
+h2{margin:8px 0;font:bold clamp(32px,4.8vw,55px)/1.07 'Courier New',monospace;letter-spacing:-.075em;text-shadow:2px 2px #724196}
+.spec{color:#d6d3ef;font-weight:400;font-size:14px}
+.track{height:5px;margin:30px 0 10px;border-radius:6px;background:#403561;overflow:hidden}
+#bar{display:block;background:linear-gradient(90deg,var(--blue),var(--pink));height:100%;width:0;transition:width .15s}
+.meter{font-size:12px;gap:6px;line-height:1.5}
+#status{color:var(--blue)}
+#fraction{color:var(--muted);white-space:nowrap;font-weight:400}
+#save,#retry{padding:12px;width:100%;background:#ffabd5;color:#211533;font-weight:700;border-radius:9px;margin-top:20px}
+#save svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2;width:19px;height:19px}
+#lite{color:#cbc6e9;font-size:14px;justify-content:flex-start;padding:16px 0 6px}#lite span{color:var(--blue)}
+#save:hover,#retry:hover,#start:hover{filter:brightness(1.12)}
+#lite:hover{text-decoration:underline}
+@media(max-width:680px) and (orientation:portrait),(max-width:510px){
+#cinema{padding:0 14px 14px}.vhead{height:50px}.word{font-size:11px;letter-spacing:.4px}.word strong{font-size:16px}.word span{margin:0 3px}
+.panel{display:block;max-width:440px;padding:12px 0}.info{padding:14px 3px 0}.tag{font-size:11px}
+#film{height:clamp(230px,calc(100dvh - 300px),680px)}h2{margin:4px 0;font-size:31px}.spec{font-size:12px}
+.track{margin:14px 0 7px}#save,#retry{margin-top:12px}#lite{justify-content:center;font-size:13px;padding:11px 0 3px}
+}
+@media(max-height:470px) and (min-width:511px){.vhead{height:42px}#film{height:calc(100dvh - 66px)}.panel{padding:10px 0;gap:20px;grid-template-columns:1fr 1.1fr}.info{font-size:13px}h2{font-size:28px}.track{margin-top:14px}#cinema{padding-bottom:0}.meter{font-size:11px}#save,#retry{margin-top:10px}}
+
+#lite{padding:12px 0 6px;width:100%;color:var(--blue);font-weight:bold}
+#lite.primary{padding:12px 16px;color:#25183d;background:var(--pink);border-radius:10px;margin-top:14px;justify-content:center}
+@media(max-width:510px){#film{height:clamp(230px,calc(100dvh - 313px),680px)}}
+
+#gate{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:20px 14px;background:radial-gradient(ellipse at 50% 32%,#302054 0,#171231 50%,#0d0a21 90%)}
+#gate form{width:min(100%,420px);overflow:hidden;background:#191433;border:1px solid #56447e;border-radius:16px;box-shadow:0 22px 70px #06041e99}
+#banner{height:112px;padding:22px 26px;display:flex;align-items:center;background:url(./portada.svg) no-repeat right center/240px 150px,#100d2b;image-rendering:pixelated;border-bottom:1px solid #493765}
+#banner strong{font:700 12px/1.4 Consolas,monospace;letter-spacing:2px;color:#9bebff;text-transform:uppercase;display:flex;align-items:center;gap:9px}
+#gate svg,#lock svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#fields{padding:22px 26px 24px}
+#gate h1{font:700 clamp(25px,7vw,34px)/1.12 'Courier New',monospace;margin:0 0 24px;letter-spacing:-.065em}
+#gate label{display:block;margin-bottom:7px;color:#e4dbff;font-size:14px;font-weight:bold}
+#entry{display:flex;align-items:center;background:#0d0a21;border:1px solid #76639e;border-radius:8px;overflow:hidden}
+#entry:focus-within{outline:2px solid #9bebff;outline-offset:2px}
+#entry input{min-width:0;flex:1;background:none;border:none;padding:13px 12px;font:16px/1.35 Tahoma,Arial,sans-serif;color:#fff;outline:none}
+#peek{display:grid;place-items:center;width:46px;height:46px;color:#cfbfec}
+#gate button:hover{filter:brightness(1.12)}
+#unlock{display:flex;align-items:center;justify-content:center;gap:9px;border-radius:8px;width:100%;min-height:46px;margin-top:18px;background:#ffabd5;color:#231437;font-size:15px;font-weight:700}
+#unlock:disabled{opacity:.75;cursor:wait}
+#msg{font:14px/1.3 Tahoma,Arial,sans-serif;color:#ffb4cf;margin:0}
+#msg:not(:empty){margin-top:12px}
+#exitlink{display:block;text-align:center;margin:19px auto 0;color:#9bebff;text-decoration:none;font-size:13px}
+#lock{margin-left:auto;flex:0 0 auto;padding:0 14px;color:var(--blue)}
+#lock svg{width:18px;height:18px}
+#open{margin-left:0}
+#notice:not([hidden]){background:#191433}
+#clips button[aria-busy=true] b{color:var(--blue)}
+@media(max-width:670px){#lock{padding:0 11px}#lock span{display:none}#open{padding:0 8px;flex:0 0 38px}}
+@media(max-width:395px){nav>*{font-size:12px;gap:5px;padding:0 4px}nav svg{width:17px}#lock{padding:0 8px}#open{flex-basis:32px}#fields{padding:21px}#banner{height:93px;padding:0 20px;background-size:210px auto}}
+@media(max-width:342px){#model svg,#movies svg{display:none}#fields{padding:16px}#banner{background-size:172px auto}}
+@media(max-height:470px){#banner{height:50px;background-size:145px auto}#fields{padding:14px 20px}#gate h1{font-size:25px;margin:0 0 12px}#unlock,#exitlink{margin-top:11px}#gate{padding:8px}#entry input{padding:8px 12px}}
+</style>
+</head>
+<body>
+<div id="gate">
+<form id="access" method="post">
+<div id="banner"><strong><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="2.5"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg>Privado · R52</strong></div>
+<div id="fields">
+<h1>Prefiero Olvidar</h1>
+<input type="text" autocomplete="username" value="Prefiero Olvidar" hidden>
+<label for="pass">Contraseña</label>
+<div id="entry"><input type="password" id="pass" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required enterkeyhint="go">
+<button type="button" id="peek" aria-label="Mostrar contraseña" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path hidden id="slash" d="m3 3 18 18"/></svg></button></div>
+<p id="msg" role="status" aria-live="polite"></p>
+<button id="unlock" type="submit">Abrir visor</button>
+<a id="exitlink" href="../../" target="_top">← AxByZ OS</a>
+<noscript>Activa JavaScript para abrir este visor.</noscript>
+</div>
+</form>
+</div>
+<div id="slot" hidden></div>
+<script>
+(()=>{
+'use strict';
+const cfg={"iterations":1200000,"salt":"UTiIFXJEIjSnRbJBPdBAPlIQlgYk9/ko","entry":"9cec44866c596df6d8ff9997a26a8cce"};
+const $=id=>document.getElementById(id);
+const msg=text=>$('msg').textContent=text;
+const utf=new TextEncoder(),decode=bytes=>new TextDecoder().decode(bytes);
+const password=$('pass'),form=$('access'),enter=$('unlock');
+$('exitlink').hidden=self!==top;
+let session=null,attempt=0;
+function reveal(show){
+ password.type=show?'text':'password';
+ $('peek').setAttribute('aria-label',show?'Ocultar contraseña':'Mostrar contraseña');
+ $('peek').setAttribute('aria-pressed',String(show));
+ $('slash').toggleAttribute('hidden',!show);
+}
+$('peek').onclick=()=>{reveal(password.type==='password');password.focus()};
+function busy(on){
+ enter.disabled=on;password.disabled=on;
+ enter.textContent=on?'Abriendo…':'Abrir visor';
+}
+async function fetchPrivate(key,id,signal){
+ if(!/^[a-f0-9]{32}$/.test(id))throw Error('Recurso desconocido');
+ const r=await fetch('./datos/'+id+'.bin',{signal,credentials:'omit',redirect:'error'});
+ if(!r.ok)throw Error('Descarga incompleta');
+ const box=new Uint8Array(await r.arrayBuffer());
+ return crypto.subtle.decrypt({name:'AES-GCM',iv:box.subarray(0,12),additionalData:utf.encode(id)},key,box.subarray(12));
+}
+function lock(){
+ attempt++;
+ const old=session;
+ session=null;
+ if(old){old.dispose?.();old.stop.abort();old.urls.forEach(url=>URL.revokeObjectURL(url));old.urls.clear()}
+ const player=document.querySelector('video');
+ if(player){player.pause();player.removeAttribute('src');player.load()}
+ $('slot').hidden=true;$('slot').replaceChildren();
+ document.body.classList.remove('car');$('gate').hidden=false;
+ password.value='';busy(false);reveal(false);msg('');
+}
+addEventListener('pagehide',lock);
+addEventListener('pageshow',e=>{if(e.persisted)lock()});
+function open(s,m){
+ $('slot').innerHTML=m.page;$('gate').hidden=true;$('slot').hidden=false;
+ $('lock').onclick=lock;
+ const alive=()=>session===s, v=$('film'), start=$('start'), retry=$('retry'), save=$('save');
+ const bytes=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
+ const object=b=>{const u=URL.createObjectURL(b);s.urls.add(u);return u};
+ const status=t=>{if(alive())$('status').textContent=t};
+ const pause=ms=>new Promise(ok=>setTimeout(ok,ms));
+ const sizes=n=>(n/1e6).toFixed(1).replace('.',',');
+ const chunks=[bytes(m.head)];
+ const codec='video/mp4; codecs="avc1.640028"';
+ let media=null,source=null,done=0,ready=false,finalURL='',loading=false;
+ v.poster=m.poster;
+ v.oncanplay=()=>{if(v.paused&&v.currentTime===0)start.hidden=false};
+ v.onplay=()=>{start.hidden=true};
+ v.onended=()=>{start.hidden=false};
+ start.onclick=()=>v.play().catch(()=>{start.hidden=false});
+ function fallback(){
+  if(!alive())return;
+  const keep=v.currentTime, resume=!v.paused;
+  media=source=null;start.hidden=true;
+  if(finalURL&&v.src!==finalURL){
+   v.src=finalURL;
+   if(keep>0&&keep<10)v.currentTime=keep;
+   if(resume)v.play().catch(()=>{start.hidden=false});
+  }else if(!ready)status('Preparando MP4…');
+ }
+ v.onerror=()=>{if(media)fallback();else if(ready)status('Usa la descarga')};
+ function append(data){
+  return new Promise((ok,fail)=>{
+   const b=source;
+   const finish=e=>{clearTimeout(timer);for(const t of ['updateend','abort','error'])b.removeEventListener(t,finish);
+    if(e?.type==='updateend')ok();else fail(Error('Decodificación'))};
+   const timer=setTimeout(finish,10000);
+   for(const t of ['updateend','abort','error'])b.addEventListener(t,finish);
+   try{b.appendBuffer(data)}catch{finish()}
+  });
+ }
+ async function prepare(){
+  if(!window.MediaSource?.isTypeSupported(codec))return;
+  try{
+   media=new MediaSource();
+   await new Promise((ok,fail)=>{
+    const timer=setTimeout(fail,3500);
+    media.addEventListener('sourceopen',()=>{clearTimeout(timer);ok()},{once:true});
+    v.src=object(media);
+   });
+   if(!alive())return;
+   source=media.addSourceBuffer(codec);media.duration=10;await append(bytes(m.init));
+  }catch{fallback()}
+ }
+ async function part(id){
+  for(let i=0;i<3&&alive();i++){
+   const ac=new AbortController(),abort=()=>ac.abort(),timer=setTimeout(abort,90000);
+   s.stop.signal.addEventListener('abort',abort,{once:true});
+   try{return new Uint8Array(await fetchPrivate(s.key,id,ac.signal))}
+   catch(err){if(!alive()||i===2)throw err;status('Reconectando…');await pause(700*(i+1))}
+   finally{clearTimeout(timer);s.stop.signal.removeEventListener('abort',abort)}
+  }
+ }
+ async function load(){
+  if(loading||!alive()||ready)return;
+  retry.hidden=true;loading=true;status('Cargando original…');
+  try{
+   if(!done)await prepare();
+   while(done<m.parts.length&&alive()){
+    const [id,offset]=m.parts[done],piece=await part(id);
+    if(!alive())return;
+    if(source){try{await append(piece)}catch{fallback()}}
+    if(!alive())return;
+    chunks.push(piece.subarray(offset));done++;
+    const count=m.counts[done-1];
+    $('bar').style.width=(count*100/m.size)+'%';
+    $('fraction').textContent=sizes(count)+' / '+sizes(m.size)+' MB';
+    status(source?'Cargando original…':'Preparando MP4…');
+   }
+   if(!alive())return;
+   const original=new Blob(chunks,{type:'video/mp4'});
+   if(original.size!==m.size)throw Error('Tamaño');
+   finalURL=save.href=object(original);
+   chunks.length=0;ready=true;
+   if(media?.readyState==='open'){
+    try{media.endOfStream()}catch{fallback()}
+   }else fallback();
+   save.hidden=false;status('Carga completa');
+  }catch{
+   if(alive()){status('Carga interrumpida');retry.hidden=false}
+  }finally{loading=false}
+ }
+ const toggle=$('lite');
+ $('fraction').textContent='0 / '+sizes(m.size)+' MB';
+ retry.onclick=load;
+ s.dispose=()=>{v.onerror=v.oncanplay=v.onplay=v.onended=null;chunks.length=0};
+ const hd=new URLSearchParams(location.search).get('hd')==='1';
+ const switchMode=()=>{s.dispose?.();s.stop.abort();s.urls.forEach(url=>URL.revokeObjectURL(url));v.pause();v.removeAttribute('src');v.load();
+  const u=new URL(location.href);u.searchParams.set('hd',hd?'0':'1');history.replaceState(null,'',u);
+  session={key:s.key,stop:new AbortController(),urls:new Set()};open(session,m)};
+ toggle.onclick=switchMode;
+ if(hd){toggle.textContent='Ver con menos datos';load();return}
+ toggle.className='primary';
+ document.querySelector('.spec').textContent='720 × 1280  ·  30 fps  ·  0:10';
+ $('fraction').textContent=sizes(m.small)+' MB';
+ const mobile=async()=>{
+  retry.hidden=true;status('Cargando vista móvil…');
+  try{
+   const data=await part(m.lite);
+   if(!alive())return;
+   v.src=object(new Blob([data],{type:'video/mp4'}));
+   $('bar').style.width='100%';status('Carga completa');
+  }catch{if(alive()){status('Carga interrumpida');retry.hidden=false}}
+ };
+ retry.onclick=mobile;
+ mobile();
+}
+form.addEventListener('submit',async event=>{
+ event.preventDefault();
+ if(enter.disabled||session)return;
+ if(!window.isSecureContext||!crypto.subtle){msg('Abre este visor por HTTPS en un navegador actualizado.');return}
+ const t=++attempt,buf=utf.encode(password.value);password.value='';reveal(false);password.blur();busy(true);msg('');
+ try{
+  const material=await crypto.subtle.importKey('raw',buf,'PBKDF2',false,['deriveKey']);buf.fill(0);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',iterations:cfg.iterations,salt:Uint8Array.from(atob(cfg.salt),c=>c.charCodeAt(0))},material,{name:'AES-GCM',length:256},false,['decrypt']);
+  if(t!==attempt)return;
+  const stop=new AbortController();
+  const bytes=await fetchPrivate(key,cfg.entry,stop.signal);
+  if(t!==attempt)return;
+  const manifest=JSON.parse(decode(bytes));
+  session={key,stop,urls:new Set()};open(session,manifest);
+ }catch(err){
+  if(t!==attempt)return;
+  if(session)lock();
+  busy(false);msg(err.name==='OperationError'?'Contraseña incorrecta. Inténtalo de nuevo.':'No se pudo abrir el visor. Revisa la conexión y vuelve a intentar.');
+  password.focus();
+ }finally{buf.fill(0)}
+});
+})();
+</script>
+</body>
+</html>
