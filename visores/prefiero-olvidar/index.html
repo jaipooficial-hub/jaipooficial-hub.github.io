@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wV4uPjqxxVV7accqMxR0AzeUSZBpKZKxf+hyCkFcNeY=' 'sha256-IdRnJYfYPCvqbo6TRVAAkMnLf9fVCcx7Qqg0xWaBLdI=' 'sha256-LdNYWM3EGIrNiuU8vfXqN+gqYMuDNkSTh/DSF/jHwvU='; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; frame-src 'self' blob:; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PLqlLm7lZvuD7TbCbcrjLkXdC84BIYWUpSdDc/QhTCg=' 'sha256-IdRnJYfYPCvqbo6TRVAAkMnLf9fVCcx7Qqg0xWaBLdI=' 'sha256-eUqoyvUXD+OpSwmV82Gfft8XlJpI/9Nt7Sx3l6phWpA='; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; frame-src 'self' blob:; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#100d29">
@@ -130,7 +130,7 @@ iframe{width:100%;height:calc(100vh - 51px);height:calc(100dvh - 51px);border:0;
 <script>
 (()=>{
 'use strict';
-const cfg={"iterations":1200000,"salt":"RuM0Gd51fTgaEejATIGXWEDLLB9IlBzT","entry":"a6ee8570653cdf0ed7a9bd3d144c51f3"};
+const cfg={"iterations":1200000,"salt":"BndUyOs0NPIUvh/zaBhrt41TtSVoo8C5","entry":"ed4124705adcb7a3d5c7388fa98a7fc7"};
 const $=id=>document.getElementById(id);
 const msg=text=>$('msg').textContent=text;
 const utf=new TextEncoder(),decode=bytes=>new TextDecoder().decode(bytes);
@@ -183,7 +183,7 @@ function open(s,manifest){
  const notice=text=>{if(live()){$('notice').textContent=text;$('notice').hidden=!text}};
  const args=new URLSearchParams({modelo:'1'});
  if(query.get('modelo')!=='1'||query.has('xyzan'))args.set('xyzan','1');
- const zn=query.get('zona');const zone=({pilar49:'pilar50',base49:'base50',base49op:'base50op',malla49:'malla50',pilar48:'pilar50',base48:'base50',base48op:'base50op',malla48:'malla50'})[zn]||zn;if(['marcos50','fijo50','luneta49','frente49','perfil49','pilar50','base50','base50op','malla50','curva','curvaop','diagonal','detalle36','interfaz','brillo','rasante','pendiente','labio','borde','pilar34','costado34','reves','frontal','costado33','senalero','giro','opuesto','reflejo','filetes','costado','luneta','maleta'].includes(zone))args.set('zona',zone);
+ const zn=query.get('zona');const zone=({pilar50:'pilar51',base50:'base51',base50op:'base51op',malla50:'malla51',pilar49:'pilar51',base49:'base51',base49op:'base51op',malla49:'malla51',pilar48:'pilar51',base48:'base51',base48op:'base51op',malla48:'malla51'})[zn]||zn;if(['manillas51','limpias51','brazo51','marcos50','fijo50','luneta49','frente49','perfil49','pilar51','base51','base51op','malla51','curva','curvaop','diagonal','detalle36','interfaz','brillo','rasante','pendiente','labio','borde','pilar34','costado34','reves','frontal','costado33','senalero','giro','opuesto','reflejo','filetes','costado','luneta','maleta'].includes(zone))args.set('zona',zone);
  $('open').href='./?'+args;
  if(self!==top){$('home').hidden=true;$('inside').hidden=false}
  $('lock').onclick=()=>{lock();password.focus()};
