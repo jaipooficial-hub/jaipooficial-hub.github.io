@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-H9W9CNsEctateZLJ5iKvg9BFNLZlmy4a/d3kSwCRaTI='; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src 'none'; frame-src 'none'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0qeURt3YPdLGkPIIyhzexHh7pWGStpK7UBih0x1poS4='; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; frame-src 'none'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#100d29">
@@ -94,6 +94,24 @@ dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
 @media(max-height:520px) and (orientation:landscape){header{min-height:44px}section{margin:12px auto 0}.intro h1{font-size:25px}.intro{margin-bottom:12px}figcaption{padding:0}}
 
 
+main{max-width:clamp(860px,124vh,1500px)}
+section{margin-top:clamp(18px,3vh,42px)}
+.intro{margin-bottom:clamp(16px,2.5vh,32px)}
+.intro h1{font-size:clamp(32px,4.2vw,64px)}
+.screen{position:relative;background:radial-gradient(ellipse,#1d1234 0%,#07050c 70%);border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px #fff2}
+.screen video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+#loading{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none;color:#e0d4fd;padding:20px;font-size:14px}
+#movie figcaption{color:#e8dcff;gap:10px}
+#movie figcaption strong{font-size:16px}
+#movie figcaption>svg{color:#c4acef}
+.rate{font:14px/1.2 Consolas,monospace;color:#c5afd9}
+.rate:before{content:'·';margin-right:10px}
+section h2{font-size:clamp(21px,2vw,30px);letter-spacing:-.04em;font-weight:550;margin:clamp(18px,4vh,40px) 0 18px;padding-top:22px;border-top:1px solid #fff2}
+@media(max-width:520px){#movie figcaption{gap:6px}#movie figcaption strong{font-size:14px}.rate{font-size:12px}.rate:before{margin-right:6px}#movie a{gap:5px}section h2{margin-top:14px;padding-top:18px;margin-bottom:13px}}
+@media(max-width:350px){.rate{display:none}}
+@media(max-height:520px) and (orientation:landscape){.intro{margin-bottom:12px}.intro h1{font-size:25px}section{margin-top:12px}}
+
+
 </style>
 </head>
 <body>
@@ -171,7 +189,7 @@ async function open(s,m){
  const expand=svg('M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6');
  const secure=svg('M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3');
  const slot=$('slot');
- slot.innerHTML='<main><header><b>AxByZ OS</b><button id="lock">'+secure+'Bloquear</button></header><section><div class="intro"><h1>Luna violeta</h1><span>BLENDER &nbsp; / &nbsp; 4K</span></div><div id="grid"></div></section></main>'+
+ slot.innerHTML='<main><header><b>AxByZ OS</b><button id="lock">'+secure+'Bloquear</button></header><section><div class="intro"><h1>Luna violeta</h1><span>BLENDER &nbsp; / &nbsp; 1080p</span></div><div id="grid"></div></section></main>'+
  '<dialog id="full" aria-label="Vista ampliada"><div id="view"><img id="big" alt=""></div><div class="bar"><button id="prev" aria-label="Anterior">'+svg('m15 5-7 7 7 7')+'</button><span id="position" aria-live="polite"></span><button id="next" aria-label="Siguiente">'+svg('m9 5 7 7-7 7')+'</button><button id="zoom" aria-label="Ampliar" aria-pressed="false">'+svg('M18 11a7 7 0 1 0-14 0 7 7 0 0 0 14 0m-2 5 5 5M8 11h6m-3-3v6')+'</button><button id="close" aria-label="Cerrar imagen">'+svg('M5 5l14 14M19 5 5 19')+'</button></div></dialog>';
  const dialog=$('full'),view=$('view'),big=$('big');
  let index=0;
@@ -216,6 +234,35 @@ async function open(s,m){
    if(Math.abs(dx)>50&&Math.abs(dx)>2*Math.abs(dy))show(index+(dx<0?1:-1));touch=null
  },{passive:true});
  s.dispose=()=>{if(dialog.open)dialog.close();big.removeAttribute('src')};
+ const feature=document.createElement('figure');
+ feature.id='movie';
+ feature.innerHTML='<div class="screen"><video muted playsinline loop controls preload="auto" aria-label="Una casa de zinc sobre la Luna en rotación. El cielo violeta ondula y cambia de forma."></video><span id="loading" role="status">Cargando animación…</span></div>'+
+ '<figcaption>'+svg('M5 6h12l-3-3m3 3-3 3M19 18H7l3 3m-3-3 3-3M3 15a6 6 0 0 1 2-9m16 3a6 6 0 0 1-2 9')+'<strong>36 s en bucle</strong><span class="rate">24 fps</span><a id="download" hidden download="Orbita-violeta.mp4">'+save+'Guardar MP4</a></figcaption>';
+ const heading=document.createElement('h2');
+ heading.textContent='Vistas en 4K';
+ $('grid').before(feature,heading);
+ const player=feature.querySelector('video'),notice=$('loading'),download=$('download');
+ player.muted=true;
+ player.onloadeddata=()=>{notice.hidden=true};
+ player.onerror=()=>{notice.hidden=false;notice.textContent='Tu navegador no puede reproducir el video. Puedes guardar el MP4.'};
+ const finish=s.dispose;
+ s.dispose=()=>{
+    player.onerror=null;player.onloadeddata=null;
+    player.pause();player.removeAttribute('src');player.load();
+    download.removeAttribute('href');finish()
+ };
+ fetchPrivate(s.key,'ba98c8259f2ea983fb8709caafaa757a',signal).then(bytes=>{
+    if(s!==session)return;
+    const url=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));
+    s.urls.add(url);download.href=url;download.hidden=false;
+    player.src=url;
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)player.play().catch(()=>{})
+ }).catch(()=>{
+    if(s!==session)return;
+    notice.textContent='No se pudo cargar el video. Vuelve a abrir el visor.'
+ });
+
+
  s.key=null;
  $('gate').hidden=true;slot.hidden=false;
 }
