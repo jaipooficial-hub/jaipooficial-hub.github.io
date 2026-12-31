@@ -6,22 +6,6 @@ function sync() {
 }
 export function clearInput() { keyboard.clear(); touch.clear(); sync(); document.querySelectorAll('[data-drive]').forEach(button => button.classList.remove('pressed')); }
 export function bindControls(actions) {
-  const vibration = document.getElementById('touch-vibration');
-  const vibrationKey = 'axbyz-racer-touch-vibration';
-  vibration.disabled = typeof window.navigator?.vibrate !== 'function';
-  vibration.checked = !vibration.disabled;
-  try {
-    if (window.localStorage.getItem(vibrationKey) === 'off') vibration.checked = false;
-  } catch { /* The setting still works for this session. */ }
-  vibration.addEventListener('change', () => {
-    try { window.localStorage.setItem(vibrationKey, vibration.checked ? 'on' : 'off'); } catch {}
-  });
-  // One click on contact, independent of held input and auto-fire.
-  function pulseOnTouch(e) {
-    if (!vibration.checked || (e.pointerType !== 'touch' && e.type !== 'touchstart')) return;
-    try { window.navigator.vibrate(15); } catch { /* A blocked pulse must never block a control. */ }
-  }
-
   // The embedded game has its own document: desktop selection rules do not
   // reach these controls. Cancel long-press selection without blocking clicks.
   const blockControlSelection = event => {
@@ -45,7 +29,6 @@ export function bindControls(actions) {
   const bindHold = (button, dir) => {
     const begin = (id, e) => {
       e.preventDefault();
-      pulseOnTouch(e);
       document.getElementById('canvas').focus({preventScroll:true});
       actions.start(); touch.set(id, dir); sync(); button.classList.add('pressed');
     };
@@ -67,7 +50,6 @@ export function bindControls(actions) {
   const pressNitro = e => {
     if (e.button != null && e.button !== 0) return;
     e.preventDefault();
-    pulseOnTouch(e);
     document.getElementById('canvas').focus({preventScroll:true});
     actions.nitro();
   };

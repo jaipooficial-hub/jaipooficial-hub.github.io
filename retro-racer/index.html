@@ -54,6 +54,8 @@ dialog::backdrop{background:#070a20b0}
 dialog h2{margin:0;font:italic bold 21px monospace;color:#ffcf56}
 #help .touch-setting{display:flex;align-items:center;gap:9px;min-height:44px;margin-top:8px;padding:6px 10px;background:#232c4b;color:#a7eeff;font-weight:bold;cursor:pointer}
 #touch-vibration{width:18px;height:18px;margin:0;accent-color:#58f6b0;flex:none}
+#help .touch-setting label{display:flex;align-items:center;gap:8px;flex:1;cursor:pointer}
+#test-vibration{min-height:34px}
 #touch-vibration:disabled + span{color:#bcc4d7}
 #touch-vibration:disabled + span::after{content:' (no disponible)'}
 dialog a{color:#98deff}
@@ -159,7 +161,7 @@ dialog small{display:block;color:#bec5dc;margin:10px 0}
 </dialog>
 <dialog id="help">
 <h2>Retro Racer</h2>
-<label class="touch-setting"><input id="touch-vibration" type="checkbox"><span>Vibración al tocar los controles</span></label>
+<div class="touch-setting"><label><input id="touch-vibration" data-game-touch="racer" type="checkbox"><span>Vibración táctil</span></label><button id="test-vibration" type="button">Probar</button></div>
 <p>Recorre tantos kilómetros como puedas. La carrera termina al tercer choque o cuando te quedas sin gasolina.</p>
 <p>El tráfico aumenta con la distancia. Los <b style="color:#ff7777">rojos</b> te persiguen y los <b class="fuel">verdes</b> zigzaguean. Amarillos y naranjas son lentos. Azules y celestes son rápidos.</p>
 <p>Los misiles bajan hacia la pista cuando saltas. Cada auto destruido suma una baja.</p>
@@ -173,6 +175,7 @@ dialog small{display:block;color:#bec5dc;margin:10px 0}
 </dialog>
 <audio id="music-background" src="/retro-racer/assets/sounds/The_Chip_Life_v1.0.mp3" loop preload="none"></audio>
 </main>
-<script src="/retro-racer/src/main.js?v=trafico1" type="module"></script>
+<script src="/game-touch.js?v=tacto1"></script>
+<script src="/retro-racer/src/main.js?v=tacto1" type="module"></script>
 </body>
 </html>

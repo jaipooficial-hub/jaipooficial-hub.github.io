@@ -1,9 +1,9 @@
-import { SEGMENT_LENGTH, DRAW_DISTANCE, LANES, TRAFFIC_COLORS } from './config.js?v=trafico1';
-import { createRoadSegments, createProjection, roadAt } from './road.js?v=trafico1';
-import { drawShape } from './canvas-view.js?v=trafico1';
-import { loadCarSheet, drawCarSprite, playerSprite } from './car-sprites.js?v=trafico1';
-import { drawLandscape, drawRoadsideTree, drawGroundDetail, drawPixelSprite } from './scenery.js?v=trafico1';
-import { drawInstruments, drawOverlay, drawPickup, drawMissile } from './instruments.js?v=trafico1';
+import { SEGMENT_LENGTH, DRAW_DISTANCE, LANES, TRAFFIC_COLORS } from './config.js?v=tacto1';
+import { createRoadSegments, createProjection, roadAt } from './road.js?v=tacto1';
+import { drawShape } from './canvas-view.js?v=tacto1';
+import { loadCarSheet, drawCarSprite, playerSprite } from './car-sprites.js?v=tacto1';
+import { drawLandscape, drawRoadsideTree, drawGroundDetail, drawPixelSprite } from './scenery.js?v=tacto1';
+import { drawInstruments, drawOverlay, drawPickup, drawMissile } from './instruments.js?v=tacto1';
 
 const segments = createRoadSegments();
 let sprites = { player:{}, traffic:[], baseWidth:1 };

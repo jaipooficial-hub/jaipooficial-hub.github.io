@@ -1,8 +1,8 @@
-import { createRace, startRace, pauseRace, stepRace, toggleNitro } from './race-model.js?v=trafico1';
-import { input, bindControls, clearInput } from './arcade-controls.js?v=trafico1';
-import { drawRace, loadCarSprites } from './arcade-view.js?v=trafico1';
-import { drawMissileBadge } from './instruments.js?v=trafico1';
-import { createLeaderboard } from './leaderboard.js?v=trafico1';
+import { createRace, startRace, pauseRace, stepRace, toggleNitro } from './race-model.js?v=tacto1';
+import { input, bindControls, clearInput } from './arcade-controls.js?v=tacto1';
+import { drawRace, loadCarSprites } from './arcade-view.js?v=tacto1';
+import { drawMissileBadge } from './instruments.js?v=tacto1';
+import { createLeaderboard } from './leaderboard.js?v=tacto1';
 
 const byId = id => document.getElementById(id);
 const stage = byId('stage'), canvas = byId('canvas'), ctx = canvas.getContext('2d', {alpha:false});
