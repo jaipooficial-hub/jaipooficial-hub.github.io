@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hp4AXIKlgP1rBcZJJd21WQsmO3AFvrnCy43n1+v78dM='; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; frame-src 'none'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-af/aPEkhqODZELK+Q1mjYDxLbx5RiVUNU2SCLekxVjQ='; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; frame-src 'none'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#100d29">
@@ -99,12 +99,83 @@ body.car{overflow:hidden;background:#0b1e20}
 @media(max-width:385px){#meshApp #style button{padding:0 9px}#meshApp .bar{padding-left:8px;padding-right:8px;gap:6px}#meshApp .bar button{padding:0 8px}#meshApp .word svg{display:none}}
 @media(max-width:350px){#meshApp #style button{padding:0 7px}#meshApp #style svg{width:15px}#meshApp h1{font-size:15px}}
 
+#meshApp [hidden]{display:none!important}
+#meshApp #versions{position:absolute;top:20px;left:50%;transform:translateX(-50%);color:#153a35;background:#effff7de;backdrop-filter:blur(10px);border:1px solid #113c3025}
+#meshApp #versions button[aria-pressed=true]{color:white;background:#144b40}
+#meshApp #display button{min-width:95px}
+#meshApp #album{position:relative;overflow:hidden;min-height:0;background:#10171e;isolation:isolate}
+#meshApp #stage{position:absolute;inset:0;touch-action:none;outline:0;cursor:grab;user-select:none;overflow:hidden;display:grid;place-items:center;background:linear-gradient(#10161d 25%,#253947 62%,#111e25)}
+#meshApp #stage:active{cursor:grabbing}
+#film{position:absolute;inset:0;transform-origin:center center;will-change:transform;pointer-events:none}
+#film img{width:100%;height:100%;display:block;object-fit:contain;pointer-events:none;user-select:none}
+#meshApp #lenses,#meshApp #photoZoom{position:absolute;background:#102528e0;border-color:#acedd03b;backdrop-filter:blur(14px);box-shadow:0 4px 20px #040d111c}
+#meshApp #lenses{top:17px;left:50%;transform:translateX(-50%)}
+#photoInfo{display:flex;align-items:center;gap:10px;position:absolute;top:28px;left:24px;letter-spacing:.105em;font:600 11px/22px ui-monospace,monospace;text-shadow:0 1px 6px #081819;pointer-events:none;color:#d3ebe6}
+#photoInfo i{border-radius:50%;background:#a3fada;width:6px;height:6px;box-shadow:0 0 12px #aaffda88}
+#photoInfo b{opacity:.46}
+#meshApp #photoZoom{bottom:16px;right:20px}
+#meshApp #photoZoom button{padding:0;min-width:39px;font-size:21px;font-weight:500;color:#edfff6}
+#meshApp #photoZoom #resetZoom{min-width:54px;font:600 13px ui-monospace,monospace}
+#meshApp #tryAgain{color:#062724;background:#94f0ce;margin:9px auto 0}
+#meshApp #deck{background:#0c2324;padding:10px 15px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #9ee1d326}
+#transport{display:flex;align-items:center;gap:14px;max-width:740px;margin:auto}
+#meshApp #transport button{background:#213c3d;border:1px solid #537b7c69;padding:0;width:42px;height:42px;border-radius:12px;flex-shrink:0;color:#d9fff4}
+#meshApp #transport button:disabled{opacity:.36;cursor:default}
+#meshApp #transport button:enabled:active{background:#37665e}
+#scale{flex:1;position:relative;min-width:0;height:43px}
+#ticks{display:flex;align-items:center;justify-content:space-between;height:100%;margin:0 7px}
+#ticks i{width:3px;height:12px;background:#406261;border-radius:3px;transition:background .15s,height .12s}
+#ticks i:nth-child(3n+1){height:20px}
+#ticks i.loaded{background:#8baea9}
+#ticks i.chosen{background:#9afdd6;height:31px;width:4px;box-shadow:0 0 12px #a6ffda55}
+#scrub{cursor:ew-resize;position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;touch-action:none}
+#scale:focus-within{outline:1px solid #9ce4cb;border-radius:6px}
+#angleValue{min-width:62px;text-align:center;font:600 14px ui-monospace,monospace;color:#beebd8}
+#how{display:flex;justify-content:center;color:#a8c6c4;font-weight:450;font-size:12px;margin-top:4px;text-align:center;min-height:15px}
+#meshApp button:focus-visible,#meshApp #stage:focus-visible{outline:2px solid #9dfad2;outline-offset:-2px}
+@media(max-width:1100px){#meshApp #stats{display:none}#meshApp #versions{left:16px;transform:none}}
+@media(max-width:680px){
+ #meshApp #display button{min-width:0}
+ #meshApp #versions{top:10px;left:50%;transform:translateX(-50%)}
+ #meshApp #versions button,#meshApp #lenses button{min-height:33px;padding:0 14px;font-size:13px}
+ #meshApp #style{top:59px}
+ #meshApp #lenses{top:15px}
+ #meshApp #photoZoom{bottom:12px;right:50%;transform:translateX(50%)}
+ #meshApp #photoZoom button{min-height:34px;min-width:37px}
+ #photoInfo{top:64px;left:50%;transform:translateX(-50%);font-size:9px;gap:7px}
+ #transport{gap:9px}
+ #meshApp #transport button{width:38px;height:38px;min-height:38px}
+ #meshApp #deck{padding:7px 12px calc(10px + env(safe-area-inset-bottom))}
+ #angleValue{min-width:46px;font-size:12px}
+ #ticks i{width:2px}
+ #how{font-size:11px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #photoInfo,#how{display:none}
+ #meshApp #lenses{left:10px;top:9px;transform:none;flex-direction:column;padding:2px}
+ #meshApp #lenses button,#meshApp #photoZoom button{min-height:30px;font-size:12px;padding:0 8px}
+ #meshApp #versions{left:10px;top:10px;transform:none}
+ #meshApp #versions button{min-height:30px;font-size:12px;padding:0 9px}
+ #meshApp #deck{padding:2px 12px}
+ #meshApp #photoZoom{right:10px;bottom:9px;transform:none;flex-direction:column}
+ #meshApp #photoZoom #resetZoom{min-width:0}
+ #meshApp #photoZoom button{min-width:34px}
+ #meshApp #transport button{width:34px;height:34px;min-height:34px}
+}
+
+#meshApp #stage::before{content:'';position:absolute;inset:-24px;background:var(--still,none) center / cover no-repeat;filter:blur(28px) brightness(.53);opacity:.66;pointer-events:none}
+#film{display:grid;place-items:center}
+#film img{width:var(--iw,100%);height:var(--ih,100%);mask-image:linear-gradient(var(--edge,to bottom),transparent,#000 var(--fade,0%),#000 calc(100% - var(--fade,0%)),transparent)}
+#meshApp #how .tiny{display:none}
+@media(max-width:900px),(pointer:coarse){#meshApp #how .wide{display:none}#meshApp #how .tiny{display:block}}
+@media(prefers-reduced-motion:reduce){#ticks i{transition:none}}
+
 </style>
 </head>
 <body>
 <div id="gate">
 <form id="access" method="post">
-<div id="banner"><strong><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="2.5"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg>V16 · Espejos</strong></div>
+<div id="banner"><strong><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="2.5"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg>V16 · 3D y render</strong></div>
 <div id="fields">
 <h1>Prefiero Olvidar</h1>
 <input type="text" autocomplete="username" value="Prefiero Olvidar" hidden>
@@ -122,7 +193,7 @@ body.car{overflow:hidden;background:#0b1e20}
 <script>
 (()=>{
 'use strict';
-const cfg={"salt":"1w/pvSYQkSpt5MMAj4ehw/80ovQtBM4T","iterations":1200000,"entry":"807d801a9951fc68c9e488656feea8e2"};
+const cfg={"salt":"1w/pvSYQkSpt5MMAj4ehw/80ovQtBM4T","iterations":1200000,"entry":"2da9b6a2e246bf0a90f75165fb3006e4"};
 const $=id=>document.getElementById(id);
 const msg=text=>$('msg').textContent=text;
 const utf=new TextEncoder(),decode=bytes=>new TextDecoder().decode(bytes);
@@ -159,12 +230,182 @@ function lock(){
 }
 addEventListener('pagehide',lock);
 addEventListener('pageshow',e=>{if(e.persisted)lock()});
-const PANEL="<main id=\"meshApp\">\n<header class=\"bar\">\n<div class=\"word\"><svg viewBox=\"0 0 32 32\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 2 29 9.5v13L16 30 3 22.5v-13Z M3 9.5 16 17 29 9.5 M16 17v13 M9 6l13 7.5v13 M23 6 10 13.5v13\"/></svg><div><small>AXBYZ OS &nbsp; / &nbsp; 3D</small><h1>V16 R51</h1></div></div>\n<div class=\"switch\" role=\"group\" aria-label=\"Comparar versiones\"><button id=\"prev\" aria-pressed=\"false\">Antes</button><button id=\"next\" aria-pressed=\"true\">Ajuste</button></div>\n<button type=\"button\" id=\"lock\" aria-label=\"Cerrar y bloquear\" title=\"Cerrar y bloquear\"><svg viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"10\" width=\"16\" height=\"12\" rx=\"3\"/><path d=\"M7 10V7a5 5 0 1 1 10 0v3M12 15v2\"/></svg></button>\n</header>\n<section class=\"scene\" id=\"scene\">\n<canvas id=\"cad\" aria-label=\"Visor tridimensional del V16. Arrastra para girar, usa dos dedos para acercar y desplazar.\" tabindex=\"0\"></canvas>\n<div class=\"numbers\" id=\"stats\" hidden><div><b id=\"nf\"></b>caras</div><div><b id=\"nv\"></b>vértices</div><div><b id=\"nt\"></b>triangulares</div></div>\n<div class=\"switch\" id=\"style\" role=\"group\" aria-label=\"Vista de superficie\"><button id=\"wire\" aria-pressed=\"true\"><svg viewBox=\"0 0 24 24\"><path d=\"M3 3h18v18H3zM9 3v18m6-18v18M3 9h18M3 15h18\"/></svg>Malla</button><button id=\"paint\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M7 11a5 5 0 0 1 5-5\"/></svg>Pintura</button><button type=\"button\" id=\"solo\" aria-pressed=\"false\" title=\"Quitar o mostrar la carcasa del espejo\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>Ver base</button></div>\n<div id=\"help\"><span class=\"wide\">Arrastra para girar · Rueda para acercar · Mayús + arrastrar para desplazar</span><span class=\"tiny\">Gira con un dedo · Acerca y mueve con dos</span></div>\n<div id=\"tools\"><button id=\"minus\" aria-label=\"Alejar\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 12h14\"/></svg></button><button id=\"center\" aria-label=\"Encuadrar el auto\" title=\"Encuadrar el auto\"><svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"7\"/><path d=\"M12 2v6m10 4h-6M2 12h6m4 4v6\"/></svg></button><button id=\"plus\" aria-label=\"Acercar\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 12h14M12 5v14\"/></svg></button><button id=\"expand\" aria-label=\"Pantalla completa\"><svg viewBox=\"0 0 24 24\"><path d=\"M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5\"/></svg></button></div>\n<div class=\"notice\" id=\"load\" role=\"status\"><span id=\"note\">Preparando malla…</span><button id=\"retry\" hidden>Reintentar</button></div>\n</section>\n<footer id=\"views\" aria-label=\"Vistas del modelo\"><button data-v=\"0\" aria-pressed=\"true\">3/4</button><button data-v=\"1\">Frente</button><button data-v=\"2\">Perfil</button><button data-v=\"3\">Atrás</button><button data-v=\"4\">Arriba</button><button data-v=\"5\">Pilar</button><button data-v=\"6\">Piloto</button><button data-v=\"7\">Copiloto</button><button data-v=\"8\">Foco</button><button data-v=\"9\">Puertas</button></footer>\n</main>\n";
+const PANEL="<main id=\"meshApp\">\n<header class=\"bar\">\n<div class=\"word\"><svg viewBox=\"0 0 32 32\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 2 29 9.5v13L16 30 3 22.5v-13Z M3 9.5 16 17 29 9.5 M16 17v13 M9 6l13 7.5v13 M23 6 10 13.5v13\"/></svg><div><small>AXBYZ OS &nbsp; / &nbsp; 3D</small><h1>V16 R51</h1></div></div>\n<div class=\"switch\" id=\"display\" role=\"group\" aria-label=\"Modo de visualización\"><button id=\"real\" aria-pressed=\"true\">3D libre</button><button id=\"photos\" aria-pressed=\"false\">Render</button></div>\n<button type=\"button\" id=\"lock\" aria-label=\"Cerrar y bloquear\" title=\"Cerrar y bloquear\"><svg viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"10\" width=\"16\" height=\"12\" rx=\"3\"/><path d=\"M7 10V7a5 5 0 1 1 10 0v3M12 15v2\"/></svg></button>\n</header>\n<section class=\"scene\" id=\"scene\">\n<canvas id=\"cad\" aria-label=\"Visor tridimensional del V16. Arrastra para girar, usa dos dedos para acercar y desplazar.\" tabindex=\"0\"></canvas>\n<div class=\"numbers\" id=\"stats\" hidden><div><b id=\"nf\"></b>caras</div><div><b id=\"nv\"></b>vértices</div><div><b id=\"nt\"></b>triangulares</div></div>\n<div id=\"versions\" class=\"switch\" role=\"group\" aria-label=\"Comparar versiones\"><button id=\"prev\" aria-pressed=\"false\">Antes</button><button id=\"next\" aria-pressed=\"true\">Ajuste</button></div>\n<div class=\"switch\" id=\"style\" role=\"group\" aria-label=\"Vista de superficie\"><button id=\"wire\" aria-pressed=\"true\"><svg viewBox=\"0 0 24 24\"><path d=\"M3 3h18v18H3zM9 3v18m6-18v18M3 9h18M3 15h18\"/></svg>Malla</button><button id=\"paint\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M7 11a5 5 0 0 1 5-5\"/></svg>Pintura</button><button type=\"button\" id=\"solo\" aria-pressed=\"false\" title=\"Quitar o mostrar la carcasa del espejo\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>Ver base</button></div>\n<div id=\"help\"><span class=\"wide\">Arrastra para girar · Rueda para acercar · Mayús + arrastrar para desplazar</span><span class=\"tiny\">Gira con un dedo · Acerca y mueve con dos</span></div>\n<div id=\"tools\"><button id=\"minus\" aria-label=\"Alejar\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 12h14\"/></svg></button><button id=\"center\" aria-label=\"Encuadrar el auto\" title=\"Encuadrar el auto\"><svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"7\"/><path d=\"M12 2v6m10 4h-6M2 12h6m4 4v6\"/></svg></button><button id=\"plus\" aria-label=\"Acercar\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 12h14M12 5v14\"/></svg></button><button id=\"expand\" aria-label=\"Pantalla completa\"><svg viewBox=\"0 0 24 24\"><path d=\"M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5\"/></svg></button></div>\n<div class=\"notice\" id=\"load\" role=\"status\"><span id=\"note\">Preparando malla…</span><button id=\"retry\" hidden>Reintentar</button></div>\n</section>\n<footer id=\"views\" aria-label=\"Vistas del modelo\"><button data-v=\"0\" aria-pressed=\"true\">3/4</button><button data-v=\"1\">Frente</button><button data-v=\"2\">Perfil</button><button data-v=\"3\">Atrás</button><button data-v=\"4\">Arriba</button><button data-v=\"5\">Unión</button><button data-v=\"6\">Piloto</button><button data-v=\"7\">Copiloto</button><button data-v=\"8\">Foco</button><button data-v=\"9\">Burlete</button></footer>\n<section id=\"album\" aria-label=\"Renderizado en Blender\" hidden>\n <div id=\"stage\" tabindex=\"0\" aria-label=\"Arrastra para girar. Usa dos dedos para ampliar y desplazar.\">\n  <div id=\"film\"></div>\n </div>\n <div id=\"lenses\" role=\"group\" class=\"switch\" aria-label=\"Encuadre del render\"><button id=\"turn\" aria-pressed=\"true\">Auto 360°</button><button id=\"detail\" aria-pressed=\"false\">Espejo</button></div>\n <div id=\"photoInfo\"><i></i> CYCLES <b>/</b> AJUSTE</div>\n <div id=\"renderWait\" class=\"notice\" role=\"status\" hidden><span id=\"renderText\"></span><button id=\"tryAgain\" hidden>Reintentar</button></div>\n <div id=\"photoZoom\" class=\"switch\"><button id=\"out\" aria-label=\"Alejar el render\">−</button><button id=\"resetZoom\" aria-label=\"Restablecer el zoom\">1×</button><button id=\"in\" aria-label=\"Acercar el render\">+</button><button id=\"large\" aria-label=\"Pantalla completa\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5\"/></svg></button></div>\n</section>\n<footer id=\"deck\" hidden>\n <div id=\"transport\">\n  <button id=\"backFrame\" aria-label=\"Vista anterior\"><svg viewBox=\"0 0 24 24\"><path d=\"m15 5-7 7 7 7\"/></svg></button>\n  <div id=\"scale\"><div id=\"ticks\" aria-hidden=\"true\"></div><input aria-label=\"Ángulo de cámara\" id=\"scrub\" type=\"range\" min=\"0\" max=\"23\" step=\"1\" value=\"0\"></div>\n  <button id=\"nextFrame\" aria-label=\"Vista siguiente\"><svg viewBox=\"0 0 24 24\"><path d=\"m9 5 7 7-7 7\"/></svg></button>\n  <output id=\"angleValue\" for=\"scrub\"></output>\n </div>\n <div id=\"how\"><span class=\"wide\">Arrastra para girar · Rueda para ampliar · Mayús + arrastra para desplazar</span><span class=\"tiny\">Gira con un dedo · Acerca y mueve con dos</span></div>\n</footer>\n</main>\n";
 function open(s,m){
  const slot=$('slot');
  slot.innerHTML=PANEL;slot.hidden=false;$('gate').hidden=true;document.body.classList.add('car');
  const signal=s.stop.signal,canvas=$('cad'),scene=$('scene');
  $('lock').onclick=lock;
+
+ const appView=$('meshApp'),qMode=new URLSearchParams(location.search);
+ const stage=$('stage'),film=$('film'),track=$('scrub');
+ const steps=Array.from({length:24},()=>{const i=document.createElement('i');$('ticks').append(i);return i});
+ const stash=new Map(),pending=new Map(),seen={auto:21,espejo:17},hands=new Map();
+ const fit=(x,a,b)=>Math.max(a,Math.min(b,x));
+ let photo=false,kind='auto',idx=21,shown='',serial=0,stamp=0,notice=0,last=0;
+ let scale=1,X=0,Y=0,drag=0,length=0,hadPinch=false;
+ let activated=false,unload3D=null,restore3D=null,position3D=null,focus3D=null,matchShot=null;
+ function pressed(id,b){$(id).setAttribute('aria-pressed',String(b))}
+ function num(i,k=kind){return k==='auto'?((i%24)+24)%24:fit(i,0,23)}
+ function mark(){
+   const k=kind==='espejo';
+   pressed('turn',!k);pressed('detail',k);
+   $('angleValue').textContent=String(idx+1).padStart(2,'0')+' / 24';
+   $('backFrame').disabled=k&&idx===0;$('nextFrame').disabled=k&&idx===23;
+   track.value=idx;
+   track.setAttribute('aria-valuetext','Vista '+(idx+1)+' de 24');
+   steps.forEach((st,i)=>{st.classList.toggle('chosen',idx===i);st.classList.toggle('loaded',stash.has(m.renders[kind][i]))});
+ }
+ function resizeFilm(){
+   const img=film.firstElementChild;
+   const w=stage.clientWidth,h=stage.clientHeight,ar=img?img.naturalWidth/img.naturalHeight:1.5;
+   const aw=Math.min(w,h*ar),ah=aw/ar;
+   if(w&&h&&img){
+     film.style.setProperty('--iw',aw+'px');film.style.setProperty('--ih',ah+'px');
+     film.style.setProperty('--edge',aw<w-1?'to right':'to bottom');
+     film.style.setProperty('--fade',scale>1.001?'0%':aw<w-1?'3%':'5%');
+   }
+   const mx=Math.max(0,(aw*scale-w)*.5),my=Math.max(0,(ah*scale-h)*.5);
+   X=fit(X,-mx,mx);Y=fit(Y,-my,my);
+   film.style.transform='translate3d('+X+'px,'+Y+'px,0) scale('+scale+')';
+   $('resetZoom').textContent=(Math.round(scale*10)/10).toLocaleString('es-CL')+'×';
+ }
+ const ro=new ResizeObserver(resizeFilm);ro.observe(stage);
+ function zoomTo(z,x=0,y=0){
+   const next=fit(z,1,4),f=next/scale;scale=next;X=x+(X-x)*f;Y=y+(Y-y)*f;resizeFilm();
+ }
+ function centered(){X=Y=0;zoomTo(1)}
+ const photoFetch=async id=>{
+   if(stash.has(id))return stash.get(id);
+   if(pending.has(id))return pending.get(id);
+   const job=(async()=>{
+     const bytes=await fetchPrivate(s.key,id,signal);
+     if(signal.aborted)throw Error('Bloqueado');
+     const u=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
+     stash.set(id,u);s.urls.add(u);
+     if(photo)mark();
+     return u;
+   })();
+   pending.set(id,job);
+   try{return await job}finally{pending.delete(id)}
+ };
+ let prefetching=0;
+ function ahead(){
+   if(!photo||signal.aborted)return;
+   const slow=navigator.connection?.saveData;
+   const limit=slow?1:3;
+   for(let n=1;n<=(slow?1:23)&&prefetching<limit;n++)for(const step of [n,-n]){
+    if(prefetching>=limit)return;
+    const a=m.renders[kind][num(idx+step)];
+    if(stash.has(a)||pending.has(a)||bad.has(a))continue;
+    prefetching++;
+    photoFetch(a).catch(()=>bad.add(a)).finally(()=>{prefetching--;ahead()});
+   }
+ }
+ const bad=new Set();
+ async function display(i){
+  if(!photo)return;
+  idx=num(i);seen[kind]=idx;mark();
+  const token=++serial;
+  const id=m.renders[kind][idx],txt=(kind==='auto'?'V16 R51':'Retrovisor del piloto')+' · vista '+(idx+1);
+  clearTimeout(notice);$('renderWait').hidden=true;$('tryAgain').hidden=true;
+  if(id===shown){ahead();return}
+  notice=setTimeout(()=>{if(token===serial&&photo){$('renderText').textContent='Cargando vista…';$('renderWait').hidden=false}},film.firstChild?530:140);
+  try{
+   const url=await photoFetch(id);
+   if(!photo||token!==serial||signal.aborted)return;
+   const img=new Image();img.alt=txt;img.draggable=false;img.src=url;
+   await img.decode();
+   if(!photo||token!==serial||signal.aborted)return;
+   film.replaceChildren(img);shown=id;stage.style.setProperty('--still','url("'+url+'")');
+   stage.dataset.angle=idx;stage.dataset.shot=kind;resizeFilm();
+   clearTimeout(notice);$('renderWait').hidden=true;ahead();
+  }catch(e){
+   if(!photo||token!==serial||signal.aborted)return;
+   clearTimeout(notice);$('renderText').textContent='No se pudo cargar esta vista.';
+   $('tryAgain').hidden=false;$('renderWait').hidden=false;
+   $('tryAgain').onclick=()=>display(idx);
+  }
+ }
+ function selectSeries(k){
+  kind=k;centered();display(seen[k]);
+ }
+ function screen(b){
+  if(photo!==b){hands.clear();drag=0;last=0}
+  photo=b;pressed('photos',b);pressed('real',!b);
+  $('scene').hidden=b;$('views').hidden=b;$('album').hidden=!b;$('deck').hidden=!b;
+  if(b){
+   if(position3D){
+    const a=position3D();
+    if(a.which===6||a.which===5||a.which===9){
+     kind='espejo';seen.espejo=fit(Math.round((a.yaw+143)/5),0,23);
+    }else{
+     kind='auto';seen.auto=num(Math.round(a.yaw/15),'auto');
+    }
+   }
+   selectSeries(kind);matchShot=kind+':'+idx;
+  }else if(!activated){
+    activated=true;
+    try{start3D();if(matchShot&&focus3D)focus3D(kind,idx)}catch{ $('load').hidden=false;$('note').textContent='No se pudo iniciar 3D. Prueba el modo Render.' }
+  }else{if(matchShot!==kind+':'+idx)focus3D?.(kind,idx); restore3D?.()}
+ }
+ $('real').onclick=()=>{if(photo)screen(false)};
+ $('photos').onclick=()=>{if(!photo)screen(true)};
+ $('turn').onclick=()=>selectSeries('auto');$('detail').onclick=()=>selectSeries('espejo');
+ $('in').onclick=()=>zoomTo(scale*1.35);$('out').onclick=()=>zoomTo(scale/1.35);
+ $('resetZoom').onclick=centered;
+ $('nextFrame').onclick=()=>display(idx+1);$('backFrame').onclick=()=>display(idx-1);
+ track.oninput=()=>display(Number(track.value));
+ if(!appView.requestFullscreen)$('large').hidden=true;
+ $('large').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await appView.requestFullscreen()}catch{$('large').hidden=true}};
+ function relative(x,y){const r=stage.getBoundingClientRect();return [x-r.left-r.width/2,y-r.top-r.height/2]}
+ function centerHand(){
+  const p=Array.from(hands.values());
+  if(p.length===1)return [p[0][0],p[0][1],0];
+  return [(p[0][0]+p[1][0])*.5,(p[0][1]+p[1][1])*.5,Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1])];
+ }
+ stage.onpointerdown=e=>{
+  if(e.button!==0||hands.size>=2)return;
+  stage.setPointerCapture(e.pointerId);
+  hands.set(e.pointerId,[e.clientX,e.clientY]);drag=0;length=0;hadPinch=hands.size>1;
+ };
+ stage.onpointermove=e=>{
+  if(!hands.has(e.pointerId))return;
+  const [x,y,l]=centerHand();hands.set(e.pointerId,[e.clientX,e.clientY]);
+  const [u,v,t]=centerHand(),dx=u-x,dy=v-y;
+  length+=Math.abs(dx)+Math.abs(dy);
+  if(hands.size===2||e.shiftKey){
+   X+=dx;Y+=dy;if(l>2&&t>2)zoomTo(scale*t/l,...relative(u,v));else resizeFilm();
+  }else if(!hadPinch){
+   drag+=dx;
+   const step=fit(stage.clientWidth/18,15,34),go=Math.trunc(drag/step);
+   if(go){drag-=step*go;display(idx+go)}
+  }
+ };
+ stage.onpointerup=e=>{
+  if(!hands.has(e.pointerId))return;
+  hands.delete(e.pointerId);
+  if(!hands.size&&!hadPinch&&length<6){
+   const now=performance.now();
+   if(last&&now-last<310){if(scale>1.01)centered();else zoomTo(2,...relative(e.clientX,e.clientY));last=0}
+   else last=now;
+  }else last=0;
+ };
+ stage.onlostpointercapture=stage.onpointercancel=e=>{hands.delete(e.pointerId)};
+ stage.onwheel=e=>{e.preventDefault();zoomTo(scale*Math.exp(-fit(e.deltaY,-500,500)*.0015),...relative(e.clientX,e.clientY))};
+ stage.onkeydown=e=>{
+  switch(e.key){
+   case 'ArrowLeft':display(idx-1);break;case 'ArrowRight':display(idx+1);break;
+   case '+':zoomTo(scale*1.25);break;case '-':zoomTo(scale/1.25);break;
+   case '0':centered();break;default:return
+  }e.preventDefault();
+ };
+ s.dispose=()=>{photo=false;serial++;clearTimeout(notice);ro.disconnect();hands.clear();film.replaceChildren();stash.clear();unload3D?.()};
+ kind=['piloto','espejo','burlete','junta'].includes(qMode.get('vista'))?'espejo':'auto';
+ if(qMode.get('vista')==='burlete')seen.espejo=4;
+ if(qMode.get('vista')==='junta')seen.espejo=23;
+ screen(qMode.get('modo')==='render');
+ function start3D(){
  const gl=canvas.getContext('webgl2',{alpha:true,depth:true,premultipliedAlpha:false,antialias:true,preserveDrawingBuffer:false});
  if(!gl){$('note').textContent='Necesitas WebGL 2. Abre el enlace en Chrome o Safari con aceleración gráfica.';return}
  const vertex=`#version 300 es
@@ -344,8 +585,10 @@ function open(s,m){
   const mobile=scene.clientHeight>scene.clientWidth*1.15;
   const options=[[mobile?-31:-52,mobile?27:16],[0,3],[-90,4],[180,3],[-90,89.99],[-62,19,[-.745,.47,1.055],.87],[-108,11,[-.78,-1.21,.48],1.01],[-85,3,[-.814,1.215,.291],.695],[-19,10,[-.55,2.05,.64],.599]];
   options.push([100,11,[.775,-.19,.704],mobile?2.57:1.44]);
-  options[6]=[-58,12,[-.817,.726,.93],mobile?.54:.335];
-  options[7]=[58,12,[.817,.726,.93],mobile?.54:.335];
+  options[6]=[-53,12,[-.825,.718,.935],mobile?.538:.335];
+  options[7]=[53,12,[.825,.718,.935],mobile?.538:.335];
+  options[5]=[-15,4,[-.823,.715,.923],mobile?.457:.305];
+  options[9]=[-124,7,[-.764,.637,.908],mobile?.405:.243];
   let [az,el,p=[0,0,.67],k=0]=options[i];which=i;yaw=az*rad;elev=el*rad;target=p;field=k;dist=i===9?9:(i===6||i===7)?3.05:k?4.7:(i===0?6.8:11);zoom=1;pan=[0,0];
   for(const c of $('views').children)press(c,Number(c.dataset.v)===i);
   schedule();
@@ -359,7 +602,7 @@ function open(s,m){
  $('solo').onclick=()=>{
    isolated=!isolated;press($('solo'),isolated);
    $('solo').lastChild.textContent=isolated?'Montar':'Ver base';
-   if(which!==6 && which!==7 && isolated)preset(Math.sin(yaw)>0?7:6);
+   if(which!==6 && which!==7 && which!==5 && which!==9 && isolated)preset(Math.sin(yaw)>0?7:6);
    schedule();
  };
  $('center').onclick=()=>preset(0);
@@ -404,7 +647,7 @@ function open(s,m){
   ev.preventDefault();schedule();
  };
  const size=new ResizeObserver(schedule);size.observe(scene);
- s.dispose=()=>{
+ unload3D=()=>{
   size.disconnect();cancelAnimationFrame(frame);
   gl.bindVertexArray(null);
   for(const model of models)if(model){
@@ -441,11 +684,16 @@ function open(s,m){
   }finally{if(req===ticket)waiting=-1}
  }
  $('next').onclick=()=>loadModel(0);$('prev').onclick=()=>loadModel(1);
+ position3D=()=>({yaw:Math.atan2(Math.sin(yaw),Math.cos(yaw))/rad,which});
+ focus3D=(k,i)=>{preset(k==='auto'?0:6);yaw=(k==='auto'?i*15:-143+i*5)*rad;elev=(k==='auto'?16.5:12)*rad;schedule()};
+ restore3D=schedule;
  const q=new URLSearchParams(location.search);
- preset(({piloto:6,copiloto:7,puertas:9,auto:0})[q.get('vista')]??6);
+ preset(q.get('modo')==='render'?(kind==='auto'?0:6):(({piloto:6,copiloto:7,puertas:9,burlete:9,auto:0,junta:5})[q.get('vista')]??6));
  mode(q.get('modo')==='malla');
  if(q.get('base')==='1')$('solo').click();
  loadModel(q.get('version')==='antes'?1:0);
+}
+
 }
 
 form.addEventListener('submit',async event=>{
