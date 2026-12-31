@@ -70,9 +70,9 @@ export function mount(host,{parts,wood,screens,floor},bar) {
   const p=surface.attributes.position;
   for(let i=0;i<p.count;i++)surface.attributes.uv.setXY(i,p.getX(i)/4.6+.5,p.getY(i)/3.45+.5);
   base.add(new T.Mesh(surface,glow({map:floor})));
-  const bevel=new T.ExtrudeGeometry(shape,{steps:1,depth:.095,bevelThickness:.012,bevelSize:.012,bevelSegments:1});
-  const bottom=new T.Mesh(bevel,solid({color:0x443243,metalness:.32,roughness:.47}));
-  bottom.position.z=-.109;base.add(bottom);
+  const slab=new T.ExtrudeGeometry(shape,{steps:1,depth:.11,bevelEnabled:false});
+  const bottom=new T.Mesh(slab,solid({color:0x443243,metalness:.32,roughness:.47}));
+  bottom.position.z=-.1102;base.add(bottom);
   base.rotation.x=-Math.PI/2;base.position.set(.1,-.003,.81);scene.add(base);
 
   scene.add(new T.HemisphereLight(0xdde9ff,0x947e92,1.35));

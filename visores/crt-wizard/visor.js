@@ -16,7 +16,7 @@
    model.hidden=bar.hidden=false;
    tell('Cargando modelo 3D…');
    try{
-     const [mod,blob]=await Promise.all([import('./modelo.js?v=360a'),package3||asset('model')]);
+     const [mod,blob]=await Promise.all([import('./modelo.js?v=lowpoly1'),package3||asset('model')]);
      if(id!==turn)return;
      package3=blob;
      const data=await mod.prepare(blob);
@@ -41,7 +41,7 @@
  async function asset(name){
    if(urls.has(name))return urls.get(name);
    const {id,type}=cfg.files[name], token=session;
-   const res=await fetch('./datos/'+id+'.bin?v=cables1');
+   const res=await fetch('./datos/'+id+'.bin?v=lowpoly1');
    if(!res.ok)throw Error('Recurso no disponible');
    const src=new Uint8Array(await res.arrayBuffer());
    if(token!==session)throw Error('Sesión cerrada');
