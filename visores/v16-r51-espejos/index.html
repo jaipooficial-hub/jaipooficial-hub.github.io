@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mQfzt36WYKkCZfISquStF11iMEq69aJgjlPD/PKY0k4='; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; frame-src 'none'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BqT1wcHGTiHwlPD1EgUplK/EQPLf2H850lCqHzzDoa8='; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; frame-src 'none'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#100d29">
@@ -195,7 +195,7 @@ body.car{overflow:hidden;background:#0b1e20}
 <script>
 (()=>{
 'use strict';
-const cfg={"salt":"1w/pvSYQkSpt5MMAj4ehw/80ovQtBM4T","iterations":1200000,"entry":"77ceadd6c95bd0b41daf441da53c1e13"};
+const cfg={"salt":"1w/pvSYQkSpt5MMAj4ehw/80ovQtBM4T","iterations":1200000,"entry":"750e62e0b2309930e09777404aa6cac1"};
 const $=id=>document.getElementById(id);
 const msg=text=>$('msg').textContent=text;
 const utf=new TextEncoder(),decode=bytes=>new TextDecoder().decode(bytes);
@@ -597,6 +597,7 @@ function open(s,m){
   options[10]=[-48,48,[-.717,.981,.89],mobile?.40:.283];
   options[11]=[43,23,[-.715,2.017,.721],mobile?.626:.37];
   options[12]=[44,5,[-.754,2.017,.678],mobile?.345:.302];
+  options[13]=[44,5,[-.730,2.017,.745],mobile?.187:.153];
   let [az,el,p=[0,0,.67],k=0]=options[i];which=i;yaw=az*rad;elev=el*rad;target=p;field=k;dist=i===9?9:(i===6||i===7)?3.05:k?4.7:(i===0?6.8:11);zoom=1;pan=[0,0];
   for(const c of $('views').children)press(c,Number(c.dataset.v)===i);
   schedule();
@@ -696,7 +697,7 @@ function open(s,m){
  focus3D=(k,i)=>{preset(k==='auto'?0:6);yaw=(k==='auto'?i*15:-143+i*5)*rad;elev=(k==='auto'?16.5:12)*rad;schedule()};
  restore3D=schedule;
  const q=new URLSearchParams(location.search);
- preset(q.get('modo')==='render'?(kind==='auto'?0:6):(({piloto:6,copiloto:7,puertas:9,burlete:9,auto:0,junta:5,marco:10,capo:11,capó:11,foco:8,optica:12})[q.get('vista')]??6));
+ preset(q.get('modo')==='render'?(kind==='auto'?0:6):(({piloto:6,copiloto:7,puertas:9,burlete:9,auto:0,junta:5,marco:10,capo:11,capó:11,foco:8,optica:12,remate:13})[q.get('vista')]??6));
  mode(q.get('modo')==='malla');
  if(q.get('base')==='1')$('solo').click();
  loadModel(q.get('version')==='antes'?1:0);
