@@ -41,7 +41,7 @@
  async function asset(name){
    if(urls.has(name))return urls.get(name);
    const {id,type}=cfg.files[name], token=session;
-   const res=await fetch('./datos/'+id+'.bin');
+   const res=await fetch('./datos/'+id+'.bin?v=cables1');
    if(!res.ok)throw Error('Recurso no disponible');
    const src=new Uint8Array(await res.arrayBuffer());
    if(token!==session)throw Error('Sesión cerrada');
