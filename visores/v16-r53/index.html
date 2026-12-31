@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-a1zBcFPmt4VtTRlU8yNn/r8HWwOpz84Fc25nrni7zK0='; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; frame-src 'none'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pLTpUVn1UzB6DMYLdshb4HZj5CH3bHMxpybWLevhISQ='; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; frame-src 'none'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#100d29">
@@ -260,7 +260,23 @@ function open(s,m){
     const b=gl.createBuffer(),target=delta?gl.ELEMENT_ARRAY_BUFFER:gl.ARRAY_BUFFER;
     gl.bindBuffer(target,b);gl.bufferData(target,ar,gl.STATIC_DRAW);return b;
   }
-  return {v:read(n,16,false),t:read(t,4,true),e:read(e,4,true),tc:t,ec:e,count:[fc,vc,tc,qc]};
+  const data={v:read(n,16,false),t:read(t,4,true),e:read(e,4,true),tc:t,ec:e,count:[fc,vc,tc,qc]};
+  // Keep the triangle and edge index bindings independent across redraws in Firefox.
+  function vao(index){
+   const a=gl.createVertexArray();gl.bindVertexArray(a);
+   gl.bindBuffer(gl.ARRAY_BUFFER,data.v);
+   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,index);
+   for(let i=0;i<3;i++)gl.enableVertexAttribArray(i);
+   gl.vertexAttribPointer(0,3,gl.FLOAT,false,16,0);
+   gl.vertexAttribPointer(1,3,gl.BYTE,true,16,12);
+   gl.vertexAttribPointer(2,1,gl.UNSIGNED_BYTE,false,16,15);
+   gl.bindVertexArray(null);
+   return a;
+  }
+  data.faces=vao(data.t);data.edges=vao(data.e);
+  gl.bindBuffer(gl.ARRAY_BUFFER,null);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,null);
+  return data;
  }
  let current=-1,waiting=-1,ticket=0,wire=true,frame=0,which=0,yaw=0,elev=0,target=[0,0,.67],dist=7,zoom=1,pan=[0,0],field=0;
  const clamp=(a,l,h)=>Math.min(Math.max(a,l),h);
@@ -299,20 +315,17 @@ function open(s,m){
   gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
   gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
   if(elev>.025){
-    for(let i=0;i<3;i++)gl.disableVertexAttribArray(i);
+    gl.bindVertexArray(null);
     gl.uniform1i(u.pass,3);gl.depthMask(false);gl.drawArrays(gl.TRIANGLES,0,3);gl.depthMask(true);
   }
-  gl.disable(gl.BLEND);gl.bindBuffer(gl.ARRAY_BUFFER,model.v);
-  for(let i=0;i<3;i++)gl.enableVertexAttribArray(i);
-  gl.vertexAttribPointer(0,3,gl.FLOAT,false,16,0);
-  gl.vertexAttribPointer(1,3,gl.BYTE,true,16,12);
-  gl.vertexAttribPointer(2,1,gl.UNSIGNED_BYTE,false,16,15);
+  gl.disable(gl.BLEND);
   if(wire){gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(.95,1)}
-  gl.uniform1i(u.pass,wire?1:0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,model.t);gl.drawElements(gl.TRIANGLES,model.tc,gl.UNSIGNED_INT,0);
+  gl.uniform1i(u.pass,wire?1:0);gl.bindVertexArray(model.faces);gl.drawElements(gl.TRIANGLES,model.tc,gl.UNSIGNED_INT,0);
   if(wire){
    gl.disable(gl.POLYGON_OFFSET_FILL);gl.enable(gl.BLEND);
-   gl.uniform1i(u.pass,2);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,model.e);gl.drawElements(gl.LINES,model.ec,gl.UNSIGNED_INT,0);
+   gl.uniform1i(u.pass,2);gl.bindVertexArray(model.edges);gl.drawElements(gl.LINES,model.ec,gl.UNSIGNED_INT,0);
   }
+  gl.bindVertexArray(null);
   canvas.dataset.loaded=m.rev[current].label;canvas.dataset.mode=wire?'wire':'paint';
  }
 
@@ -375,7 +388,11 @@ function open(s,m){
  const size=new ResizeObserver(schedule);size.observe(scene);
  s.dispose=()=>{
   size.disconnect();cancelAnimationFrame(frame);
-  for(const model of models)if(model)for(const b of [model.v,model.t,model.e])gl.deleteBuffer(b);
+  gl.bindVertexArray(null);
+  for(const model of models)if(model){
+   gl.deleteVertexArray(model.faces);gl.deleteVertexArray(model.edges);
+   for(const b of [model.v,model.t,model.e])gl.deleteBuffer(b);
+  }
   gl.deleteProgram(program);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   gl.getExtension('WEBGL_lose_context')?.loseContext();
  };
