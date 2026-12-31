@@ -26,38 +26,55 @@ export function bindControls(actions) {
     }
   });
   document.addEventListener('keyup', e => { if (keyMap[e.code]) { e.preventDefault(); keyboard.delete(e.code); sync(); } });
-  const bindHold = (button, dir) => {
+  const pads = [...document.querySelectorAll('[data-drive]')];
+  const nitro = document.getElementById('btn-touch-nitro');
+  function hold(id, dir) {
+    if (dir) touch.set(id, dir);
+    else touch.delete(id);
+    sync();
+    const held = new Set(touch.values());
+    for (const pad of pads) pad.classList.toggle('pressed', held.has(pad.dataset.drive));
+  }
+  function slide(id, point) {
+    // Capture stays on the original button, so hit-test the finger itself.
+    if (!touch.has(id)) return;
+    const target = document.elementFromPoint(point.clientX, point.clientY)?.closest('[data-drive]');
+    const dir = target?.dataset.drive;
+    // Keep the current input across gaps. Weapons require a deliberate press.
+    if (!['left', 'right', 'up'].includes(dir) || touch.get(id) === dir) return;
+    if (touch.get(id) === 'nitro') actions.start();
+    hold(id, dir);
+    window.pulseGameDirection?.();
+  }
+  function bindHold(button) {
     const begin = (id, e) => {
+      if (e.button != null && e.button !== 0) return;
       e.preventDefault();
       document.getElementById('canvas').focus({preventScroll:true});
-      actions.start(); touch.set(id, dir); sync(); button.classList.add('pressed');
+      if (button === nitro) actions.nitro();
+      else actions.start();
+      hold(id, button.dataset.drive || 'nitro');
     };
-    const end = id => { if (touch.get(id) !== dir) return; touch.delete(id); sync(); button.classList.toggle('pressed', [...touch.values()].includes(dir)); };
+    const end = id => { if (touch.has(id)) hold(id, null); };
     if ('PointerEvent' in window) {
-      button.addEventListener('pointerdown', e => { begin(e.pointerId, e); button.setPointerCapture(e.pointerId); });
+      button.addEventListener('pointerdown', e => {
+        begin(e.pointerId, e);
+        if (touch.has(e.pointerId)) button.setPointerCapture(e.pointerId);
+      });
+      button.addEventListener('pointermove', e => {
+        if (e.pointerType === 'touch') slide(e.pointerId, e);
+      });
       for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) button.addEventListener(event, e => end(e.pointerId));
     } else {
       button.addEventListener('mousedown', e => begin('mouse', e));
       window.addEventListener('mouseup', () => end('mouse'));
       button.addEventListener('touchstart', e => { for (const t of e.changedTouches) begin(t.identifier, e); }, { passive: false });
+      button.addEventListener('touchmove', e => { for (const t of e.changedTouches) slide(t.identifier, t); }, { passive: true });
       for (const event of ['touchend', 'touchcancel']) button.addEventListener(event, e => { e.preventDefault(); for (const t of e.changedTouches) end(t.identifier); }, { passive: false });
     }
-  };
-  for (const button of document.querySelectorAll('[data-drive]')) bindHold(button, button.dataset.drive);
-  const nitro = document.getElementById('btn-touch-nitro');
-  // React on contact, including a second finger while driving. Ignore the
-  // synthetic click after a press, but allow assistive activation.
-  const pressNitro = e => {
-    if (e.button != null && e.button !== 0) return;
-    e.preventDefault();
-    document.getElementById('canvas').focus({preventScroll:true});
-    actions.nitro();
-  };
-  if ('PointerEvent' in window) nitro.addEventListener('pointerdown', pressNitro);
-  else {
-    nitro.addEventListener('touchstart', pressNitro, {passive:false});
-    nitro.addEventListener('mousedown', pressNitro);
   }
+  for (const button of [...pads, nitro]) bindHold(button);
+  // The toggle itself remains press-only, including assistive activation.
   nitro.addEventListener('click', e => { if (e.detail === 0) actions.nitro(); });
   document.getElementById('btn-start').addEventListener('click', actions.start);
   document.getElementById('btn-pause').addEventListener('click', actions.pause);

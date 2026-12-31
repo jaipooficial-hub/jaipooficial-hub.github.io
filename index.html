@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
 
-  <script defer src="/game-touch.js?v=play1"></script>
+  <script defer src="/game-touch.js?v=giro1"></script>
   <script defer src="/game-screen.js?v=play1"></script>
   <script>
     window.onPinballIframeLoaded = function() {
@@ -10486,7 +10486,7 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
         });
       }
       const PINBALL_ALULA_URL = '/pinball/index.html';
-      const RETRO_RACER_URL = '/retro-racer/index.html?v=play1';
+      const RETRO_RACER_URL = '/retro-racer/index.html?v=giro1';
 
       const netGameRetroRacerView = document.getElementById('net-game-retroracer-view');
       const retroracerGameIframe = document.getElementById('retroracer-game-iframe');
@@ -13580,6 +13580,7 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
       }
 
       function steerBomberStick(e) {
+        const previous = stickDir;
         const rect = bomberStick.getBoundingClientRect();
         const dx = e.clientX - rect.left - rect.width/2;
         const dy = e.clientY - rect.top - rect.height/2;
@@ -13595,6 +13596,10 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
           const bias = !stickDir ? 1 : horizontal ? 0.8 : 1.25;
           stickDir = Math.abs(dx) >= Math.abs(dy)*bias
             ? (dx < 0 ? 'left' : 'right') : (dy < 0 ? 'up' : 'down');
+        }
+        // El contacto inicial ya tiene su propio pulso. El centro es silencioso.
+        if (e.type === 'pointermove' && e.pointerType === 'touch' && stickDir && stickDir !== previous) {
+          window.pulseGameDirection?.();
         }
         drawBomberStick();
       }

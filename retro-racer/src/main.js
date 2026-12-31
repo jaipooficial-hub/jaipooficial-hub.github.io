@@ -1,5 +1,5 @@
 import { createRace, startRace, pauseRace, stepRace, toggleNitro } from './race-model.js?v=tacto1';
-import { input, bindControls, clearInput } from './arcade-controls.js?v=play1';
+import { input, bindControls, clearInput } from './arcade-controls.js?v=giro1';
 import { drawRace, loadCarSprites } from './arcade-view.js?v=tacto1';
 import { drawMissileBadge } from './instruments.js?v=tacto1';
 import { createLeaderboard } from './leaderboard.js?v=tacto1';

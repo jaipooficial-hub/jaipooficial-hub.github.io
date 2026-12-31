@@ -31,6 +31,8 @@
     try { return host.navigator.vibrate(ms); }
     catch { return false; }
   }
+  // Called once by the game when a touch drag selects a new direction.
+  window.pulseGameDirection = () => pulse();
   function probe() {
     // The API can report a rejected request, never whether a motor actually moved.
     report(pulse(180)
