@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#100d2b">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob:; media-src blob:; connect-src 'self'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>CRT WIZARD · AxByZ OS</title>
+<link rel="icon" href="portada.svg">
+<link rel="stylesheet" href="visor.css">
+<script defer src="visor.js"></script>
+</head>
+<body>
+<svg class="icons" aria-hidden="true">
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l13-8z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="dual" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="M12 5v14"/></symbol>
+</svg>
+<main>
+<header><a href="/" target="_top" aria-label="Ir a AxByZ OS"><span aria-hidden="true">✦</span> AxByZ OS</a><i>/</i> Visor Web
+<button id="close" hidden><svg><use href="#lock"/></svg>Bloquear</button>
+<span id="private"><svg><use href="#lock"/></svg>Privado</span>
+</header>
+<section id="gate" aria-label="Acceso privado">
+<div class="gatebox">
+<div class="art"><img src="portada.svg" width="320" height="200" alt="Cinco televisores de píxeles con un sombrero de mago"></div>
+<form id="access">
+<h1 aria-label="CRT WIZARD"><svg class="wordmark" viewBox="0 0 59 8" aria-hidden="true" shape-rendering="crispEdges"><path fill="#6946ac" transform="translate(0 1)" d="M1 0h1v1h-1ZM2 0h1v1h-1ZM3 0h1v1h-1ZM4 0h1v1h-1ZM0 1h1v1h-1ZM0 2h1v1h-1ZM0 3h1v1h-1ZM0 4h1v1h-1ZM0 5h1v1h-1ZM1 6h1v1h-1ZM2 6h1v1h-1ZM3 6h1v1h-1ZM4 6h1v1h-1ZM6 0h1v1h-1ZM7 0h1v1h-1ZM8 0h1v1h-1ZM9 0h1v1h-1ZM6 1h1v1h-1ZM10 1h1v1h-1ZM6 2h1v1h-1ZM10 2h1v1h-1ZM6 3h1v1h-1ZM7 3h1v1h-1ZM8 3h1v1h-1ZM9 3h1v1h-1ZM6 4h1v1h-1ZM8 4h1v1h-1ZM6 5h1v1h-1ZM9 5h1v1h-1ZM6 6h1v1h-1ZM10 6h1v1h-1ZM12 0h1v1h-1ZM13 0h1v1h-1ZM14 0h1v1h-1ZM15 0h1v1h-1ZM16 0h1v1h-1ZM14 1h1v1h-1ZM14 2h1v1h-1ZM14 3h1v1h-1ZM14 4h1v1h-1ZM14 5h1v1h-1ZM14 6h1v1h-1ZM24 0h1v1h-1ZM28 0h1v1h-1ZM24 1h1v1h-1ZM28 1h1v1h-1ZM24 2h1v1h-1ZM28 2h1v1h-1ZM24 3h1v1h-1ZM26 3h1v1h-1ZM28 3h1v1h-1ZM24 4h1v1h-1ZM26 4h1v1h-1ZM28 4h1v1h-1ZM24 5h1v1h-1ZM26 5h1v1h-1ZM28 5h1v1h-1ZM25 6h1v1h-1ZM27 6h1v1h-1ZM30 0h1v1h-1ZM31 0h1v1h-1ZM32 0h1v1h-1ZM33 0h1v1h-1ZM34 0h1v1h-1ZM32 1h1v1h-1ZM32 2h1v1h-1ZM32 3h1v1h-1ZM32 4h1v1h-1ZM32 5h1v1h-1ZM30 6h1v1h-1ZM31 6h1v1h-1ZM32 6h1v1h-1ZM33 6h1v1h-1ZM34 6h1v1h-1ZM36 0h1v1h-1ZM37 0h1v1h-1ZM38 0h1v1h-1ZM39 0h1v1h-1ZM40 0h1v1h-1ZM40 1h1v1h-1ZM39 2h1v1h-1ZM38 3h1v1h-1ZM37 4h1v1h-1ZM36 5h1v1h-1ZM36 6h1v1h-1ZM37 6h1v1h-1ZM38 6h1v1h-1ZM39 6h1v1h-1ZM40 6h1v1h-1ZM43 0h1v1h-1ZM44 0h1v1h-1ZM45 0h1v1h-1ZM42 1h1v1h-1ZM46 1h1v1h-1ZM42 2h1v1h-1ZM46 2h1v1h-1ZM42 3h1v1h-1ZM43 3h1v1h-1ZM44 3h1v1h-1ZM45 3h1v1h-1ZM46 3h1v1h-1ZM42 4h1v1h-1ZM46 4h1v1h-1ZM42 5h1v1h-1ZM46 5h1v1h-1ZM42 6h1v1h-1ZM46 6h1v1h-1ZM48 0h1v1h-1ZM49 0h1v1h-1ZM50 0h1v1h-1ZM51 0h1v1h-1ZM48 1h1v1h-1ZM52 1h1v1h-1ZM48 2h1v1h-1ZM52 2h1v1h-1ZM48 3h1v1h-1ZM49 3h1v1h-1ZM50 3h1v1h-1ZM51 3h1v1h-1ZM48 4h1v1h-1ZM50 4h1v1h-1ZM48 5h1v1h-1ZM51 5h1v1h-1ZM48 6h1v1h-1ZM52 6h1v1h-1ZM54 0h1v1h-1ZM55 0h1v1h-1ZM56 0h1v1h-1ZM57 0h1v1h-1ZM54 1h1v1h-1ZM58 1h1v1h-1ZM54 2h1v1h-1ZM58 2h1v1h-1ZM54 3h1v1h-1ZM58 3h1v1h-1ZM54 4h1v1h-1ZM58 4h1v1h-1ZM54 5h1v1h-1ZM58 5h1v1h-1ZM54 6h1v1h-1ZM55 6h1v1h-1ZM56 6h1v1h-1ZM57 6h1v1h-1Z"/><path fill="#f5edff" d="M1 0h1v1h-1ZM2 0h1v1h-1ZM3 0h1v1h-1ZM4 0h1v1h-1ZM0 1h1v1h-1ZM0 2h1v1h-1ZM0 3h1v1h-1ZM0 4h1v1h-1ZM0 5h1v1h-1ZM1 6h1v1h-1ZM2 6h1v1h-1ZM3 6h1v1h-1ZM4 6h1v1h-1ZM6 0h1v1h-1ZM7 0h1v1h-1ZM8 0h1v1h-1ZM9 0h1v1h-1ZM6 1h1v1h-1ZM10 1h1v1h-1ZM6 2h1v1h-1ZM10 2h1v1h-1ZM6 3h1v1h-1ZM7 3h1v1h-1ZM8 3h1v1h-1ZM9 3h1v1h-1ZM6 4h1v1h-1ZM8 4h1v1h-1ZM6 5h1v1h-1ZM9 5h1v1h-1ZM6 6h1v1h-1ZM10 6h1v1h-1ZM12 0h1v1h-1ZM13 0h1v1h-1ZM14 0h1v1h-1ZM15 0h1v1h-1ZM16 0h1v1h-1ZM14 1h1v1h-1ZM14 2h1v1h-1ZM14 3h1v1h-1ZM14 4h1v1h-1ZM14 5h1v1h-1ZM14 6h1v1h-1ZM24 0h1v1h-1ZM28 0h1v1h-1ZM24 1h1v1h-1ZM28 1h1v1h-1ZM24 2h1v1h-1ZM28 2h1v1h-1ZM24 3h1v1h-1ZM26 3h1v1h-1ZM28 3h1v1h-1ZM24 4h1v1h-1ZM26 4h1v1h-1ZM28 4h1v1h-1ZM24 5h1v1h-1ZM26 5h1v1h-1ZM28 5h1v1h-1ZM25 6h1v1h-1ZM27 6h1v1h-1ZM30 0h1v1h-1ZM31 0h1v1h-1ZM32 0h1v1h-1ZM33 0h1v1h-1ZM34 0h1v1h-1ZM32 1h1v1h-1ZM32 2h1v1h-1ZM32 3h1v1h-1ZM32 4h1v1h-1ZM32 5h1v1h-1ZM30 6h1v1h-1ZM31 6h1v1h-1ZM32 6h1v1h-1ZM33 6h1v1h-1ZM34 6h1v1h-1ZM36 0h1v1h-1ZM37 0h1v1h-1ZM38 0h1v1h-1ZM39 0h1v1h-1ZM40 0h1v1h-1ZM40 1h1v1h-1ZM39 2h1v1h-1ZM38 3h1v1h-1ZM37 4h1v1h-1ZM36 5h1v1h-1ZM36 6h1v1h-1ZM37 6h1v1h-1ZM38 6h1v1h-1ZM39 6h1v1h-1ZM40 6h1v1h-1ZM43 0h1v1h-1ZM44 0h1v1h-1ZM45 0h1v1h-1ZM42 1h1v1h-1ZM46 1h1v1h-1ZM42 2h1v1h-1ZM46 2h1v1h-1ZM42 3h1v1h-1ZM43 3h1v1h-1ZM44 3h1v1h-1ZM45 3h1v1h-1ZM46 3h1v1h-1ZM42 4h1v1h-1ZM46 4h1v1h-1ZM42 5h1v1h-1ZM46 5h1v1h-1ZM42 6h1v1h-1ZM46 6h1v1h-1ZM48 0h1v1h-1ZM49 0h1v1h-1ZM50 0h1v1h-1ZM51 0h1v1h-1ZM48 1h1v1h-1ZM52 1h1v1h-1ZM48 2h1v1h-1ZM52 2h1v1h-1ZM48 3h1v1h-1ZM49 3h1v1h-1ZM50 3h1v1h-1ZM51 3h1v1h-1ZM48 4h1v1h-1ZM50 4h1v1h-1ZM48 5h1v1h-1ZM51 5h1v1h-1ZM48 6h1v1h-1ZM52 6h1v1h-1ZM54 0h1v1h-1ZM55 0h1v1h-1ZM56 0h1v1h-1ZM57 0h1v1h-1ZM54 1h1v1h-1ZM58 1h1v1h-1ZM54 2h1v1h-1ZM58 2h1v1h-1ZM54 3h1v1h-1ZM58 3h1v1h-1ZM54 4h1v1h-1ZM58 4h1v1h-1ZM54 5h1v1h-1ZM58 5h1v1h-1ZM54 6h1v1h-1ZM55 6h1v1h-1ZM56 6h1v1h-1ZM57 6h1v1h-1Z"/></svg></h1>
+<label for="pass">Contraseña</label>
+<div class="password"><input id="pass" type="password" autocomplete="current-password" autocorrect="off" autocapitalize="off" spellcheck="false" required enterkeyhint="go"><button type="button" id="reveal" aria-label="Mostrar contraseña" aria-pressed="false"><svg><use href="#eye"/></svg></button></div>
+<button id="enter">Abrir visor<svg><use href="#arrow"/></svg></button>
+<p id="message" role="status"></p>
+</form>
+</div>
+</section>
+<section id="viewer" hidden>
+<div id="console">
+ <div id="display">
+   <div id="tube">
+     <video playsinline muted loop preload="metadata" id="film" hidden aria-label="Las cinco pantallas de la casa del mago"></video>
+     <img id="still" alt="Las cinco teles, mesa y audífonos frente al muro de la casa del mago" hidden>
+     <video playsinline muted loop preload="metadata" id="hydra" hidden aria-label="Espiral de Hydra en alta resolución"></video>
+     <canvas width="64" height="48" id="low" hidden aria-label="Espiral de Hydra en 64 por 48 píxeles"></canvas>
+   </div>
+   <div id="waiting" role="status" hidden></div>
+   <button id="retry" hidden>Reintentar</button>
+ </div>
+ <div class="controls">
+   <button id="toggle" aria-label="Reproducir"><svg><use href="#play"/></svg></button>
+   <span id="elapsed">0:00</span>
+   <input type="range" id="progress" min="0" max="11.999" step="0.001" value="0" aria-label="Posición de la reproducción">
+   <span id="end">0:12</span>
+   <span id="photo" hidden>PNG · 576 × 480</span>
+   <button id="expand" aria-label="Pantalla completa"><svg><use href="#full"/></svg></button>
+ </div>
+</div>
+<aside>
+<h1 aria-label="CRT WIZARD"><svg class="wordmark" viewBox="0 0 59 8" aria-hidden="true" shape-rendering="crispEdges"><path fill="#6946ac" transform="translate(0 1)" d="M1 0h1v1h-1ZM2 0h1v1h-1ZM3 0h1v1h-1ZM4 0h1v1h-1ZM0 1h1v1h-1ZM0 2h1v1h-1ZM0 3h1v1h-1ZM0 4h1v1h-1ZM0 5h1v1h-1ZM1 6h1v1h-1ZM2 6h1v1h-1ZM3 6h1v1h-1ZM4 6h1v1h-1ZM6 0h1v1h-1ZM7 0h1v1h-1ZM8 0h1v1h-1ZM9 0h1v1h-1ZM6 1h1v1h-1ZM10 1h1v1h-1ZM6 2h1v1h-1ZM10 2h1v1h-1ZM6 3h1v1h-1ZM7 3h1v1h-1ZM8 3h1v1h-1ZM9 3h1v1h-1ZM6 4h1v1h-1ZM8 4h1v1h-1ZM6 5h1v1h-1ZM9 5h1v1h-1ZM6 6h1v1h-1ZM10 6h1v1h-1ZM12 0h1v1h-1ZM13 0h1v1h-1ZM14 0h1v1h-1ZM15 0h1v1h-1ZM16 0h1v1h-1ZM14 1h1v1h-1ZM14 2h1v1h-1ZM14 3h1v1h-1ZM14 4h1v1h-1ZM14 5h1v1h-1ZM14 6h1v1h-1ZM24 0h1v1h-1ZM28 0h1v1h-1ZM24 1h1v1h-1ZM28 1h1v1h-1ZM24 2h1v1h-1ZM28 2h1v1h-1ZM24 3h1v1h-1ZM26 3h1v1h-1ZM28 3h1v1h-1ZM24 4h1v1h-1ZM26 4h1v1h-1ZM28 4h1v1h-1ZM24 5h1v1h-1ZM26 5h1v1h-1ZM28 5h1v1h-1ZM25 6h1v1h-1ZM27 6h1v1h-1ZM30 0h1v1h-1ZM31 0h1v1h-1ZM32 0h1v1h-1ZM33 0h1v1h-1ZM34 0h1v1h-1ZM32 1h1v1h-1ZM32 2h1v1h-1ZM32 3h1v1h-1ZM32 4h1v1h-1ZM32 5h1v1h-1ZM30 6h1v1h-1ZM31 6h1v1h-1ZM32 6h1v1h-1ZM33 6h1v1h-1ZM34 6h1v1h-1ZM36 0h1v1h-1ZM37 0h1v1h-1ZM38 0h1v1h-1ZM39 0h1v1h-1ZM40 0h1v1h-1ZM40 1h1v1h-1ZM39 2h1v1h-1ZM38 3h1v1h-1ZM37 4h1v1h-1ZM36 5h1v1h-1ZM36 6h1v1h-1ZM37 6h1v1h-1ZM38 6h1v1h-1ZM39 6h1v1h-1ZM40 6h1v1h-1ZM43 0h1v1h-1ZM44 0h1v1h-1ZM45 0h1v1h-1ZM42 1h1v1h-1ZM46 1h1v1h-1ZM42 2h1v1h-1ZM46 2h1v1h-1ZM42 3h1v1h-1ZM43 3h1v1h-1ZM44 3h1v1h-1ZM45 3h1v1h-1ZM46 3h1v1h-1ZM42 4h1v1h-1ZM46 4h1v1h-1ZM42 5h1v1h-1ZM46 5h1v1h-1ZM42 6h1v1h-1ZM46 6h1v1h-1ZM48 0h1v1h-1ZM49 0h1v1h-1ZM50 0h1v1h-1ZM51 0h1v1h-1ZM48 1h1v1h-1ZM52 1h1v1h-1ZM48 2h1v1h-1ZM52 2h1v1h-1ZM48 3h1v1h-1ZM49 3h1v1h-1ZM50 3h1v1h-1ZM51 3h1v1h-1ZM48 4h1v1h-1ZM50 4h1v1h-1ZM48 5h1v1h-1ZM51 5h1v1h-1ZM48 6h1v1h-1ZM52 6h1v1h-1ZM54 0h1v1h-1ZM55 0h1v1h-1ZM56 0h1v1h-1ZM57 0h1v1h-1ZM54 1h1v1h-1ZM58 1h1v1h-1ZM54 2h1v1h-1ZM58 2h1v1h-1ZM54 3h1v1h-1ZM58 3h1v1h-1ZM54 4h1v1h-1ZM58 4h1v1h-1ZM54 5h1v1h-1ZM58 5h1v1h-1ZM54 6h1v1h-1ZM55 6h1v1h-1ZM56 6h1v1h-1ZM57 6h1v1h-1Z"/><path fill="#f5edff" d="M1 0h1v1h-1ZM2 0h1v1h-1ZM3 0h1v1h-1ZM4 0h1v1h-1ZM0 1h1v1h-1ZM0 2h1v1h-1ZM0 3h1v1h-1ZM0 4h1v1h-1ZM0 5h1v1h-1ZM1 6h1v1h-1ZM2 6h1v1h-1ZM3 6h1v1h-1ZM4 6h1v1h-1ZM6 0h1v1h-1ZM7 0h1v1h-1ZM8 0h1v1h-1ZM9 0h1v1h-1ZM6 1h1v1h-1ZM10 1h1v1h-1ZM6 2h1v1h-1ZM10 2h1v1h-1ZM6 3h1v1h-1ZM7 3h1v1h-1ZM8 3h1v1h-1ZM9 3h1v1h-1ZM6 4h1v1h-1ZM8 4h1v1h-1ZM6 5h1v1h-1ZM9 5h1v1h-1ZM6 6h1v1h-1ZM10 6h1v1h-1ZM12 0h1v1h-1ZM13 0h1v1h-1ZM14 0h1v1h-1ZM15 0h1v1h-1ZM16 0h1v1h-1ZM14 1h1v1h-1ZM14 2h1v1h-1ZM14 3h1v1h-1ZM14 4h1v1h-1ZM14 5h1v1h-1ZM14 6h1v1h-1ZM24 0h1v1h-1ZM28 0h1v1h-1ZM24 1h1v1h-1ZM28 1h1v1h-1ZM24 2h1v1h-1ZM28 2h1v1h-1ZM24 3h1v1h-1ZM26 3h1v1h-1ZM28 3h1v1h-1ZM24 4h1v1h-1ZM26 4h1v1h-1ZM28 4h1v1h-1ZM24 5h1v1h-1ZM26 5h1v1h-1ZM28 5h1v1h-1ZM25 6h1v1h-1ZM27 6h1v1h-1ZM30 0h1v1h-1ZM31 0h1v1h-1ZM32 0h1v1h-1ZM33 0h1v1h-1ZM34 0h1v1h-1ZM32 1h1v1h-1ZM32 2h1v1h-1ZM32 3h1v1h-1ZM32 4h1v1h-1ZM32 5h1v1h-1ZM30 6h1v1h-1ZM31 6h1v1h-1ZM32 6h1v1h-1ZM33 6h1v1h-1ZM34 6h1v1h-1ZM36 0h1v1h-1ZM37 0h1v1h-1ZM38 0h1v1h-1ZM39 0h1v1h-1ZM40 0h1v1h-1ZM40 1h1v1h-1ZM39 2h1v1h-1ZM38 3h1v1h-1ZM37 4h1v1h-1ZM36 5h1v1h-1ZM36 6h1v1h-1ZM37 6h1v1h-1ZM38 6h1v1h-1ZM39 6h1v1h-1ZM40 6h1v1h-1ZM43 0h1v1h-1ZM44 0h1v1h-1ZM45 0h1v1h-1ZM42 1h1v1h-1ZM46 1h1v1h-1ZM42 2h1v1h-1ZM46 2h1v1h-1ZM42 3h1v1h-1ZM43 3h1v1h-1ZM44 3h1v1h-1ZM45 3h1v1h-1ZM46 3h1v1h-1ZM42 4h1v1h-1ZM46 4h1v1h-1ZM42 5h1v1h-1ZM46 5h1v1h-1ZM42 6h1v1h-1ZM46 6h1v1h-1ZM48 0h1v1h-1ZM49 0h1v1h-1ZM50 0h1v1h-1ZM51 0h1v1h-1ZM48 1h1v1h-1ZM52 1h1v1h-1ZM48 2h1v1h-1ZM52 2h1v1h-1ZM48 3h1v1h-1ZM49 3h1v1h-1ZM50 3h1v1h-1ZM51 3h1v1h-1ZM48 4h1v1h-1ZM50 4h1v1h-1ZM48 5h1v1h-1ZM51 5h1v1h-1ZM48 6h1v1h-1ZM52 6h1v1h-1ZM54 0h1v1h-1ZM55 0h1v1h-1ZM56 0h1v1h-1ZM57 0h1v1h-1ZM54 1h1v1h-1ZM58 1h1v1h-1ZM54 2h1v1h-1ZM58 2h1v1h-1ZM54 3h1v1h-1ZM58 3h1v1h-1ZM54 4h1v1h-1ZM58 4h1v1h-1ZM54 5h1v1h-1ZM58 5h1v1h-1ZM54 6h1v1h-1ZM55 6h1v1h-1ZM56 6h1v1h-1ZM57 6h1v1h-1Z"/></svg></h1>
+<p class="place">Isla Jaipó <span>·</span> Casa del mago</p>
+<div class="group">Blender</div>
+<button class="channel" data-view="scene"><img id="thumbScene" alt=""><span>Cinco señales<small>Vídeo · 12 s</small></span></button>
+<button class="channel" data-view="still"><img id="thumbStill" alt=""><span>Toma frontal<small>Imagen · 6:5</small></span></button>
+<div class="group">Hydra <span>CRT inferior derecho</span></div>
+<button class="channel" data-view="hd"><img id="thumbHD" alt=""><span>Espiral HD<small>1024 × 768 · 4:3</small></span></button>
+<button class="channel" data-view="low"><canvas id="thumbCRT" width="64" height="48" aria-hidden="true"></canvas><span>Espiral CRT<small>64 × 48 · 4:3</small></span></button>
+<button class="channel compare" data-view="pair"><svg><use href="#dual"/></svg>Comparar espirales</button>
+</aside>
+</section>
+</main>
+</body></html>

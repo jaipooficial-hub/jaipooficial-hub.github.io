@@ -4,5 +4,11 @@
     "titulo": "Prefiero Olvidar",
     "descripcion": "Modelos 3D · Reels · Varios",
     "portada": "portada.svg"
+  },
+  {
+    "slug": "crt-wizard",
+    "titulo": "CRT WIZARD",
+    "descripcion": "Casa del mago · Blender y Hydra",
+    "portada": "portada.svg"
   }
 ]
