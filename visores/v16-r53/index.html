@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-W3Y4s6XxADtarr7ueuF6o3CDUWS8unwJ7KMgoLEnet4='; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; frame-src 'none'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-a1zBcFPmt4VtTRlU8yNn/r8HWwOpz84Fc25nrni7zK0='; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; frame-src 'none'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#100d29">
@@ -180,7 +180,7 @@ function open(s,m){
    vec3 d=pos-target;
    float z=distanceToCar-dot(d,eye);
    vec2 xy=vec2(dot(d,side),dot(d,up))*focal+pan*z;
-   gl_Position=vec4(xy,1.01*z-.1005,z);
+   gl_Position=vec4(xy,1.0025*z-.100125,z);
  }`;
  const fragment=`#version 300 es
  precision highp float;precision highp int;
