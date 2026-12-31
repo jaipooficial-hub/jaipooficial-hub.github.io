@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
 
-  <script defer src="/game-touch.js?v=tacto1"></script>
+  <script defer src="/game-touch.js?v=joystick1"></script>
   <script>
     window.onPinballIframeLoaded = function() {
       console.log('[Pinball] Contenedor iframe preparado. Aguardando inicialización de WebAssembly...');
@@ -4054,7 +4054,7 @@
     }
 
     /* ==========================================================
-       BOMBERMAN RETRO OLDWEB D-PAD CONTROLLER (MINIMALIST WIN95)
+       BOMBERMAN RETRO OLDWEB JOYSTICK CONTROLLER (MINIMALIST WIN95)
        ========================================================== */
     .bomberman-oldweb-controls {
       width: 100%;
@@ -4112,79 +4112,11 @@
       padding: 4px 6px 6px 6px;
     }
 
-    /* Cruceta Direccional D-Pad 4-Vías */
-    .oldweb-dpad-section {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
+    #bomberman-joystick {
+      display:block;flex:none;width:144px;height:144px;touch-action:none;cursor:grab;
+      user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;image-rendering:pixelated
     }
-
-    .oldweb-dpad-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 44px);
-      grid-template-rows: repeat(3, 44px);
-      gap: 2px;
-      background: #808080;
-      padding: 3px;
-      border-top: 2px solid #404040;
-      border-left: 2px solid #404040;
-      border-right: 2px solid #ffffff;
-      border-bottom: 2px solid #ffffff;
-      box-shadow: inset 1px 1px 0px #000000;
-      touch-action: none;
-    }
-
-    .oldweb-dpad-btn {
-      width: 100%;
-      height: 100%;
-      background: var(--win-bg);
-      border-top: 2px solid var(--win-highlight);
-      border-left: 2px solid var(--win-highlight);
-      border-right: 2px solid var(--win-darkshadow);
-      border-bottom: 2px solid var(--win-darkshadow);
-      box-shadow: 1px 1px 0px var(--win-black);
-      color: #000000;
-      font-size: 18px;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      touch-action: manipulation;
-      transition: none;
-      outline: none;
-    }
-
-    .oldweb-dpad-btn:active,
-    .oldweb-dpad-btn.dpad-pressed {
-      background: #a0a0a0;
-      border-top: 2px solid var(--win-darkshadow);
-      border-left: 2px solid var(--win-darkshadow);
-      border-right: 2px solid var(--win-highlight);
-      border-bottom: 2px solid var(--win-highlight);
-      box-shadow: inset 1px 1px 0px var(--win-black);
-      color: #000080;
-      transform: translate(1px, 1px);
-    }
-
-    .oldweb-dpad-center {
-      background: #909090;
-      border: 1px solid #707070;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 9px;
-      color: #404040;
-    }
-
-    .oldweb-dpad-legend {
-      font-size: 8px;
-      font-weight: bold;
-      color: #222222;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-    }
+    #bomberman-joystick:active {cursor:grabbing}
 
     /* Sección de Acción: Botón Bomba OldWeb */
     .oldweb-actions-section {
@@ -4280,13 +4212,6 @@
     }
 
     @media (max-width: 360px) {
-      .oldweb-dpad-grid {
-        grid-template-columns: repeat(3, 38px);
-        grid-template-rows: repeat(3, 38px);
-      }
-      .oldweb-dpad-btn {
-        font-size: 15px;
-      }
       .oldweb-bomb-btn {
         height: 72px;
       }
@@ -4315,7 +4240,7 @@
     #net-game-bomberman-view .pong-scoreboard > span:nth-child(-n+2),
     #net-game-bomberman-view .pong-scoreboard > span:nth-child(4),
     #net-game-bomberman-view .pong-scoreboard > span:nth-child(6),
-    #net-game-bomberman-view :is(.oldweb-ctrl-header,.oldweb-dpad-legend,.oldweb-bomb-sub) {display:none}
+    #net-game-bomberman-view :is(.oldweb-ctrl-header,.oldweb-bomb-sub) {display:none}
     #net-game-bomberman-view .pong-scoreboard {
       display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;text-align:center;color:#ccd1e5;
       font:700 clamp(9px,2.6cqw,12px)/1.1 'Courier New',monospace
@@ -4338,7 +4263,6 @@
     #bomberman-oldweb-controls .oldweb-bomb-btn {height:74px;touch-action:none}
     #bomberman-oldweb-controls .oldweb-aux-row {gap:5px}
     #bomberman-oldweb-controls .oldweb-aux-btn {min-height:32px;padding:3px 2px;white-space:nowrap}
-    #bomberman-oldweb-controls .oldweb-dpad-btn {touch-action:none}
     .bomb-touch-setting {
       display:flex;align-items:center;justify-content:center;gap:6px;min-height:30px;width:100%;
       background:#ddd;border:1px inset #fff;color:#020347;font:12px Tahoma,Arial,sans-serif;cursor:pointer
@@ -4347,13 +4271,11 @@
     #bomber-vibration:disabled + span {font-size:0}
     #bomber-vibration:disabled + span::after {content:"Sin vibración";font-size:11px}
     @container arena (max-width:360px) {
-      #bomberman-oldweb-controls .oldweb-dpad-grid {grid-template-columns:repeat(3,42px);grid-template-rows:repeat(3,42px)}
+      #bomberman-joystick {width:132px;height:132px}
       #bomberman-oldweb-controls .oldweb-bomb-btn {height:66px}
     }
     @container arena (min-width:350px) and (min-height:630px) and (max-aspect-ratio: 4/5) {
-      #bomberman-oldweb-controls .oldweb-dpad-grid {
-        --cell:clamp(46px,13.2cqw,58px);grid-template-columns:repeat(3,var(--cell));grid-template-rows:repeat(3,var(--cell))
-      }
+      #bomberman-joystick {width:164px;height:164px}
       #bomberman-oldweb-controls .oldweb-bomb-btn {height:86px}
       #bomberman-oldweb-controls .oldweb-aux-btn {min-height:36px}
       #bomberman-oldweb-controls .bomb-touch-setting {min-height:34px}
@@ -4369,14 +4291,14 @@
         padding:4px 6px 7px;gap:4px
       }
       #bomberman-oldweb-controls,#bomberman-oldweb-controls .oldweb-ctrl-body {display:contents}
-      #bomberman-oldweb-controls .oldweb-dpad-section {grid-area:steer;align-self:center}
-      #bomberman-oldweb-controls .oldweb-dpad-grid {
-        --cell:clamp(44px,5.9cqw,58px);grid-template-columns:repeat(3,var(--cell));grid-template-rows:repeat(3,var(--cell))
-      }
+      #bomberman-joystick {grid-area:steer;align-self:center}
       #bomberman-oldweb-controls .oldweb-actions-section {grid-area:action;width:100%;background:#c0c0c0;border:2px outset white;padding:6px}
       #bomberman-oldweb-controls .oldweb-bomb-btn {height:clamp(66px,22cqh,112px)}
       #net-game-bomberman-view .pong-top-toolbar {padding:4px}
       #net-game-bomberman-view .pong-scoreboard span span {display:inline;font-size:14px}
+    }
+    @container arena (min-width:820px) and (min-aspect-ratio: 6/5) {
+      #bomberman-joystick {width:164px;height:164px}
     }
     @container arena (max-height:410px) and (max-width:459px) {
       #net-game-bomberman-view .pong-scoreboard span span {display:inline;font-size:12px}
@@ -6830,11 +6752,11 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
             </div>
             <div id="bomberman-status" role="status" style="max-width:520px; color:#c0c0c0; font:12px monospace; text-align:center; margin:4px 0;">Elimina a los 3 enemigos con bombas. Tienes 3 vidas.</div>
 
-            <!-- Controles Minimalistas OldWeb D-Pad para Celular y PC -->
+            <!-- Controles OldWeb con joystick para Celular y PC -->
             <div class="bomberman-oldweb-controls" id="bomberman-oldweb-controls">
               <div class="oldweb-ctrl-header">
                 <div class="oldweb-ctrl-title">
-                  <span class="oldweb-ctrl-icon">[+]</span> CONTROLES [D-PAD 4-VÍAS]
+                  <span class="oldweb-ctrl-icon">[+]</span> CONTROLES [JOYSTICK]
                 </div>
                 <div class="oldweb-ctrl-badges">
                   <span class="oldweb-ctrl-badge">8-BIT</span>
@@ -6842,21 +6764,8 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
               </div>
 
               <div class="oldweb-ctrl-body">
-                <!-- Cruceta Direccional D-Pad -->
-                <div class="oldweb-dpad-section">
-                  <div class="oldweb-dpad-grid" id="bomberman-dpad-grid">
-                    <div></div>
-                    <button type="button" class="oldweb-dpad-btn" id="dpad-btn-up" data-dir="up" aria-label="Arriba">▲</button>
-                    <div></div>
-                    <button type="button" class="oldweb-dpad-btn" id="dpad-btn-left" data-dir="left" aria-label="Izquierda">◀</button>
-                    <div class="oldweb-dpad-center">●</div>
-                    <button type="button" class="oldweb-dpad-btn" id="dpad-btn-right" data-dir="right" aria-label="Derecha">▶</button>
-                    <div></div>
-                    <button type="button" class="oldweb-dpad-btn" id="dpad-btn-down" data-dir="down" aria-label="Abajo">▼</button>
-                    <div></div>
-                  </div>
-                  <div class="oldweb-dpad-legend">SOLO HORIZONTAL / VERTICAL</div>
-                </div>
+                <canvas id="bomberman-joystick" width="72" height="72" role="group" tabindex="0"
+                  aria-label="Joystick de movimiento. Arrastra o usa las flechas o WASD."></canvas>
 
                 <!-- Botón de Acción Bomba y Acciones Auxiliares -->
                 <div class="oldweb-actions-section">
@@ -10925,6 +10834,7 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
       };
 
       window.onPinballReady = function() {
+        if (!pinballGameIframe?.offsetWidth || pinballGameIframe.src === 'about:blank') return;
         console.log('[Pinball] Mesa 3D Space Cadet lista para jugar.');
         pinballIsReady = true;
         if (pinballSafetyTimeout) {
@@ -10939,6 +10849,7 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
       };
 
       window.onPinballIframeLoaded = function() {
+        if (!pinballGameIframe?.offsetWidth || pinballGameIframe.src === 'about:blank') return;
         console.log('[Pinball] Servidor Oficial conectado. Descargando mesa...');
         const msg = document.getElementById('pinball-loading-msg');
         const fill = document.getElementById('pinball-loading-bar-fill');
@@ -13088,7 +12999,7 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
         bombPlayer.x = bombPlayer.y = 1.5 * bombGrid;
         bombPlayer.isMoving = false; bombPlayer.moveDir = null;
         bombPlayer.invulnerable = 3200;
-        activeCardinals.length = 0; setDpadDirection(null);
+        clearBomberInput();
         spawnFloatingText('PROTECCION', bombPlayer.x, bombPlayer.y - 32, '#f8d878');
       }
       function updateBombermanEnemies(dt) {
@@ -13180,7 +13091,7 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
         });
       }
 
-      let activeDpadDir = null; // 'up' | 'down' | 'left' | 'right' | null
+      let stickDir = null; // 'up' | 'down' | 'left' | 'right' | null
       const activeCardinals = []; // Historial de direcciones de teclas (la más reciente activa)
 
       function isWallAt(r, c) {
@@ -13222,11 +13133,11 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
 
       function getDesiredBombermanDirection() {
         // Estricto control 4-vías (Horizontal / Vertical únicamente, NUNCA diagonal)
-        // Priorizar teclas activas del teclado (Flechas / WASD para PC) o D-Pad táctil
+        // Priorizar teclas activas del teclado (Flechas / WASD para PC) o joystick táctil
         if (activeCardinals.length > 0) {
           return activeCardinals[activeCardinals.length - 1];
         }
-        return activeDpadDir || null;
+        return stickDir || null;
       }
 
       function checkPowerUpPickupAt(r, c) {
@@ -13482,9 +13393,7 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
       window.resetBombermanGame = function () {
         bombEntities = [];
         bombermanFloatingTexts = [];
-        activeDpadDir = null;
-        activeCardinals.length = 0;
-        setDpadDirection(null);
+        clearBomberInput();
         bombPlayer.reset();
         bombPlayer.invulnerable = 0;
         bombermanLives = 3;
@@ -13505,9 +13414,7 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
       window.stopBombermanGame = function () {
         document.getElementById('window-network').classList.remove('bomber-active');
         isBombermanRunning = false;
-        activeDpadDir = null;
-        activeCardinals.length = 0;
-        setDpadDirection(null);
+        clearBomberInput();
         if (bombermanAnimId) {
           cancelAnimationFrame(bombermanAnimId);
           bombermanAnimId = null;
@@ -13541,7 +13448,7 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
         document.getElementById('window-network').classList.add('bomber-active');
         if (netGameBombermanView) netGameBombermanView.style.display = 'flex';
         if (netBrowserUrl) netBrowserUrl.value = 'http://www.juegosfuckyeah.com/juegos/bomberman.html';
-        if (netStatusLeft) netStatusLeft.textContent = 'Ejecutando BOMBERMAN (Arcade Retro D-Pad) - 60 FPS';
+        if (netStatusLeft) netStatusLeft.textContent = 'Ejecutando BOMBERMAN (Arcade Retro Joystick) - 60 FPS';
         if (netWindowTitle) netWindowTitle.textContent = '_internet - BOMBERMAN [JuegosFuckYeah]';
 
         const viewport = document.getElementById('net-browser-viewport');
@@ -13556,7 +13463,7 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
       };
 
       // ==========================================================
-      // CONTROLES DE D-PAD Y TECLADO 4-VÍAS PARA BOMBERMAN (OLDWEB)
+      // CONTROLES DE JOYSTICK Y TECLADO 4-VÍAS PARA BOMBERMAN (OLDWEB)
       // ==========================================================
       function getBombermanCardinal(codeOrKey, keyCode) {
         if (keyCode === 38 || keyCode === 87) return 'up';
@@ -13572,19 +13479,121 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
         return null;
       }
 
-      function updateBombermanDpadVisual() {
-        const effectiveDir = getDesiredBombermanDirection();
-        ['up', 'down', 'left', 'right'].forEach(function(d) {
-          const btn = document.getElementById('dpad-btn-' + d);
-          if (btn) {
-            if (d === effectiveDir) {
-              btn.classList.add('dpad-pressed');
-            } else {
-              btn.classList.remove('dpad-pressed');
-            }
+      // Palanca de cuatro vías. Los radios y las posiciones se dibujan en píxeles enteros.
+      const bomberStick = document.getElementById('bomberman-joystick');
+      const stickAxes = {up:[0,-1], right:[1,0], down:[0,1], left:[-1,0]};
+      let stickPointer = null, stickX = 0, stickY = 0;
+
+      function drawBomberStick() {
+        const side = bomberStick.clientWidth / 2;
+        if (!side) return;
+        if (bomberStick.width !== side) bomberStick.width = bomberStick.height = side;
+        const ctx = bomberStick.getContext('2d');
+        const center = side / 2;
+        const dir = getDesiredBombermanDirection();
+        const [dx,dy] = activeCardinals.length ? stickAxes[dir] : [stickX,stickY];
+        const travel = Math.round(side * 0.23);
+        const x = center + Math.round(dx * travel), y = center + Math.round(dy * travel);
+        const radius = Math.round(side * 0.205);
+
+        // Discos por filas, sin suavizado. Luz desde la esquina superior izquierda.
+        function disk(cx,cy,r,color) {
+          ctx.fillStyle = color;
+          for (let row = -r; row < r; row++) {
+            const half = Math.round(Math.sqrt(r*r - (row+0.5)**2));
+            ctx.fillRect(cx-half,cy+row,half*2,1);
           }
+        }
+        ctx.clearRect(0,0,side,side);
+        disk(center,center,center,'#121322');
+        disk(center,center,center-1,'#686c80');
+        disk(center-1,center-1,center-2,'#eeeef4');
+        disk(center,center,center-3,'#9799ac');
+        disk(center,center,center-5,'#090b1b');
+        disk(center,center+1,center-7,'#323751');
+        disk(center,center+1,center-9,'#222640');
+        disk(center,center,center-14,'#16182c');
+        disk(center,center,radius+2,'#454961');
+        disk(center,center,radius,'#090b18');
+        for (const [name,[vx,vy]] of Object.entries(stickAxes)) {
+          ctx.fillStyle = name === dir ? '#63ffda' : '#d2dbf7';
+          if (name === dir) {
+            const edge = center - 3;
+            ctx.fillRect(center+vx*edge-(vx>0?2:0)-Math.abs(vy)*6,
+              center+vy*edge-(vy>0?2:0)-Math.abs(vx)*6, vx ? 2 : 12, vy ? 2 : 12);
+          }
+          for (let i=0; i<5; i++) {
+            const offset = center-7-i;
+            ctx.fillRect(center+vx*offset-(vx>0?1:0)-Math.abs(vy)*(i+1),
+              center+vy*offset-(vy>0?1:0)-Math.abs(vx)*(i+1),
+              vx ? 1 : 2*i+2, vy ? 1 : 2*i+2);
+          }
+        }
+        disk(x+1,y+2,radius+1,'#0a0a17');
+        disk(x,y,radius+1,'#210f25');
+        disk(x,y,radius,'#810e32');
+        disk(x-1,y-2,radius-2,'#d51d36');
+        disk(x-2,y-4,radius-4,'#ff4641');
+        disk(x-5,y-7,4,'#ff9990');
+        disk(x-6,y-8,2,'#fff6dc');
+        ctx.fillStyle='#fff6dc';
+        ctx.fillRect(x-2,y-10,3,1);
+      }
+
+      function steerBomberStick(e) {
+        const rect = bomberStick.getBoundingClientRect();
+        const dx = e.clientX - rect.left - rect.width/2;
+        const dy = e.clientY - rect.top - rect.height/2;
+        const distance = Math.hypot(dx,dy);
+        const scale = Math.max(distance,rect.width*0.23);
+        stickX = dx/scale;
+        stickY = dy/scale;
+        // Umbral menor al volver al centro. Conservar el eje cerca de la diagonal.
+        if (distance < rect.width * (stickDir ? 0.065 : 0.1)) {
+          stickDir = null;
+        } else {
+          const horizontal = stickDir === 'left' || stickDir === 'right';
+          const bias = !stickDir ? 1 : horizontal ? 0.8 : 1.25;
+          stickDir = Math.abs(dx) >= Math.abs(dy)*bias
+            ? (dx < 0 ? 'left' : 'right') : (dy < 0 ? 'up' : 'down');
+        }
+        drawBomberStick();
+      }
+
+      function releaseBomberStick() {
+        const pointer = stickPointer;
+        stickPointer = stickDir = null;
+        stickX = stickY = 0;
+        if (pointer !== null && bomberStick.hasPointerCapture(pointer)) bomberStick.releasePointerCapture(pointer);
+        drawBomberStick();
+      }
+
+      function clearBomberInput() {
+        activeCardinals.length = 0;
+        releaseBomberStick();
+      }
+
+      bomberStick.addEventListener('pointerdown', e => {
+        if (!isBombermanRunning || e.button !== 0 || stickPointer !== null) return;
+        e.preventDefault();
+        bomberStick.focus({preventScroll:true});
+        bomberStick.setPointerCapture(e.pointerId);
+        stickPointer = e.pointerId;
+        steerBomberStick(e);
+      });
+      bomberStick.addEventListener('pointermove', e => {
+        if (e.pointerId === stickPointer) steerBomberStick(e);
+      });
+      for (const type of ['pointerup','pointercancel','lostpointercapture']) {
+        bomberStick.addEventListener(type, e => {
+          if (e.pointerId === stickPointer) releaseBomberStick();
         });
       }
+      bomberStick.addEventListener('contextmenu', e => e.preventDefault());
+      window.addEventListener('blur', clearBomberInput);
+      window.addEventListener('pagehide', clearBomberInput);
+      window.addEventListener('visibilitychange', () => { if (document.hidden) clearBomberInput(); });
+      if (window.ResizeObserver) new ResizeObserver(releaseBomberStick).observe(bomberStick);
 
       window.addEventListener('keydown', function(e) {
         if (!isBombermanRunning) return;
@@ -13594,14 +13603,14 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
           const idx = activeCardinals.indexOf(card);
           if (idx !== -1) activeCardinals.splice(idx, 1);
           activeCardinals.push(card);
-          updateBombermanDpadVisual();
+          drawBomberStick();
         } else if (e.code === 'Space' || e.key === ' ' || e.key === 'Enter' || e.keyCode === 32 || e.keyCode === 13) {
           e.preventDefault();
           placeBombermanBomb();
-          const bombBtn = document.getElementById('dpad-btn-bomb');
+          const bombBtn = document.getElementById('btn-touch-bomb-main');
           if (bombBtn) {
-            bombBtn.classList.add('dpad-pressed');
-            setTimeout(function() { bombBtn.classList.remove('dpad-pressed'); }, 120);
+            bombBtn.classList.add('pressed');
+            setTimeout(function() { bombBtn.classList.remove('pressed'); }, 120);
           }
         }
       }, { capture: true });
@@ -13612,88 +13621,9 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
         if (card) {
           const idx = activeCardinals.indexOf(card);
           if (idx !== -1) activeCardinals.splice(idx, 1);
-          updateBombermanDpadVisual();
+          drawBomberStick();
         }
       }, { capture: true });
-
-      window.addEventListener('blur', function() {
-        activeCardinals.length = 0;
-        setDpadDirection(null);
-      });
-
-      // D-Pad Táctil y Puntero para Celular y PC
-      function setDpadDirection(dir) {
-        if (activeDpadDir === dir) return;
-        activeDpadDir = dir;
-        ['up', 'down', 'left', 'right'].forEach(function(d) {
-          const btn = document.getElementById('dpad-btn-' + d);
-          if (btn) {
-            if (d === dir) {
-              btn.classList.add('dpad-pressed');
-            } else {
-              btn.classList.remove('dpad-pressed');
-            }
-          }
-        });
-      }
-
-      const dpadGridElem = document.getElementById('bomberman-dpad-grid');
-      let dpadPointerId = null;
-
-      function updateDpadFromPoint(clientX, clientY) {
-        const el = document.elementFromPoint(clientX, clientY);
-        const btn = el ? el.closest('.oldweb-dpad-btn') : null;
-        if (btn && btn.dataset && btn.dataset.dir) {
-          setDpadDirection(btn.dataset.dir);
-        } else {
-          setDpadDirection(null);
-        }
-      }
-
-      if (dpadGridElem) {
-        dpadGridElem.addEventListener('pointerdown', function(e) {
-          e.preventDefault();
-          dpadPointerId = e.pointerId;
-          try { dpadGridElem.setPointerCapture(e.pointerId); } catch (_) {}
-          updateDpadFromPoint(e.clientX, e.clientY);
-        });
-
-        dpadGridElem.addEventListener('pointermove', function(e) {
-          if (dpadPointerId === null || e.pointerId !== dpadPointerId) return;
-          e.preventDefault();
-          updateDpadFromPoint(e.clientX, e.clientY);
-        });
-
-        dpadGridElem.addEventListener('pointerup', function(e) {
-          if (e.pointerId === dpadPointerId) {
-            try { dpadGridElem.releasePointerCapture(e.pointerId); } catch (_) {}
-            dpadPointerId = null;
-            setDpadDirection(null);
-          }
-        });
-
-        dpadGridElem.addEventListener('pointercancel', function(e) {
-          if (e.pointerId === dpadPointerId) {
-            try { dpadGridElem.releasePointerCapture(e.pointerId); } catch (_) {}
-            dpadPointerId = null;
-            setDpadDirection(null);
-          }
-        });
-      }
-
-      document.querySelectorAll('.oldweb-dpad-btn').forEach(function(btn) {
-        const dir = btn.dataset.dir;
-        if (!dir) return;
-        btn.addEventListener('pointerdown', function() {
-          setDpadDirection(dir);
-        });
-      });
-
-      window.addEventListener('pointerup', function() {
-        if (dpadPointerId === null) {
-          setDpadDirection(null);
-        }
-      });
 
       // Botón de Bomba OldWeb
       const btnTouchBombMain = document.getElementById('btn-touch-bomb-main');

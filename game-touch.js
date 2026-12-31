@@ -4,7 +4,7 @@
   if (!setting) return;
   const game = setting.dataset.gameTouch;
   const key = 'axbyz-' + game + '-touch-vibration';
-  const targets = game === 'racer' ? '.retro-touch-controls button' : '.oldweb-dpad-btn, #btn-touch-bomb-main';
+  const targets = game === 'racer' ? '.retro-touch-controls button' : '#bomberman-joystick, #btn-touch-bomb-main';
   const test = document.getElementById('test-vibration');
   let host = window;
   try {
