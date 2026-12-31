@@ -30,11 +30,18 @@ El bucle original se sustituye por una simulación fija de 60 pasos por segundo.
   el nitro, conserva unos 401 km/h tras 3 s con el acelerador y sigue bajando
   gradualmente hasta 320 km/h (unos 8 s en total, sin frenar ni chocar).
   Al soltarlo decae más rápido y el freno permite reducirla inmediatamente.
-  Salida de 1 s, 30 autos y colisiones.
+  Salida de 1 s. La separación media entre nuevos autos baja de 112 m a 30 m
+  en unos 5 km y se mantiene al cambiar de vuelta.
+- Los rojos buscan tu posición lateral entre 205 m y 24 m. Los verdes eligen
+  un carril vecino cada 0,54 a 0,99 s. Amarillos y naranjas circulan despacio,
+  blancos y violetas a ritmo medio, azules y celestes más rápido.
+- Al disparar en el aire el misil baja hasta la pista en 55 m como máximo.
+  Si hay un auto más cerca en la trayectoria, el descenso se acorta.
+  BAJAS cuenta solo vehículos destruidos con misiles durante la carrera.
 - El recorrido de 4,8 km se repite con tramos de 1,6 km y sin límite de tiempo.
   La partida termina al tercer choque o al quedarse sin gasolina.
 - Usa el trofeo o T para abrir el Top 10. Las partidas terminadas se ordenan
-  por distancia y muestran piloto, metros, blancos y velocidad máxima. Puedes
+  por distancia y muestran piloto, metros, bajas y velocidad máxima. Puedes
   elegir apodo antes de jugar o asignarlo a tu marca al acabar. Se conserva
   en el mismo navegador y origen con la clave `axbyz-racer-top10-v1`. El récord
   previo de `axbyz-racer-distance-best` también se lee y actualiza. Para

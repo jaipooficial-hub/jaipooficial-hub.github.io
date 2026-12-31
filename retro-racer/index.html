@@ -144,7 +144,7 @@ dialog small{display:block;color:#bec5dc;margin:10px 0}
 <div class="board-body">
 <p id="ranking-summary"></p>
 <table aria-label="Mejores carreras por distancia">
-<thead><tr><th>#</th><th>Piloto</th><th>Metros</th><th>Blancos</th><th>km/h</th></tr></thead>
+<thead><tr><th>#</th><th>Piloto</th><th>Metros</th><th>Bajas</th><th>km/h</th></tr></thead>
 <tbody id="ranking-list"></tbody>
 </table>
 <p id="ranking-empty">Termina una carrera para registrar tu primera marca.</p>
@@ -161,6 +161,8 @@ dialog small{display:block;color:#bec5dc;margin:10px 0}
 <h2>Retro Racer</h2>
 <label class="touch-setting"><input id="touch-vibration" type="checkbox"><span>Vibración al tocar los controles</span></label>
 <p>Recorre tantos kilómetros como puedas. La carrera termina al tercer choque o cuando te quedas sin gasolina.</p>
+<p>El tráfico aumenta con la distancia. Los <b style="color:#ff7777">rojos</b> te persiguen y los <b class="fuel">verdes</b> zigzaguean. Amarillos y naranjas son lentos. Azules y celestes son rápidos.</p>
+<p>Los misiles bajan hacia la pista cuando saltas. Cada auto destruido suma una baja.</p>
 <p><b class="fuel">Bidón verde</b> · +25 % de gasolina, hasta 500 m extra.<br>
 <b class="ammo">Misil con punta roja</b> · +5 misiles, máximo 40.<br>
 <b class="nitro">Nitro azul</b> · Pulsa R o NITRO para usar toda la carga. Vuelve a pulsar para cortar el impulso y guardar lo que queda. Cada auto destruido suma 15 puntos, hasta el 100 %.</p>
@@ -171,6 +173,6 @@ dialog small{display:block;color:#bec5dc;margin:10px 0}
 </dialog>
 <audio id="music-background" src="/retro-racer/assets/sounds/The_Chip_Life_v1.0.mp3" loop preload="none"></audio>
 </main>
-<script src="/retro-racer/src/main.js?v=pulso1" type="module"></script>
+<script src="/retro-racer/src/main.js?v=trafico1" type="module"></script>
 </body>
 </html>

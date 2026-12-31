@@ -1,8 +1,8 @@
-import { createRace, startRace, pauseRace, stepRace, toggleNitro } from './race-model.js?v=pulso1';
-import { input, bindControls, clearInput } from './arcade-controls.js?v=pulso1';
-import { drawRace, loadCarSprites } from './arcade-view.js?v=pulso1';
-import { drawMissileBadge } from './instruments.js?v=pulso1';
-import { createLeaderboard } from './leaderboard.js?v=pulso1';
+import { createRace, startRace, pauseRace, stepRace, toggleNitro } from './race-model.js?v=trafico1';
+import { input, bindControls, clearInput } from './arcade-controls.js?v=trafico1';
+import { drawRace, loadCarSprites } from './arcade-view.js?v=trafico1';
+import { drawMissileBadge } from './instruments.js?v=trafico1';
+import { createLeaderboard } from './leaderboard.js?v=trafico1';
 
 const byId = id => document.getElementById(id);
 const stage = byId('stage'), canvas = byId('canvas'), ctx = canvas.getContext('2d', {alpha:false});
@@ -54,9 +54,9 @@ function updateUI() {
   const descriptions = {
     ready: assetError || (assetsReady ? 'Tres vidas. Recoge gasolina y misiles. Pulsa R para activar o cortar el nitro.' : 'Cargando autos…'),
     countdown: 'Mantén acelerar para salir.',
-    racing: state.messageTime ? state.message : 'En carrera. Vidas restantes ' + state.lives,
+    racing: (state.messageTime ? state.message : 'En carrera. Vidas restantes ' + state.lives) + '. Bajas ' + state.hits,
     paused: 'Partida en pausa.',
-    over: (state.endReason === 'fuel' ? 'Sin gasolina. ' : 'Tres choques. ') + Math.floor(state.distance) + ' metros.'
+    over: (state.endReason === 'fuel' ? 'Sin gasolina. ' : 'Tres choques. ') + Math.floor(state.distance) + ' metros. Bajas ' + state.hits
   };
   if (status.textContent !== descriptions[state.phase]) status.textContent = descriptions[state.phase];
   const startBtn = byId('btn-start'), pauseBtn = byId('btn-pause');

@@ -1,5 +1,5 @@
-import { LANE_CENTERS, LAP_LENGTH, MAX_SPEED, NITRO_MAX_SPEED, TRAFFIC_COLORS } from './config.js?v=pulso1';
-import { elevationAt, carTurn } from './road.js?v=pulso1';
+import { LANE_CENTERS, LAP_LENGTH, MAX_SPEED, NITRO_MAX_SPEED, TRAFFIC_COLORS } from './config.js?v=trafico1';
+import { elevationAt, carTurn } from './road.js?v=trafico1';
 export { MAX_SPEED };
 export const MAX_AMMO = 40;
 export const AMMO_PER_CRATE = 5;
@@ -8,6 +8,63 @@ export const FUEL_PER_CAN = 25;
 export const MAX_LIVES = 3;
 export const NITRO_PER_HIT = 15;
 const BOOST_SECONDS = 3;
+
+// Paint indices follow TRAFFIC_COLORS. Introduce chasers after the opening stretch.
+const RED = 0, GREEN = 3;
+const PAINT_ORDER = [1, 2, GREEN, 6, RED, 5, 7, 4];
+const CRUISE_SPEED = [27, 17, 36, 26, 31, 20, 24, 38];
+export function trafficSpacing(distance) {
+  return Math.max(30, 112 / (1 + distance / 1800));
+}
+function fillTraffic(s, random) {
+  let z = Math.max(s.distance, ...s.traffic.map(car => car.z));
+  while (z < s.distance + 520) {
+    const i = s.nextCar++;
+    const color = PAINT_ORDER[i % TRAFFIC_COLORS.length];
+    const lane = i < 4 ? [3, 0, 2, 4][i] : (i * 3 + Math.floor(random() * LANE_CENTERS.length)) % LANE_CENTERS.length;
+    z += trafficSpacing(s.distance) * (.9 + random() * .2);
+    s.traffic.push({z, x:LANE_CENTERS[lane], lane, color, speed:CRUISE_SPEED[color]+random()*4,
+      changeIn:0, destroyed:false, passed:false});
+  }
+}
+function moveTraffic(s, dt, random) {
+  for (const car of s.traffic) {
+    car.previousZ = car.z;
+    car.previousX = car.x;
+    const gap = car.z - s.distance;
+    if (car.destroyed || gap > 205 || gap < 24) continue;
+    let aim = car.x;
+    if (car.color === RED) {
+      // Commit to the approach for the final metres so a late dodge works.
+      aim = Math.max(-.8, Math.min(.8, s.x));
+    } else if (car.color === GREEN) {
+      car.changeIn -= dt;
+      if (car.changeIn <= 0) {
+        const last = LANE_CENTERS.length - 1;
+        car.lane += car.lane === 0 ? 1 : car.lane === last ? -1 : random() < .5 ? -1 : 1;
+        car.changeIn = .54 + .45 * random();
+      }
+      aim = LANE_CENTERS[car.lane];
+    } else continue;
+    const step = (car.color === RED ? .69 : 1.05) * dt;
+    const x = car.x + Math.max(-step, Math.min(step, aim - car.x));
+    if (!s.traffic.some(other => other !== car && !other.destroyed &&
+        Math.abs(other.z-car.z)<12 && Math.abs(other.x-x)<.35)) car.x = x;
+  }
+  // Queue behind a slower car in the same lane, without reducing cruise speed permanently.
+  const ordered = [...s.traffic].sort((a,b) => b.z-a.z);
+  for (let i=0; i<ordered.length; i++) {
+    const car = ordered[i];
+    car.z += car.speed * dt;
+    for (let j=i-1; j>=0 && !car.destroyed; j--) {
+      const ahead = ordered[j];
+      if (ahead.previousZ-car.previousZ > 14) break;
+      if (!ahead.destroyed && Math.abs(ahead.x-car.x)<.35) {
+        car.z = Math.min(car.z, Math.max(car.previousZ, ahead.z-10));
+      }
+    }
+  }
+}
 
 // Alternate missiles and petrol. Only the next few pickups need to exist.
 function populatePickups(s) {
@@ -25,8 +82,8 @@ export function createRace(random = Math.random) {
     hitCooldown: 0, flash: 0, message: '', messageTime: 0, messageKind: '',
     shotCooldown: 0, missiles: [], effects: [], pickups: [], nextPickup: 0, visualTurn: 0,
     y: 0, verticalSpeed: 0, airHeight: 0, airborne: false, landingTime: 0, jumps: 0,
-    traffic: Array.from({ length: 30 }, (_, i) => ({ z: 60 + i * 52,
-      x: LANE_CENTERS[i % LANE_CENTERS.length], speed: 24 + random() * 12, color: i % TRAFFIC_COLORS.length, passed: false, destroyed: false })) };
+    traffic: [], nextCar:0 };
+  fillTraffic(s,random);
   populatePickups(s);
   return s;
 }
@@ -76,7 +133,8 @@ export function fireShot(s) {
   }
   s.shotCooldown = 0.24;
   s.ammo--;
-  s.missiles.push({ z: s.distance + 3, x: s.x, speed: s.speed + 180, life: 1.6, height: s.airHeight + .6 });
+  s.missiles.push({ z: s.distance + 3, x: s.x, speed: s.speed + 180, life: 1.6,
+    height: s.airHeight + .6, dropRate:s.airHeight / 55 });
   return true;
 }
 export function stepJump(s, previousDistance, dt) {
@@ -145,30 +203,37 @@ export function stepRace(s, input, dt, random = Math.random) {
   s.x = Math.max(-1.65, Math.min(1.65, s.x));
   if (Math.abs(s.x) > 0.94 && s.speed > 22) s.speed = Math.max(22, s.speed - 55 * dt);
   s.peakSpeed = Math.max(s.peakSpeed, Math.round(s.speed * 3.6));
+  // Launch before travelling this frame, including when directly above a car.
+  if (input.fire) fireShot(s);
   const previousDistance = s.distance;
   const travel = Math.min(s.speed * dt, s.fuel * TANK_RANGE / 100);
   s.distance += travel;
   s.fuel = Math.max(0, s.fuel - travel * 100 / TANK_RANGE);
   if (s.fuel < 1e-8) s.fuel = 0;
   stepJump(s, previousDistance, dt);
-  for (const car of s.traffic) { car.previousZ = car.z; car.z += car.speed * dt; }
+  moveTraffic(s,dt,random);
   s.effects = s.effects.filter(effect => (effect.life -= dt) > 0);
-  if (input.fire) fireShot(s);
   for (const missile of s.missiles) {
     const previousZ = missile.z;
     missile.z += missile.speed * dt; missile.life -= dt;
-    // Missiles settle towards traffic after firing during a jump.
-    missile.height = Math.max(.6, (missile.height ?? .6) - 16 * dt);
+    // Dive to road height within 55 m, sooner if a car is close in the firing lane.
+    let descent = 55;
     // Swept relative collision: even at nitro speed a shot cannot skip a car.
     let target = null, firstHit = Infinity;
     for (const car of s.traffic) {
-      if (car.destroyed || missile.height > 1.5 || Math.abs(car.x - missile.x) > 0.22) continue;
+      if (car.destroyed) continue;
       const before = car.previousZ - previousZ, after = car.z - missile.z;
+      if (before >= -3 && Math.abs(car.x-missile.x) <= .22) descent = Math.min(descent, Math.max(0,before-3));
       if (before >= -3 && after <= 3) {
         const hit = Math.max(0, (before - 3) / Math.max(0.001, before - after));
+        const impactX = car.previousX + (car.x - car.previousX) * hit;
+        if (Math.abs(impactX-missile.x) > .22) continue;
         if (hit < firstHit) { firstHit = hit; target = car; }
       }
     }
+    const travelZ = missile.z - previousZ;
+    missile.height = target || descent <= travelZ ? .6 :
+      Math.max(.6, missile.height - Math.max(missile.dropRate, (missile.height-.6)/descent) * travelZ);
     if (target) {
       target.destroyed = true; missile.life = 0; s.hits++;
       const gain = Math.min(NITRO_PER_HIT, 100 - s.nitroCharge);
@@ -190,12 +255,10 @@ export function stepRace(s, input, dt, random = Math.random) {
       if (!s.lives) return endRun(s, 'crashes');
     }
     if (gap < -8 && !car.passed) { car.passed = true; if (!car.destroyed) s.overtakes++; }
-    if (gap < -80) {
-      // Append behind the final car instead of stacking a new three-car wall.
-      car.z = Math.max(s.distance + 600, ...s.traffic.map(other => other.z)) + 36 + random() * 24;
-      car.x = LANE_CENTERS[Math.floor(random() * LANE_CENTERS.length)]; car.speed = 24 + random() * 12;
-      car.passed = false; car.destroyed = false; car.collided = false;
-    }
+  }
+  if (s.traffic.length) {
+    s.traffic = s.traffic.filter(car => car.z >= s.distance - 60);
+    fillTraffic(s,random);
   }
   const sector = Math.floor(s.distance / (LAP_LENGTH / 3));
   if (sector > s.sector && !s.messageTime) notify(s, 'TRAMO ' + (sector + 1));

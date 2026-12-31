@@ -1,4 +1,4 @@
-import { drawPixelSprite } from './scenery.js?v=pulso1';
+import { drawPixelSprite } from './scenery.js?v=trafico1';
 
 const FONT = {
  A:[14,17,17,31,17,17,17],B:[30,17,17,30,17,17,30],C:[14,17,16,16,16,17,14],D:[30,17,17,17,17,17,30],E:[31,16,16,30,16,16,31],F:[31,16,16,30,16,16,16],G:[14,17,16,23,17,17,15],H:[17,17,17,31,17,17,17],I:[31,4,4,4,4,4,31],J:[7,2,2,2,18,18,12],K:[17,18,20,24,20,18,17],L:[16,16,16,16,16,16,31],M:[17,27,21,21,17,17,17],N:[17,25,21,19,17,17,17],O:[14,17,17,17,17,17,14],P:[30,17,17,30,16,16,16],Q:[14,17,17,17,21,18,13],R:[30,17,17,30,20,18,17],S:[15,16,16,14,1,1,30],T:[31,4,4,4,4,4,4],U:[17,17,17,17,17,17,14],V:[17,17,17,17,17,10,4],W:[17,17,17,21,21,21,10],X:[17,17,10,4,10,17,17],Y:[17,17,10,4,4,4,4],Z:[31,1,2,4,8,16,31],
@@ -22,6 +22,7 @@ const palette={
   r:'#ff405c',p:'#ffc8b8',m:'#ae254e',t:'#bad5eb',u:'#677894'
 };
 const sprites={
+  blast:['..r..a...r.','..ar.ag.ga.','r.agrgwga..','.agwwwggaar','..gwsswwga.','ragwwswga..','..agwwggaar','.argagrga..','.r..a..r.a.'],
   ammo:[
     '...........dddd','.........ddprrd','........dsrrrmd',
     '.......dsswrmmd','......dssstudd.','.....dcssstud..',
@@ -54,7 +55,9 @@ const rocket = [
 const farRocket = ['..r..','.rrr.','.swt.','.stu.','rrtrr','d.g.d','..a..'];
 export function drawMissile(ctx, obj, p, time) {
   const rows=p.w<65?farRocket:rocket, scale=p.w>=155?2:1;
-  const x=Math.round(p.x), y=Math.round(p.y-p.scale*obj.height);
+  const maxLift=Math.min(ctx.canvas.height*.24,68);
+  const lift=maxLift*(1-Math.exp(-Math.max(0,obj.height-.6)*p.scale/maxLift));
+  const x=Math.round(p.x), y=Math.round(p.y-.6*p.scale-lift);
   drawPixelSprite(ctx,rows,x-Math.floor(rows[0].length*scale/2),y-rows.length*scale,scale,palette);
   block(ctx,Math.floor(time*24)%2?'#ffda42':'#ff6435',x,y,scale,scale*(1+Math.floor(time*30)%3));
 }
@@ -123,16 +126,22 @@ export function drawInstruments(ctx,s) {
   pixelText(ctx,speed,6,7,s.boosting?colors.nitro:white,2);
   pixelText(ctx,'KM/H',44,14,'#aab8d9');
   const km=distance(s.distance);
-  const distanceX=Math.round(w*.37);
+  const span=w-164;
+  const distanceX=68+Math.round(span*.19);
   centered(ctx,km,distanceX,5,white);
   centered(ctx,'TRAMO '+(s.sector+1),distanceX,16,'#aab8d9');
-  const livesX=Math.round(w*.59);
+  const livesX=68+Math.round(span*.51);
   centered(ctx,'VIDAS',livesX,4,'#ffb1b9');
   for(let i=0;i<3;i++){
     const x=livesX-18+i*13;
     if(i<s.lives)icon(ctx,'heart',x,15);
     else drawPixelSprite(ctx,sprites.heart,x,15,1,{p:'#4a4663',r:'#4a4663',m:'#2f314e'});
   }
+  const hitsX=68+Math.round(span*.83), hits=String(s.hits).padStart(2,'0');
+  centered(ctx,'BAJAS',hitsX,4,'#ffb56a');
+  const groupLeft=hitsX-Math.round((14+hits.length*6)/2);
+  icon(ctx,'blast',groupLeft,14);
+  pixelText(ctx,hits,groupLeft+14,15,white);
   icon(ctx,'ammo',w-92,7);
   pixelText(ctx,'MISILES',w-74,10,colors.ammo);
   pixelText(ctx,String(s.ammo).padStart(2,'0'),w-28,7,s.ammo<=5?colors.warning:white,2);
@@ -184,7 +193,7 @@ export function drawOverlay(ctx,s,best) {
   const line=over?(s.endReason==='fuel'?'SIN GASOLINA':'TRES CHOQUES'):'PAUSA';
   plaque(ctx,mid-114,top,228,84,over?colors.warning:colors.nitro);
   centered(ctx,line,mid,top+10,over?colors.warning:colors.nitro,2);
-  centered(ctx,distance(s.distance)+' / '+s.hits+' BLANCOS',mid,top+34);
+  centered(ctx,distance(s.distance)+' / '+s.hits+' BAJAS',mid,top+34);
   centered(ctx,over && s.placement ? 'TOP 10 / PUESTO '+s.placement+' / '+s.peakSpeed+' KM/H' : 'RECORD '+distance(best),mid,top+48,colors.ammo);
   centered(ctx,over?'PULSA PARA REINTENTAR':'PULSA PARA CONTINUAR',mid,top+65);
 }
