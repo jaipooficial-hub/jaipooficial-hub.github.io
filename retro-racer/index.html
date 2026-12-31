@@ -113,6 +113,14 @@ dialog small{display:block;color:#bec5dc;margin:10px 0}
 }
 @media(max-height:480px) and (max-width:559px){.retro-touch-controls{--key-height:44px;--space:5px;padding-block:5px}}
 @media(max-width:374px){.toolbar button{padding:2px 4px;font-size:10px}.retro-touch-controls button{letter-spacing:0}}
+#btn-fullscreen{min-width:32px;display:grid;place-items:center}
+#btn-fullscreen[aria-pressed=true]{background:#b7d4ff;border-color:#404040 #fff #fff #404040}
+#btn-fullscreen[aria-pressed=false] path:last-child,#btn-fullscreen[aria-pressed=true] path:first-child{display:none}
+#vibration-result:not(:empty){padding:6px 10px;color:#ffe294;background:#232c4b;font-size:12px}
+html.game-expanded #game-container{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+html.game-expanded:not(:fullscreen) .toolbar{border:0;padding:0;background:#15192d}
+html.game-expanded:not(:fullscreen) .toolbar button{min-height:28px}
+@media(max-width:370px){.toolbar #btn-back{font-size:0}.toolbar #btn-back::after{content:'◀';font-size:11px}}
 </style>
 </head>
 <body>
@@ -126,7 +134,7 @@ dialog small{display:block;color:#bec5dc;margin:10px 0}
 <button id="btn-ranking" type="button" aria-label="Clasificación Top 10" title="Clasificación Top 10 (T)" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path fill="#17182c" d="M3 1h10v1h3v5h-2v2h-3v1H9v2h3v1h1v3H3v-3h1v-1h3v-2H5V9H2V7H0V2h3z"/><path fill="#ffb325" d="M1 3h3v1H2v2h2v2H3V7H1zm11 0h3v4h-2v1h-1V6h2V4h-2zM4 2h8v5h-1v1h-1v1H6V8H5V7H4zM8 9v4H7V9zm-3 4h6v1H5z"/><path fill="#fff587" d="M5 2h6v1H5zm0 2h2v3H5zm1 3h2v1H6zM5 13h3v1H5z"/></svg><span>Top 10</span></button>
 <button id="btn-audio-toggle" type="button">Sonido: ON</button>
 <button id="btn-help" type="button" aria-label="Controles y créditos" title="Controles y créditos">?</button>
-<button id="btn-fullscreen" type="button" aria-label="Pantalla completa" title="Pantalla completa">⛶</button>
+<button id="btn-fullscreen" type="button" aria-label="Pantalla completa" title="Pantalla completa" aria-pressed="false"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true" shape-rendering="crispEdges"><path d="M1 1h6v2H3v4H1zm8 0h6v6h-2V3H9zM1 9h2v4h4v2H1zm12 0h2v6H9v-2h4z"/><path d="M5 1h2v6H1V5h4zm4 0h2v4h4v2H9zM1 9h6v6H5v-4H1zm8 0h6v2h-4v4H9z"/></svg></button>
 </div>
 <div id="stage">
 <canvas id="canvas" width="320" height="240" tabindex="0" aria-label="Retro Racer. Flechas o WASD para conducir. C o espacio para lanzar misiles. R para activar o cortar el nitro. P para pausa. T para clasificación."></canvas>
@@ -162,6 +170,7 @@ dialog small{display:block;color:#bec5dc;margin:10px 0}
 <dialog id="help">
 <h2>Retro Racer</h2>
 <div class="touch-setting"><label><input id="touch-vibration" data-game-touch="racer" type="checkbox"><span>Vibración táctil</span></label><button id="test-vibration" type="button">Probar</button></div>
+<div id="vibration-result" role="status"></div>
 <p>Recorre tantos kilómetros como puedas. La carrera termina al tercer choque o cuando te quedas sin gasolina.</p>
 <p>El tráfico aumenta con la distancia. Los <b style="color:#ff7777">rojos</b> te persiguen y los <b class="fuel">verdes</b> zigzaguean. Amarillos y naranjas son lentos. Azules y celestes son rápidos.</p>
 <p>Los misiles bajan hacia la pista cuando saltas. Cada auto destruido suma una baja.</p>
@@ -175,7 +184,8 @@ dialog small{display:block;color:#bec5dc;margin:10px 0}
 </dialog>
 <audio id="music-background" src="/retro-racer/assets/sounds/The_Chip_Life_v1.0.mp3" loop preload="none"></audio>
 </main>
-<script src="/game-touch.js?v=tacto1"></script>
-<script src="/retro-racer/src/main.js?v=tacto1" type="module"></script>
+<script defer src="/game-touch.js?v=play1"></script>
+  <script defer src="/game-screen.js?v=play1"></script>
+<script src="/retro-racer/src/main.js?v=play1" type="module"></script>
 </body>
 </html>

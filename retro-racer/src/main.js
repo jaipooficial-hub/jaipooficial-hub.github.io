@@ -1,5 +1,5 @@
 import { createRace, startRace, pauseRace, stepRace, toggleNitro } from './race-model.js?v=tacto1';
-import { input, bindControls, clearInput } from './arcade-controls.js?v=tacto1';
+import { input, bindControls, clearInput } from './arcade-controls.js?v=play1';
 import { drawRace, loadCarSprites } from './arcade-view.js?v=tacto1';
 import { drawMissileBadge } from './instruments.js?v=tacto1';
 import { createLeaderboard } from './leaderboard.js?v=tacto1';
@@ -154,15 +154,6 @@ if (window.parent !== window && window.frameElement?.id === 'retroracer-game-ifr
   canvas.focus({preventScroll:true});
   back.addEventListener('click', () => window.parent.showGamesCatalog());
 }
-const full = byId('btn-fullscreen');
-full.hidden = !document.fullscreenEnabled;
-full.addEventListener('click', async () => {
-  try {
-    if (document.fullscreenElement) await document.exitFullscreen();
-    else await document.documentElement.requestFullscreen();
-  } catch { full.hidden = true; }
-});
-
 function frame(timestamp) {
   requestAnimationFrame(frame);
   const dt = lastTime ? Math.min(0.2, Math.max(0, (timestamp-lastTime)/1000)) : 0;

@@ -16,7 +16,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
 
-  <script defer src="/game-touch.js?v=joystick1"></script>
+  <script defer src="/game-touch.js?v=play1"></script>
+  <script defer src="/game-screen.js?v=play1"></script>
   <script>
     window.onPinballIframeLoaded = function() {
       console.log('[Pinball] Contenedor iframe preparado. Aguardando inicialización de WebAssembly...');
@@ -4306,6 +4307,41 @@
       #window-network.bomber-active #net-game-bomberman-view {gap:2px;padding-block:2px 4px}
     }
 
+    /* Both native fullscreen and the browser-only fallback hide the desktop. */
+    body:is(.mode-mobile,.mode-pc) #window-network.game-expanded {
+      position:fixed!important;inset:0!important;z-index:100000!important;
+      box-sizing:border-box!important;margin:0!important;transform:none!important;
+      width:100%!important;height:100vh!important;height:100dvh!important;
+      min-width:0!important;min-height:0!important;max-height:none!important;max-width:none!important;
+      border:0!important;box-shadow:none!important;background:#0b0d19;
+      padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)!important
+    }
+    #window-network.game-expanded > :is(.title-bar,.win-resize-handle,.win-resize-grip) {display:none!important}
+    #net-game-bomberman-view .pong-nav-row {flex-wrap:nowrap;gap:4px}
+    #net-game-bomberman-view .pong-scoreboard {flex:1;min-width:0}
+    #net-game-bomberman-view .pong-nav-row > #bomber-fullscreen {
+      display:grid;place-items:center;flex:0 0 34px;height:34px;cursor:pointer;
+      padding:0;border:2px solid;border-color:#fff #41445a #41445a #fff;
+      background:#c0c0c0;color:#151930;touch-action:manipulation
+    }
+    #bomber-fullscreen:active,#bomber-fullscreen[aria-pressed=true] {
+      border-color:#404040 #fff #fff #404040!important;background:#b7d4ff!important
+    }
+    #bomber-fullscreen[aria-pressed=false] path:last-child,#bomber-fullscreen[aria-pressed=true] path:first-child {display:none}
+    @container arena (max-width:405px) {
+      #net-game-bomberman-view .pong-scoreboard {font-size:clamp(8px,2.65cqw,11px)}
+      #net-game-bomberman-view .pong-top-toolbar {padding-inline:2px}
+    }
+    @container arena (max-height:400px) {
+      #net-game-bomberman-view .pong-nav-row > #bomber-fullscreen {height:28px}
+      #net-game-bomberman-view .pong-top-toolbar {padding-block:2px}
+    }
+    .bomb-touch-row {display:flex;align-items:stretch;width:100%;gap:4px}
+    .bomb-touch-row .bomb-touch-setting {flex:1;gap:3px;font-size:11px;min-width:0}
+    .bomb-touch-row #test-vibration {font:700 10px Tahoma,Arial,sans-serif;padding:2px 4px;flex:0 0 auto}
+    #bomberman-status:has(+ #vibration-result:not(:empty)),#vibration-result:empty {display:none}
+    #vibration-result {grid-area:status;text-align:center;color:#8feeff;max-width:660px;font:12px/14px Tahoma,Arial,sans-serif}
+
     /* Snake: pantalla LCD y controles Win95 */
     .snake-canvas-container {
       width: 100%;
@@ -6739,6 +6775,7 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
                   <span>VIDAS: <span id="bomberman-lives-val" style="color:#f8d878;">3</span></span>
                   <span>ENEMIGOS: <span id="bomberman-enemies-val" style="color:#f85898;">3</span></span>
                 </div>
+                <button type="button" id="bomber-fullscreen" title="Pantalla completa" aria-label="Pantalla completa" aria-pressed="false"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true" shape-rendering="crispEdges"><path d="M1 1h6v2H3v4H1zm8 0h6v6h-2V3H9zM1 9h2v4h4v2H1zm12 0h2v6H9v-2h4z"/><path d="M5 1h2v6H1V5h4zm4 0h2v4h4v2H9zM1 9h6v6H5v-4H1zm8 0h6v2h-4v4H9z"/></svg></button>
                 <div class="pong-controls-actions" style="width: auto;">
                   <button class="pong-action-btn" onclick="resetBombermanGame()">
                     Reiniciar
@@ -6751,6 +6788,7 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
               <canvas width="960" height="832" id="bomberman-game" tabindex="0" style="outline: none; cursor: pointer;"></canvas>
             </div>
             <div id="bomberman-status" role="status" style="max-width:520px; color:#c0c0c0; font:12px monospace; text-align:center; margin:4px 0;">Elimina a los 3 enemigos con bombas. Tienes 3 vidas.</div>
+            <div id="vibration-result" role="status"></div>
 
             <!-- Controles OldWeb con joystick para Celular y PC -->
             <div class="bomberman-oldweb-controls" id="bomberman-oldweb-controls">
@@ -6783,7 +6821,7 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
                       ⬅ Salir
                     </button>
                   </div>
-                  <label class="bomb-touch-setting"><input type="checkbox" id="bomber-vibration" data-game-touch="bomber"><span>Vibración</span></label>
+                  <div class="bomb-touch-row"><label class="bomb-touch-setting"><input type="checkbox" id="bomber-vibration" data-game-touch="bomber"><span>Vibración</span></label><button type="button" id="test-vibration" class="oldweb-aux-btn" aria-label="Probar vibración">Probar</button></div>
                 </div>
               </div>
             </div>
@@ -10448,7 +10486,7 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
         });
       }
       const PINBALL_ALULA_URL = '/pinball/index.html';
-      const RETRO_RACER_URL = '/retro-racer/index.html?v=tacto1';
+      const RETRO_RACER_URL = '/retro-racer/index.html?v=play1';
 
       const netGameRetroRacerView = document.getElementById('net-game-retroracer-view');
       const retroracerGameIframe = document.getElementById('retroracer-game-iframe');
@@ -10730,6 +10768,7 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
       }
 
       window.resetNetworkBrowserToHome = function () {
+        window.arcadeScreen?.close();
         const net = document.getElementById('window-network');
         net.classList.remove('racer-active');
         if (net.dataset.racerExpanded) {
@@ -13597,6 +13636,7 @@ body #net-games-catalog.catalog-shell{box-sizing:border-box;display:flex;flex-di
 
       window.addEventListener('keydown', function(e) {
         if (!isBombermanRunning) return;
+        if (e.target?.closest?.('button, input') && (e.code === 'Space' || e.code === 'Enter')) return;
         const card = getBombermanCardinal(e.code, e.keyCode) || getBombermanCardinal(e.key, e.keyCode);
         if (card) {
           e.preventDefault();

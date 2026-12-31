@@ -24,7 +24,8 @@ El bucle original se sustituye por una simulación fija de 60 pasos por segundo.
   protección. Un mismo auto solo puede quitar una vida por encuentro.
 - P / Escape: pausa. Enter: iniciar / continuar. Reiniciar: nueva carrera.
 - A la izquierda, NITRO y MISIL sobre los dos giros. A la derecha, ACELERAR ocupa ambas filas. Puedes mantener varios botones a la vez. Suelta el acelerador para perder velocidad. Con teclado, ↓ o S frenan.
-- Cada toque en esos cinco controles solicita un pulso de 35 ms en móviles con la API de vibración. En iPhone se intenta el clic táctil del interruptor de WebKit. Depende del sistema y el dispositivo. Mantener, soltar o usar el teclado o el ratón no produce pulsos adicionales. En la ayuda (?) puedes probar o desactivar la vibración. El navegador recuerda tu elección.
+- Cada toque en esos cinco controles solicita un pulso de 50 ms en móviles con la API de vibración. Probar solicita un pulso de 180 ms. El resultado indica si el navegador aceptó la petición. La vibración física depende del equipo y de sus ajustes. Sin soporte, el control queda desactivado. Mantener, soltar o usar el teclado o el ratón no produce pulsos adicionales. En la ayuda (?) puedes probar o desactivar la vibración. El navegador recuerda tu elección.
+- El botón de las cuatro esquinas activa la pantalla completa. Si el navegador no la permite, el juego aprovecha el área disponible y oculta el escritorio. Se sale con el mismo botón o con Escape.
 - Máximo normal de 320 km/h y de 450 km/h con nitro. Aceleración de 0–320 km/h
   en unos 1,37 s y de 320–450 km/h en 0,28 s. Al terminar
   el nitro, conserva unos 401 km/h tras 3 s con el acelerador y sigue bajando

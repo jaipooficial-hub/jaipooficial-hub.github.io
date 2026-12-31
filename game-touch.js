@@ -13,37 +13,37 @@
   } catch { /* An unrelated embed can only use its own document. */ }
 
   const native = typeof host.navigator.vibrate === 'function';
-  let switchLabel;
-  if (!native && 'switch' in document.createElement('input') && navigator.maxTouchPoints) {
-    // WebKit can give a single system click when toggling an HTML switch.
-    switchLabel = document.createElement('label');
-    const control = document.createElement('input');
-    control.type = 'checkbox';
-    control.setAttribute('switch', '');
-    control.tabIndex = -1;
-    switchLabel.setAttribute('aria-hidden', 'true');
-    switchLabel.style.cssText = 'position:fixed;left:0;top:0;opacity:0;pointer-events:none;width:1px;height:1px;overflow:hidden';
-    switchLabel.append(control);
-    document.body.append(switchLabel);
-  }
-  setting.disabled = !native && !switchLabel;
-  setting.checked = !setting.disabled;
+  const status = document.getElementById('vibration-result');
+  setting.disabled = !native;
+  setting.checked = native;
   try { if (localStorage.getItem(key) === 'off') setting.checked = false; } catch {}
-  if (test) test.disabled = !setting.checked;
+  if (test) { test.hidden = !native; test.disabled = !setting.checked; }
 
-  function pulse() {
-    if (!setting.checked || document.hidden) return;
-    try {
-      if (native) host.navigator.vibrate(35);
-      else switchLabel.click();
-    } catch { /* Feedback is optional. Keep the game controls responsive. */ }
+  let feedbackTimer;
+  function report(message) {
+    if (!status) return;
+    status.textContent = message;
+    clearTimeout(feedbackTimer);
+    if (game === 'bomber') feedbackTimer = setTimeout(() => { status.textContent = ''; }, 4500);
+  }
+  function pulse(ms = 50) {
+    if (!native || !setting.checked || document.hidden) return false;
+    try { return host.navigator.vibrate(ms); }
+    catch { return false; }
+  }
+  function probe() {
+    // The API can report a rejected request, never whether a motor actually moved.
+    report(pulse(180)
+      ? 'Pulso enviado. Si no lo sientes, revisa la vibración y el modo No molestar del teléfono.'
+      : 'El navegador rechazó la vibración.');
   }
   setting.addEventListener('change', () => {
     try { localStorage.setItem(key, setting.checked ? 'on' : 'off'); } catch {}
     if (test) test.disabled = !setting.checked;
     if (setting.checked) pulse();
+    else report('');
   });
-  test?.addEventListener('click', pulse);
+  test?.addEventListener('click', probe);
 
   const pointers = 'PointerEvent' in window;
   document.addEventListener(pointers ? 'pointerdown' : 'touchstart', event => {

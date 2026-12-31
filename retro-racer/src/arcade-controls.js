@@ -15,7 +15,7 @@ export function bindControls(actions) {
   document.addEventListener('contextmenu', blockControlSelection);
   document.addEventListener('keydown', e => {
     if (e.target?.closest?.('dialog, input, textarea, select') || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.target?.id === 'btn-ranking' && ['Space','Enter'].includes(e.code)) return;
+    if (['btn-ranking','btn-fullscreen'].includes(e.target?.id) && ['Space','Enter'].includes(e.code)) return;
     if (e.code === 'KeyT') { e.preventDefault(); if (!e.repeat) actions.showRanking(); return; }
     if (keyMap[e.code]) { e.preventDefault(); if (!e.repeat) { actions.start(); keyboard.add(e.code); sync(); } }
     else if (['Enter', 'KeyP', 'Escape', 'KeyR'].includes(e.code)) {
