@@ -9,8 +9,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob:; media-src blob:; connect-src 'self'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>CRT WIZARD · AxByZ OS</title>
 <link rel="icon" href="portada.svg">
-<link rel="stylesheet" href="visor.css">
-<script defer src="visor.js"></script>
+<link rel="stylesheet" href="visor.css?v=360a">
+<script defer src="visor.js?v=360a"></script>
 </head>
 <body>
 <svg class="icons" aria-hidden="true">
@@ -48,6 +48,7 @@
      <video playsinline muted loop preload="metadata" id="hydra" hidden aria-label="Espiral de Hydra en alta resolución"></video>
      <canvas width="64" height="48" id="low" hidden aria-label="Espiral de Hydra en 64 por 48 píxeles"></canvas>
    </div>
+   <div id="model3" hidden></div>
    <div id="waiting" role="status" hidden></div>
    <button id="retry" hidden>Reintentar</button>
  </div>
@@ -56,6 +57,14 @@
    <span id="elapsed">0:00</span>
    <input type="range" id="progress" min="0" max="11.999" step="0.001" value="0" aria-label="Posición de la reproducción">
    <span id="end">0:12</span>
+   <div id="bar3" hidden>
+     <button id="auto3" title="Giro automático" aria-label="Giro automático" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M19 4v6h-6M19 10a8 8 0 1 0 .4 6"/></svg><span>Girar</span></button>
+     <button id="out3" title="Alejar" aria-label="Alejar"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+     <button id="in3" title="Acercar" aria-label="Acercar"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+     <button id="home3" title="Restablecer vista (R)" aria-label="Restablecer vista"><svg viewBox="0 0 24 24"><path d="m2 12 10-9 10 9M5 10v11h5v-7h4v7h5V10"/></svg></button>
+     <button id="floor3" title="Mostrar u ocultar la base" aria-label="Base de madera" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="m2 12 10-5 10 5-10 5zM2 16l10 5 10-5"/></svg><span>Base</span></button>
+     <span class="help3">Arrastra para girar</span>
+   </div>
    <span id="photo" hidden>PNG · 576 × 480</span>
    <button id="expand" aria-label="Pantalla completa"><svg><use href="#full"/></svg></button>
  </div>
@@ -64,6 +73,7 @@
 <h1 aria-label="CRT WIZARD"><svg class="wordmark" viewBox="0 0 59 8" aria-hidden="true" shape-rendering="crispEdges"><path fill="#6946ac" transform="translate(0 1)" d="M1 0h1v1h-1ZM2 0h1v1h-1ZM3 0h1v1h-1ZM4 0h1v1h-1ZM0 1h1v1h-1ZM0 2h1v1h-1ZM0 3h1v1h-1ZM0 4h1v1h-1ZM0 5h1v1h-1ZM1 6h1v1h-1ZM2 6h1v1h-1ZM3 6h1v1h-1ZM4 6h1v1h-1ZM6 0h1v1h-1ZM7 0h1v1h-1ZM8 0h1v1h-1ZM9 0h1v1h-1ZM6 1h1v1h-1ZM10 1h1v1h-1ZM6 2h1v1h-1ZM10 2h1v1h-1ZM6 3h1v1h-1ZM7 3h1v1h-1ZM8 3h1v1h-1ZM9 3h1v1h-1ZM6 4h1v1h-1ZM8 4h1v1h-1ZM6 5h1v1h-1ZM9 5h1v1h-1ZM6 6h1v1h-1ZM10 6h1v1h-1ZM12 0h1v1h-1ZM13 0h1v1h-1ZM14 0h1v1h-1ZM15 0h1v1h-1ZM16 0h1v1h-1ZM14 1h1v1h-1ZM14 2h1v1h-1ZM14 3h1v1h-1ZM14 4h1v1h-1ZM14 5h1v1h-1ZM14 6h1v1h-1ZM24 0h1v1h-1ZM28 0h1v1h-1ZM24 1h1v1h-1ZM28 1h1v1h-1ZM24 2h1v1h-1ZM28 2h1v1h-1ZM24 3h1v1h-1ZM26 3h1v1h-1ZM28 3h1v1h-1ZM24 4h1v1h-1ZM26 4h1v1h-1ZM28 4h1v1h-1ZM24 5h1v1h-1ZM26 5h1v1h-1ZM28 5h1v1h-1ZM25 6h1v1h-1ZM27 6h1v1h-1ZM30 0h1v1h-1ZM31 0h1v1h-1ZM32 0h1v1h-1ZM33 0h1v1h-1ZM34 0h1v1h-1ZM32 1h1v1h-1ZM32 2h1v1h-1ZM32 3h1v1h-1ZM32 4h1v1h-1ZM32 5h1v1h-1ZM30 6h1v1h-1ZM31 6h1v1h-1ZM32 6h1v1h-1ZM33 6h1v1h-1ZM34 6h1v1h-1ZM36 0h1v1h-1ZM37 0h1v1h-1ZM38 0h1v1h-1ZM39 0h1v1h-1ZM40 0h1v1h-1ZM40 1h1v1h-1ZM39 2h1v1h-1ZM38 3h1v1h-1ZM37 4h1v1h-1ZM36 5h1v1h-1ZM36 6h1v1h-1ZM37 6h1v1h-1ZM38 6h1v1h-1ZM39 6h1v1h-1ZM40 6h1v1h-1ZM43 0h1v1h-1ZM44 0h1v1h-1ZM45 0h1v1h-1ZM42 1h1v1h-1ZM46 1h1v1h-1ZM42 2h1v1h-1ZM46 2h1v1h-1ZM42 3h1v1h-1ZM43 3h1v1h-1ZM44 3h1v1h-1ZM45 3h1v1h-1ZM46 3h1v1h-1ZM42 4h1v1h-1ZM46 4h1v1h-1ZM42 5h1v1h-1ZM46 5h1v1h-1ZM42 6h1v1h-1ZM46 6h1v1h-1ZM48 0h1v1h-1ZM49 0h1v1h-1ZM50 0h1v1h-1ZM51 0h1v1h-1ZM48 1h1v1h-1ZM52 1h1v1h-1ZM48 2h1v1h-1ZM52 2h1v1h-1ZM48 3h1v1h-1ZM49 3h1v1h-1ZM50 3h1v1h-1ZM51 3h1v1h-1ZM48 4h1v1h-1ZM50 4h1v1h-1ZM48 5h1v1h-1ZM51 5h1v1h-1ZM48 6h1v1h-1ZM52 6h1v1h-1ZM54 0h1v1h-1ZM55 0h1v1h-1ZM56 0h1v1h-1ZM57 0h1v1h-1ZM54 1h1v1h-1ZM58 1h1v1h-1ZM54 2h1v1h-1ZM58 2h1v1h-1ZM54 3h1v1h-1ZM58 3h1v1h-1ZM54 4h1v1h-1ZM58 4h1v1h-1ZM54 5h1v1h-1ZM58 5h1v1h-1ZM54 6h1v1h-1ZM55 6h1v1h-1ZM56 6h1v1h-1ZM57 6h1v1h-1Z"/><path fill="#f5edff" d="M1 0h1v1h-1ZM2 0h1v1h-1ZM3 0h1v1h-1ZM4 0h1v1h-1ZM0 1h1v1h-1ZM0 2h1v1h-1ZM0 3h1v1h-1ZM0 4h1v1h-1ZM0 5h1v1h-1ZM1 6h1v1h-1ZM2 6h1v1h-1ZM3 6h1v1h-1ZM4 6h1v1h-1ZM6 0h1v1h-1ZM7 0h1v1h-1ZM8 0h1v1h-1ZM9 0h1v1h-1ZM6 1h1v1h-1ZM10 1h1v1h-1ZM6 2h1v1h-1ZM10 2h1v1h-1ZM6 3h1v1h-1ZM7 3h1v1h-1ZM8 3h1v1h-1ZM9 3h1v1h-1ZM6 4h1v1h-1ZM8 4h1v1h-1ZM6 5h1v1h-1ZM9 5h1v1h-1ZM6 6h1v1h-1ZM10 6h1v1h-1ZM12 0h1v1h-1ZM13 0h1v1h-1ZM14 0h1v1h-1ZM15 0h1v1h-1ZM16 0h1v1h-1ZM14 1h1v1h-1ZM14 2h1v1h-1ZM14 3h1v1h-1ZM14 4h1v1h-1ZM14 5h1v1h-1ZM14 6h1v1h-1ZM24 0h1v1h-1ZM28 0h1v1h-1ZM24 1h1v1h-1ZM28 1h1v1h-1ZM24 2h1v1h-1ZM28 2h1v1h-1ZM24 3h1v1h-1ZM26 3h1v1h-1ZM28 3h1v1h-1ZM24 4h1v1h-1ZM26 4h1v1h-1ZM28 4h1v1h-1ZM24 5h1v1h-1ZM26 5h1v1h-1ZM28 5h1v1h-1ZM25 6h1v1h-1ZM27 6h1v1h-1ZM30 0h1v1h-1ZM31 0h1v1h-1ZM32 0h1v1h-1ZM33 0h1v1h-1ZM34 0h1v1h-1ZM32 1h1v1h-1ZM32 2h1v1h-1ZM32 3h1v1h-1ZM32 4h1v1h-1ZM32 5h1v1h-1ZM30 6h1v1h-1ZM31 6h1v1h-1ZM32 6h1v1h-1ZM33 6h1v1h-1ZM34 6h1v1h-1ZM36 0h1v1h-1ZM37 0h1v1h-1ZM38 0h1v1h-1ZM39 0h1v1h-1ZM40 0h1v1h-1ZM40 1h1v1h-1ZM39 2h1v1h-1ZM38 3h1v1h-1ZM37 4h1v1h-1ZM36 5h1v1h-1ZM36 6h1v1h-1ZM37 6h1v1h-1ZM38 6h1v1h-1ZM39 6h1v1h-1ZM40 6h1v1h-1ZM43 0h1v1h-1ZM44 0h1v1h-1ZM45 0h1v1h-1ZM42 1h1v1h-1ZM46 1h1v1h-1ZM42 2h1v1h-1ZM46 2h1v1h-1ZM42 3h1v1h-1ZM43 3h1v1h-1ZM44 3h1v1h-1ZM45 3h1v1h-1ZM46 3h1v1h-1ZM42 4h1v1h-1ZM46 4h1v1h-1ZM42 5h1v1h-1ZM46 5h1v1h-1ZM42 6h1v1h-1ZM46 6h1v1h-1ZM48 0h1v1h-1ZM49 0h1v1h-1ZM50 0h1v1h-1ZM51 0h1v1h-1ZM48 1h1v1h-1ZM52 1h1v1h-1ZM48 2h1v1h-1ZM52 2h1v1h-1ZM48 3h1v1h-1ZM49 3h1v1h-1ZM50 3h1v1h-1ZM51 3h1v1h-1ZM48 4h1v1h-1ZM50 4h1v1h-1ZM48 5h1v1h-1ZM51 5h1v1h-1ZM48 6h1v1h-1ZM52 6h1v1h-1ZM54 0h1v1h-1ZM55 0h1v1h-1ZM56 0h1v1h-1ZM57 0h1v1h-1ZM54 1h1v1h-1ZM58 1h1v1h-1ZM54 2h1v1h-1ZM58 2h1v1h-1ZM54 3h1v1h-1ZM58 3h1v1h-1ZM54 4h1v1h-1ZM58 4h1v1h-1ZM54 5h1v1h-1ZM58 5h1v1h-1ZM54 6h1v1h-1ZM55 6h1v1h-1ZM56 6h1v1h-1ZM57 6h1v1h-1Z"/></svg></h1>
 <p class="place">Isla Jaipó <span>·</span> Casa del mago</p>
 <div class="group">Blender</div>
+<button class="channel" data-view="model"><span class="cube3"><svg viewBox="0 0 32 30" aria-hidden="true"><path d="m16 2 12 6-12 6L4 8Z" fill="#514992"/><path d="M4 8v13l12 7V14Zm24 0v13l-12 7V14Z" fill="#352f68"/><path d="M4 8l12 6 12-6" stroke="#e0acff"/></svg></span><span>Vista 3D<small>Girar 360° · Zoom</small></span></button>
 <button class="channel" data-view="scene"><img id="thumbScene" alt=""><span>Cinco señales<small>Vídeo · 12 s</small></span></button>
 <button class="channel" data-view="still"><img id="thumbStill" alt=""><span>Toma frontal<small>Imagen · 6:5</small></span></button>
 <div class="group">Hydra <span>CRT inferior derecho</span></div>

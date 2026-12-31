@@ -1,11 +1,36 @@
 'use strict';
 (() => {
- const $=id=>document.getElementById(id), cfg={"salt":"+Glq+dz9JltRiLCDI3DlhlD/7PtcyDs6","iterations":1200000,"files":{"front":{"id":"f85c857b2251ac7c649c9f2f4bc26159","type":"image/png"},"scene":{"id":"9365ba996ed902cfda0b26be5ea48221","type":"video/mp4"},"poster":{"id":"33d8ccdca184d056afdadf616cf7fcfa","type":"image/png"},"atlas":{"id":"47ad643c64f06836de4925c837660b9e","type":"image/png"},"wave":{"id":"d9347e8f509581c8ba2971f77946fb61","type":"video/mp4"}}};
+ const $=id=>document.getElementById(id), cfg={"salt":"+Glq+dz9JltRiLCDI3DlhlD/7PtcyDs6","iterations":1200000,"files":{"front":{"id":"f85c857b2251ac7c649c9f2f4bc26159","type":"image/png"},"scene":{"id":"9365ba996ed902cfda0b26be5ea48221","type":"video/mp4"},"poster":{"id":"33d8ccdca184d056afdadf616cf7fcfa","type":"image/png"},"atlas":{"id":"47ad643c64f06836de4925c837660b9e","type":"image/png"},"wave":{"id":"d9347e8f509581c8ba2971f77946fb61","type":"video/mp4"},"model":{"id":"d5ffbce76e2362150121abf22b309ff0","type":"application/gzip"}}};
  const pass=$('pass'), film=$('film'), hd=$('hydra'), low=$('low'), controls=$('toggle');
  const slots=[...document.querySelectorAll('.channel')];
  const atlas=new Image(), notes=new TextEncoder(), urls=new Map();
  const ctx=low.getContext('2d',{alpha:false});
  let key, session=0, turn=0, player, view, last=-1, timer, busy=false;
+ let release3=null, package3=null;
+ const model=$('model3'),bar=$('bar3');
+ function closeModel(){
+   release3?.();release3=null;
+   model.replaceChildren();model.hidden=bar.hidden=true;
+ }
+ async function showModel(id){
+   model.hidden=bar.hidden=false;
+   tell('Cargando modelo 3D…');
+   try{
+     const [mod,blob]=await Promise.all([import('./modelo.js?v=360a'),package3||asset('model')]);
+     if(id!==turn)return;
+     package3=blob;
+     const data=await mod.prepare(blob);
+     if(id!==turn)return;
+     release3=mod.mount(model,data,bar);
+     tell();
+   }catch(e){
+     if(id!==turn)return;
+     console.error('Vista 3D',e.message);
+     package3=null;closeModel();
+     tell(/webgl/i.test(e.message)?'Activa WebGL en tu navegador para ver el modelo.':'No se pudo abrir el modelo 3D.');
+     $('retry').hidden=false;
+   }
+ }
  const tell=(msg='')=>{$('waiting').textContent=msg;$('waiting').hidden=!msg};
  function reveal(show) {
    pass.type=show?'text':'password';
@@ -22,6 +47,7 @@
    if(token!==session)throw Error('Sesión cerrada');
    const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:src.subarray(0,12),additionalData:notes.encode(id)},key,src.subarray(12));
    if(token!==session)throw Error('Sesión cerrada');
+   if(name==='model')return new Blob([data],{type});
    if(!urls.has(name))urls.set(name,URL.createObjectURL(new Blob([data],{type})));
    return urls.get(name);
  }
@@ -67,6 +93,7 @@
  }
  function lock(){
    session++;turn++;cancelAnimationFrame(timer);exitBig();
+   closeModel();package3=null;
    key=player=view=null;last=-1;
    for(const v of [film,hd]){v.pause();v.removeAttribute('poster');v.removeAttribute('src');v.load()}
    for(const img of [atlas,$('thumbHD'),$('thumbScene'),$('thumbStill'),$('still')])img.removeAttribute('src');
@@ -113,14 +140,16 @@
  }
  async function select(next) {
    const prev=player, id=++turn;
+   closeModel();
    view=next;last=-1;
-   player=next==='scene'?film:next==='still'?null:hd;
+   player=next==='scene'?film:(next==='still'||next==='model')?null:hd;
    if(prev&&prev!==player)prev.pause();
    film.hidden=next!=='scene';hd.hidden=next!=='hd'&&next!=='pair';
    low.hidden=next!=='low'&&next!=='pair';$('still').hidden=next!=='still';
    for(const el of slots)el.setAttribute('aria-pressed',String(el.dataset.view===next));
    for(const n of ['elapsed','end','toggle','progress'])$(n).hidden=!player;
-   $('photo').hidden=!!player;$('retry').hidden=true;tell();resize();tick();
+   $('photo').hidden=next!=='still';$('retry').hidden=true;tell();resize();tick();
+   if(next==='model'){await showModel(id);return}
    if(!player)return;
    const v=player;
    if(!v.getAttribute('src')||v.error) {

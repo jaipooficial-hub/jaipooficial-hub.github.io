@@ -119,3 +119,27 @@ aside .wordmark{width:min(100%,236px)}
  .group{font-size:11px;margin:6px 0 2px}
  .compare{margin-top:6px}
 }
+
+.cube3{display:grid;place-items:center;width:64px;height:48px;background:#161133;box-shadow:0 0 0 1px #5b5180;color:var(--ice)}
+.cube3 svg:not(.wordmark){height:32px;width:34px;stroke-width:1.6}
+#model3{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,#34305e 0,#1e1a40 53%,#0b0921 93%)}
+#model3 canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;image-rendering:auto;outline:none}
+#model3 canvas:active{cursor:grabbing}
+#model3 canvas:focus-visible{box-shadow:inset 0 0 0 2px #86d3f5}
+#bar3{display:flex;align-items:center;gap:5px;flex:1}
+#bar3 button{min-height:34px;min-width:36px;border:1px solid #46406a;padding:0 9px;border-radius:4px;gap:6px}
+#bar3 button[aria-pressed=true]{background:#32245c;border-color:#795faa;color:#dfc4ff}
+.help3{font-size:12px;color:#b6b0d6;margin-left:auto}
+.controls:has(#bar3:not([hidden])){gap:4px;container-type:inline-size}
+@container(max-width:485px){.help3{display:none}}
+@container(max-width:370px){#bar3 button{padding:0 6px}#floor3 span{display:none}}
+@container(max-width:300px){#auto3 span{display:none}#bar3{gap:3px}#bar3 button{min-width:30px;padding:0 4px}}
+@media(max-height:580px) and (min-width:600px){.cube3{width:48px;height:36px}}
+@media(min-width:600px) and (max-height:432px){
+ .channel{min-height:32px;padding:2px 7px}
+ .channel small{display:none}
+ .channel img,.channel canvas,.cube3{width:32px;height:24px}
+ .cube3 svg:not(.wordmark){width:23px;height:22px}
+ .group{margin:5px 0 2px}
+ .compare{margin-top:4px}
+}
