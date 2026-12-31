@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0qeURt3YPdLGkPIIyhzexHh7pWGStpK7UBih0x1poS4='; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; frame-src 'none'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cBbbOMgeQw17q7mvlfob5/0MYTcwHFUsvgb4i20Jank='; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; frame-src 'none'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#100d29">
@@ -112,6 +112,16 @@ section h2{font-size:clamp(21px,2vw,30px);letter-spacing:-.04em;font-weight:550;
 @media(max-height:520px) and (orientation:landscape){.intro{margin-bottom:12px}.intro h1{font-size:25px}section{margin-top:12px}}
 
 
+#movie .screen video{object-fit:contain;background:transparent}
+#movie #loading{inset:auto 0 0;gap:10px;padding:32px 16px 19px;color:#f4eeff;background:linear-gradient(transparent,rgba(5,2,18,.88));font-size:14px;font-variant-numeric:tabular-nums}
+#advance{display:block;appearance:none;height:4px;width:min(75%,300px);border:none;border-radius:4px;accent-color:#d4baff;overflow:hidden;background:#ffffff36}
+#advance::-webkit-progress-bar{background:#ffffff26}
+#advance::-webkit-progress-value{background:#d4baff}
+#advance::-moz-progress-bar{background:#d4baff}
+#retry{pointer-events:auto;padding:9px 16px;border-radius:24px;background:#e4d6ff;color:#191128}
+@media(max-width:440px){#movie #loading{padding:25px 10px 13px;font-size:12px}#movie .rate{display:none}}
+@media(max-width:355px){#movie figcaption>svg{display:none}#movie figcaption strong{font-size:13px}}
+
 </style>
 </head>
 <body>
@@ -153,13 +163,26 @@ function busy(on){
  enter.disabled=on;password.disabled=on;
  enter.textContent=on?'Abriendo…':'Abrir visor';
 }
-async function fetchPrivate(key,id,signal){
+async function fetchPrivate(key,id,signal,progress){
  if(!/^[a-f0-9]{32}$/.test(id))throw Error('Recurso desconocido');
  const r=await fetch('./datos/'+id+'.bin',{signal,credentials:'omit',redirect:'error'});
  if(!r.ok)throw Error('Descarga incompleta');
- const box=new Uint8Array(await r.arrayBuffer());
+ const length=Number(r.headers.get('content-length'));
+ let box;
+ if(progress&&r.body?.getReader&&length>0&&length<100000000&&!r.headers.get('content-encoding')){
+   const reader=r.body.getReader();
+   box=new Uint8Array(length);
+   let n=0;
+   for(;;){
+     const {value,done}=await reader.read();
+     if(done)break;
+     box.set(value,n);n+=value.byteLength;progress(Math.floor(n*100/length))
+   }
+   if(n!==length)throw Error('Descarga incompleta')
+ }else box=new Uint8Array(await r.arrayBuffer());
  return crypto.subtle.decrypt({name:'AES-GCM',iv:box.subarray(0,12),additionalData:utf.encode(id)},key,box.subarray(12));
 }
+
 function lock(){
  attempt++;
  const old=session;
@@ -236,32 +259,55 @@ async function open(s,m){
  s.dispose=()=>{if(dialog.open)dialog.close();big.removeAttribute('src')};
  const feature=document.createElement('figure');
  feature.id='movie';
- feature.innerHTML='<div class="screen"><video muted playsinline loop controls preload="auto" aria-label="Una casa de zinc sobre la Luna en rotación. El cielo violeta ondula y cambia de forma."></video><span id="loading" role="status">Cargando animación…</span></div>'+
- '<figcaption>'+svg('M5 6h12l-3-3m3 3-3 3M19 18H7l3 3m-3-3 3-3M3 15a6 6 0 0 1 2-9m16 3a6 6 0 0 1-2 9')+'<strong>36 s en bucle</strong><span class="rate">24 fps</span><a id="download" hidden download="Orbita-violeta.mp4">'+save+'Guardar MP4</a></figcaption>';
+ feature.innerHTML='<div class="screen"><video muted playsinline loop preload="auto" aria-label="La Luna gira con su pequeña casa de zinc. Las estrellas titilan sobre un cielo violeta en movimiento."></video><div id="loading" role="status"><span id="stage">Cargando animación…</span><progress id="advance" aria-label="Descarga del video" max="100"></progress><button id="retry" hidden>Reintentar</button></div></div>'+
+ '<figcaption>'+svg('M5 6h12l-3-3m3 3-3 3M19 18H7l3 3m-3-3 3-3M3 15a6 6 0 0 1 2-9m16 3a6 6 0 0 1-2 9')+'<strong>1 min 12 s en bucle</strong><span class="rate">24 fps</span><a id="download" hidden download="Pulso-estelar.mp4">'+save+'Guardar MP4</a></figcaption>';
  const heading=document.createElement('h2');
  heading.textContent='Vistas en 4K';
  $('grid').before(feature,heading);
  const player=feature.querySelector('video'),notice=$('loading'),download=$('download');
- player.muted=true;
- player.onloadeddata=()=>{notice.hidden=true};
- player.onerror=()=>{notice.hidden=false;notice.textContent='Tu navegador no puede reproducir el video. Puedes guardar el MP4.'};
+ const stage=$('stage'),bar=$('advance'),retry=$('retry');
  const finish=s.dispose;
+ let movieKey=s.key;
+ player.muted=true;
+ player.onerror=()=>{
+    if(s!==session)return;
+    notice.hidden=false;bar.hidden=true;
+    stage.textContent='Este navegador no reproduce el video. Puedes guardar el MP4.'
+ };
  s.dispose=()=>{
-    player.onerror=null;player.onloadeddata=null;
-    player.pause();player.removeAttribute('src');player.load();
+    movieKey=null;player.onerror=null;retry.onclick=null;
+    player.pause();player.removeAttribute('src');player.removeAttribute('poster');player.load();
     download.removeAttribute('href');finish()
  };
- fetchPrivate(s.key,'ba98c8259f2ea983fb8709caafaa757a',signal).then(bytes=>{
-    if(s!==session)return;
-    const url=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));
-    s.urls.add(url);download.href=url;download.hidden=false;
-    player.src=url;
-    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)player.play().catch(()=>{})
- }).catch(()=>{
-    if(s!==session)return;
-    notice.textContent='No se pudo cargar el video. Vuelve a abrir el visor.'
- });
-
+ function materialize(bytes,type){
+    const url=URL.createObjectURL(new Blob([bytes],{type}));
+    s.urls.add(url);return url
+ }
+ fetchPrivate(movieKey,'a95b1364c82192de8c03cb2121823b79',signal).then(bytes=>{
+    if(s===session&&!player.hasAttribute('src'))player.poster=materialize(bytes,'image/jpeg')
+ }).catch(()=>{});
+ async function loadMovie(){
+   if(s!==session||!movieKey)return;
+   retry.hidden=true;bar.hidden=false;bar.removeAttribute('value');
+   stage.textContent='Cargando animación…';
+   try{
+     const bytes=await fetchPrivate(movieKey,'c811b510cb488b5a74cde01ae575d742',signal,percent=>{
+        if(s!==session||bar.value===percent)return;
+        bar.value=percent;stage.textContent=percent<100?'Cargando animación · '+percent+' %':'Preparando el video…'
+     });
+     if(s!==session)return;
+     movieKey=null;
+     const url=materialize(bytes,'video/mp4');
+     download.href=url;download.hidden=false;player.controls=true;
+     notice.hidden=true;player.src=url;
+     if(!matchMedia('(prefers-reduced-motion: reduce)').matches)player.play().catch(()=>{})
+   }catch{
+     if(s!==session)return;
+     stage.textContent='Se interrumpió la descarga.';bar.hidden=true;retry.hidden=false
+   }
+ }
+ retry.onclick=loadMovie;
+ loadMovie();
 
  s.key=null;
  $('gate').hidden=true;slot.hidden=false;
