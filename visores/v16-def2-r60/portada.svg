@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" width="160" height="100" shape-rendering="crispEdges">
+  <defs>
+    <pattern id="dither" width="2" height="2" patternUnits="userSpaceOnUse">
+      <path fill="#321f6a" d="M0 0h1v1H0zM1 1h1v1H1z"/>
+    </pattern>
+    <pattern id="lines" width="7" height="3" patternUnits="userSpaceOnUse">
+      <path fill="#7550bb" d="M0 0h7v1H0z"/>
+    </pattern>
+    <linearGradient id="edge"><stop stop-color="#100d2b"/><stop offset="1" stop-color="#100d2b" stop-opacity="0"/></linearGradient>
+    <path id="star" d="M0-3h1v2h1v1h2v1H2v1H1v2H0V2h-1V1h-2V0h2v-1h1z"/>
+  </defs>
+  <path fill="#100d2b" d="M0 0h160v100H0z"/>
+  <path fill="#1e1550" d="M0 14h160v70H0z"/>
+  <path fill="#2a1a61" d="M0 28h160v48H0z"/>
+  <path fill="url(#dither)" d="M0 38h160v8H0z"/>
+  <path fill="#493384" d="M0 46h160v25H0z"/>
+  <path fill="#7847b5" d="M0 52h160v19H0z"/>
+  <path fill="#b75eb1" d="M0 58h160v13H0z"/>
+  <path fill="#ff94a6" d="M0 62h160v9H0z"/>
+  <path fill="#ffd2bb" d="M12 64h36v1H12zm114-4h21v1h-21zm-3-4h9v1h-9zm-79 3h25v1H44zm-7-3h6v1h-6z"/>
+  <path fill="#c7c7ff" d="M24 9h1v1h-1zM49 17h1v1h-1zM89 9h1v1h-1zM117 5h1v1h-1zM54 44h1v1h-1zM128 37h1v1h-1zM152 42h1v1h-1zM64 11h1v1h-1zM139 23h1v1h-1zM40 38h1v1h-1zM143 10h1v1h-1zM73 7h1v1h-1z"/>
+  <g fill="#fff9e9"><use href="#star" x="52" y="28"/><use href="#star" x="135" y="47"/><use href="#star" x="96" y="13"/></g>
+  <path fill="#38225c" d="M0 56h9v2h5v2h15v-2h8v3h5v2h8v3h13v2h57v-2h12v-3h6v-2h6v-3h10v-2h6v18H0z"/>
+  <path fill="#221640" d="M0 61h15v-2h5v3h11v-1h9v3h5v2h5v1h10v2h9v2h45v-1h8v-2h8v-1h10v-2h8v-3h12v28H0z"/>
+  <path fill="#513794" d="M0 72h160v10H0z"/>
+  <path fill="#9756c8" d="M50 72h89v1H50zm-14 3h30v1H36zm65 1h32v1h-32zm-27 4h33v1H74z"/>
+  <path fill="#ff98bd" d="M71 73h44v1H71zm-4 2h29v1H67zm22 2h24v1H89zm-15 2h22v1H74zm9 3h22v1H83z"/>
+  <path fill="#140f30" d="M0 75h32v2h12v1h13v2h9v1h8v2h44v-2h8v-1h12v-2h15v-3h7v23H0z"/>
+  <path fill="#6f4297" d="M62 84h34v1H62zm30 2h15v1H92zm-16 3h12v1H76zm2 4h18v1H78zm33-8h5v1h-5z"/>
+  <path fill="#eb89ca" d="M85 84h16v1H85zm-7 3h17v1H78zm14 4h7v1h-7z"/>
+  <!-- A leaking floppy disk, drawn on a one-unit grid. -->
+  <g transform="translate(66 21)">
+    <path fill="#0b0926" d="M0 2h2V0h36v2h2v2h2v2h2v36h-2v2H2v-2H0z"/>
+    <path fill="#5943ad" d="M2 2h35v2h2v2h3v34h-2v2H2z"/>
+    <path fill="#a999ff" d="M2 2h35v1H3v36H2z"/>
+    <path fill="#39317b" d="M4 3h4v15h27V3h2v27h-2v-8H7v16H4z"/>
+    <path fill="#151437" d="M8 2h27v17H8z"/>
+    <path fill="#a4b9dc" d="M13 2h21v15H13z"/>
+    <path fill="#e4f7ff" d="M14 2h18v2H14zm0 3h3v10h-3zm4 0h2v10h-2z"/>
+    <path fill="#222347" d="M26 4h5v11h-5z"/>
+    <path fill="#0f1037" d="M6 23h2v-2h27v2h1v19H6z"/>
+    <path fill="#ffdeec" d="M8 23h26v18H8z"/>
+    <path fill="#fc81b2" d="M8 23h26v4H8z"/>
+    <path fill="url(#lines)" d="M10 29h21v9H10z"/>
+    <path fill="#fff" d="M4 37h1v2H4zm34 0h2v2h-2z"/>
+    <path fill="#2a1a61" d="M40 8h5v5h-5zm-4 7h9v4h-9zm4 4h5v6h-5z"/>
+    <path fill="#493384" d="M37 25h8v5h-8z"/>
+    <path fill="#7847b5" d="M39 31h6v3h-6z"/>
+    <path fill="#c899ff" d="M44 6h3v3h-3zm2 15h4v4h-4zm8-9h3v3h-3zm-12 15h3v3h-3zm20-16h2v2h-2z"/>
+    <path fill="#ff9acd" d="M50 1h3v3h-3zm-2 13h4v4h-4zm9 7h2v2h-2zm-8 8h2v2h-2zm13-35h2v2h-2z"/>
+    <path fill="#98ecff" d="M44-3h2v2h-2zm12 9h3v3h-3zm9 10h2v2h-2zm-24 1h2v2h-2zm11-26h2v2h-2z"/>
+  </g>
+  <use href="#star" fill="#fff" x="68" y="23"/>
+  <path fill="url(#edge)" d="M0 0h56v100H0z"/>
+  <path fill="url(#edge)" d="M0 0h22v100H0z" transform="translate(160 0) scale(-1 1)"/>
+</svg>
