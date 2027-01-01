@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cBbbOMgeQw17q7mvlfob5/0MYTcwHFUsvgb4i20Jank='; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; frame-src 'none'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0JYFmXwJA6lT8HjeFPxn6sHKJpiIE/kL5tRDgY3CqwE='; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; frame-src 'none'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#100d29">
@@ -259,10 +259,10 @@ async function open(s,m){
  s.dispose=()=>{if(dialog.open)dialog.close();big.removeAttribute('src')};
  const feature=document.createElement('figure');
  feature.id='movie';
- feature.innerHTML='<div class="screen"><video muted playsinline loop preload="auto" aria-label="La Luna gira con su pequeña casa de zinc. Las estrellas titilan sobre un cielo violeta en movimiento."></video><div id="loading" role="status"><span id="stage">Cargando animación…</span><progress id="advance" aria-label="Descarga del video" max="100"></progress><button id="retry" hidden>Reintentar</button></div></div>'+
- '<figcaption>'+svg('M5 6h12l-3-3m3 3-3 3M19 18H7l3 3m-3-3 3-3M3 15a6 6 0 0 1 2-9m16 3a6 6 0 0 1-2 9')+'<strong>1 min 12 s en bucle</strong><span class="rate">24 fps</span><a id="download" hidden download="Pulso-estelar.mp4">'+save+'Guardar MP4</a></figcaption>';
+ feature.innerHTML='<div class="screen"><video muted playsinline preload="auto" aria-label="La Luna gira con su pequeña casa de zinc. Las estrellas titilan sobre un cielo violeta en movimiento."></video><div id="loading" role="status"><span id="stage">Cargando animación…</span><progress id="advance" aria-label="Descarga del video" max="100"></progress><button id="retry" hidden>Reintentar</button></div></div>'+
+ '<figcaption>'+svg('M5 6h12l-3-3m3 3-3 3M19 18H7l3 3m-3-3 3-3M3 15a6 6 0 0 1 2-9m16 3a6 6 0 0 1-2 9')+'<strong>Prueba · 10 s</strong><span class="rate">24 fps</span><a id="download" hidden download="Casa-diminuta-10s.mp4">'+save+'Guardar MP4</a></figcaption>';
  const heading=document.createElement('h2');
- heading.textContent='Vistas en 4K';
+ heading.textContent='Vistas anteriores en 4K';
  $('grid').before(feature,heading);
  const player=feature.querySelector('video'),notice=$('loading'),download=$('download');
  const stage=$('stage'),bar=$('advance'),retry=$('retry');
@@ -283,7 +283,7 @@ async function open(s,m){
     const url=URL.createObjectURL(new Blob([bytes],{type}));
     s.urls.add(url);return url
  }
- fetchPrivate(movieKey,'a95b1364c82192de8c03cb2121823b79',signal).then(bytes=>{
+ fetchPrivate(movieKey,'75c990a897aeb0134688f30c3c5cff18',signal).then(bytes=>{
     if(s===session&&!player.hasAttribute('src'))player.poster=materialize(bytes,'image/jpeg')
  }).catch(()=>{});
  async function loadMovie(){
@@ -291,7 +291,7 @@ async function open(s,m){
    retry.hidden=true;bar.hidden=false;bar.removeAttribute('value');
    stage.textContent='Cargando animación…';
    try{
-     const bytes=await fetchPrivate(movieKey,'c811b510cb488b5a74cde01ae575d742',signal,percent=>{
+     const bytes=await fetchPrivate(movieKey,'10db0b359b8e3afd1a185447d3a1e85e',signal,percent=>{
         if(s!==session||bar.value===percent)return;
         bar.value=percent;stage.textContent=percent<100?'Cargando animación · '+percent+' %':'Preparando el video…'
      });
@@ -308,6 +308,7 @@ async function open(s,m){
  }
  retry.onclick=loadMovie;
  loadMovie();
+
 
  s.key=null;
  $('gate').hidden=true;slot.hidden=false;
