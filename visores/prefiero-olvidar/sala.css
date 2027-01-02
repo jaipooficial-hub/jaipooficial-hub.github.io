@@ -36,7 +36,7 @@ svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-li
 .name{border-top:1px solid #34433e;min-height:94px;gap:10px;justify-content:space-between;padding:clamp(13px,1.55vw,24px)}
 .name h2{font-size:clamp(18px,1.8vw,25px);font-weight:650;letter-spacing:-.85px;line-height:1.15;text-wrap:balance}
 .name span{display:block;color:var(--sub);margin-top:7px;font-size:14px;line-height:1.2}
-.name i{justify-content:center;flex:none;width:clamp(34px,3.35vw,46px);aspect-ratio:1;border-radius:50%;color:var(--accent);background:#203226;transition:background .15s ease,color .15s}
+.name i{justify-content:center;flex:none;--d:clamp(34px,3.35vw,46px);width:var(--d);height:var(--d);min-height:var(--d);max-height:var(--d);border-radius:50%;color:var(--accent);background:#203226;transition:background .15s ease,color .15s}
 .name i svg{width:48%;height:48%}
 .third i svg{width:55%;height:55%}
 @media(hover:hover){.cover:hover{transform:translateY(-5px);border-color:var(--accent)}.cover:hover img{transform:scale(1.045)}.row:hover:not([aria-current=true]){background:#17231f}}
@@ -99,7 +99,7 @@ footer{padding:3px 0}
 .name{padding:14px 11px;min-height:80px;gap:6px}
 .name h2{font-size:17px;letter-spacing:-.5px}
 .name span{font-size:13px}
-.name i{width:28px}
+.name i{--d:28px}
 }
 @media(max-width:680px) and (orientation:portrait), (max-width:569px){
  .wrap{padding:12px clamp(12px,4.5vw,24px) max(env(safe-area-inset-bottom),10px);gap:16px;min-height:100svh}
@@ -115,16 +115,18 @@ footer{padding:3px 0}
  .name{flex:1;flex-direction:column;align-items:start;justify-content:center;gap:0;min-width:0;min-height:0;padding:14px 8px 14px clamp(13px,4vw,24px);border-top:0}
  .name h2{font-size:clamp(16px,5vw,22px);letter-spacing:-.6px}
  .name span{font-size:13px}
- .name i{margin-top:clamp(8px,1.9svh,21px);width:32px}
+ .name>div{flex:none;width:100%}
+ .name i{--d:32px;margin-top:clamp(8px,1.9svh,21px)}
+ .name i svg{height:16px;width:16px}
  .third .art>img{object-position:23% 50%}
  footer{font-size:9px;padding:8px 0}
 }
 @media(max-width:680px) and (orientation:landscape){
  .wrap{padding:7px 12px;gap:6px}.top{display:none}#project{width:38vw;max-height:14vh;margin-bottom:11px}
- .trio{gap:7px}.cover{border-radius:8px;height:70vh;min-height:140px;flex-direction:column}
- .art{height:auto;flex:1;width:100%}.name{min-height:60px;display:block;padding:9px}.name h2{letter-spacing:-.4px;font-size:14px}.name span{font-size:11px;margin-top:3px}.name i,footer{display:none}
+ .trio{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.cover{border-radius:8px;height:70vh;min-height:140px;flex-direction:column}
+ .art{height:auto;flex:1;width:100%}.name{min-height:60px;flex:none;display:block;padding:9px}.name h2{letter-spacing:-.4px;font-size:14px}.name span{font-size:11px;margin-top:3px}.name i,footer{display:none}
 }
-@media(max-height:520px) and (min-width:681px){.top,footer{display:none}.wrap{min-height:100dvh;justify-content:center;gap:0}#project{width:min(32vw,54vh);margin-bottom:12px}.art{height:clamp(125px,55vh,265px)}.name h2{font-size:17px}.name span{font-size:12px;margin-top:4px}.name{min-height:60px;padding:9px 11px}.name i{width:30px}}
+@media(max-height:520px) and (min-width:681px){.top,footer{display:none}.wrap{min-height:100dvh;justify-content:center;gap:0}#project{width:min(32vw,54vh);margin-bottom:12px}.art{height:clamp(125px,55vh,265px)}.name h2{font-size:17px}.name span{font-size:12px;margin-top:4px}.name{min-height:60px;padding:9px 11px}.name i{--d:30px}}
 @media(max-width:860px){
  .bar{height:51px;padding-inline:10px}
  .info{padding:13px 14px 8px}.row{gap:10px;min-height:62px;padding:6px 8px}.row i{width:46px;height:49px}.row b{font-size:14.5px}.row small{font-size:12px}.toolbar{margin-top:7px;gap:3px}
@@ -144,4 +146,6 @@ footer{padding:3px 0}
 }
 @media(max-height:620px) and (orientation:portrait){.stage{height:43dvh}}
 @media(max-height:520px) and (orientation:landscape){.stage{padding:4px}.bar{height:43px}.info{padding:8px 12px 6px}.toolbar{margin-top:4px}#media{grid-template-columns:1fr minmax(296px,48%)}.row{padding-block:5px;min-height:60px}.action{height:36px}.row i{height:46px}}
+@media(max-height:650px) and (orientation:portrait){.name{padding-block:6px}.name i{--d:28px;margin-top:7px}.name span{margin-top:4px}.cover{min-height:98px}.wrap{gap:10px}#project{margin-bottom:14px}}
+@media(max-width:360px) and (orientation:portrait){.name h2{font-size:16px}.name span{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
