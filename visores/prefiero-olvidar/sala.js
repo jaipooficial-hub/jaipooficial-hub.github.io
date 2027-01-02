@@ -23,7 +23,7 @@ const sections = {
   ]
 }
 const caps={1:'Prefiero Olvidar 1',2:'Prefiero Olvidar 2',modelo:'Modelo del auto'}
-const model='../v16-def2-r69/?vista=auto&ed=2'
+const model='../v16-def2-r69/?vista=auto&ed=3'
 let section='', pos=0, size=matchMedia('(max-width: 740px)').matches || navigator.connection?.saveData ? 720 : 1080
 let seq=0, progressTimer
 const publicFile = (id,w) => 'videos/'+id+'-'+w+'.mp4'
